@@ -1,0 +1,2112 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Santa Secreto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* Nunito (OFL), servida desde fuentes/. Sin Google Fonts. */
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-600.woff2') format('woff2');font-weight:500 600;font-display:swap}
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-700.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-900.woff2') format('woff2');font-weight:900;font-display:swap}
+body{margin:0}
+a{color:#FFFFFF}a:hover{color:#A9DDF7}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #FFC220;outline-offset:3px}
+[data-foco]:focus{outline:none}
+input{font-family:inherit}
+button{font-family:inherit;transition:translate .35s cubic-bezier(.2,1.5,.4,1),transform .2s cubic-bezier(.2,.8,.2,1),background-color .25s,box-shadow .3s}
+button:active{transform:scale(.96)}
+.principal:hover{transform:translateY(-2px);box-shadow:0 0 0 6px rgba(255,255,255,.12),0 14px 40px rgba(255,194,32,.35)}
+.campo{box-sizing:border-box;width:100%;min-height:52px;border-radius:8px;border:1px solid rgba(255,255,255,.22);padding:0 44px 0 16px;font:400 16px 'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif;color:#FFFFFF;background:rgba(255,255,255,.07);transition:border-color .25s,background-color .25s,box-shadow .3s}
+.campo::placeholder{color:#A9BCE0}
+.campo-area{display:block;min-height:72px;padding:10px 16px;line-height:22px;resize:vertical}
+.cajon .campo{min-height:44px}
+.cajon .campo-area{min-height:72px}
+.cajon #guardar{position:sticky;bottom:20px;z-index:2;box-shadow:0 10px 26px 16px rgba(8,48,160,.96)}
+.pildora{display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;padding:6px 18px 6px 8px;border-radius:1000px;color:#FFFFFF;font:700 15px 'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
+.pildora:hover{background:rgba(255,255,255,.16);border-color:#FFC220}
+.pildora.invita{border-color:#FFC220;animation:respira 2.6s ease-in-out infinite}
+.pildora.llena{border-style:solid;border-color:rgba(255,194,32,.75)}
+.pildora.activa{border-style:solid;border-color:#FFFFFF;background:rgba(255,255,255,.18)}
+.campo:hover{border-color:rgba(255,255,255,.45)}
+.campo:focus{border-color:#FFC220;background:rgba(255,255,255,.12);box-shadow:0 0 0 4px rgba(255,194,32,.18),0 0 32px rgba(255,194,32,.28)}
+.libro{transition:transform .3s cubic-bezier(.2,.8,.2,1),background-color .3s,border-color .3s}
+.libro:hover{transform:translateY(-8px);background:rgba(255,255,255,.18);border-color:#FFC220}
+.entra{animation:entra .7s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.22s}.d3{animation-delay:.36s}.d4{animation-delay:.52s}.d5{animation-delay:.7s}
+.tarde{animation-delay:2.2s}.tarde2{animation-delay:2.4s}.tarde3{animation-delay:2.6s}.tarde4{animation-delay:2.9s}
+@keyframes entra{from{opacity:0;transform:translateY(20px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+.sale{animation:sale .35s ease-in forwards}
+@keyframes sale{to{opacity:0;transform:translateX(-40px);filter:blur(6px)}}
+.sacude{animation:sacude .36s ease-in-out}
+@keyframes sacude{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.late-a{animation:latea .28s cubic-bezier(.2,1.6,.4,1)}.late-b{animation:lateb .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes latea{40%{transform:scale(1.18)}}
+@keyframes lateb{40%{transform:scale(1.18)}}
+.brinca{animation:brinca .45s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes brinca{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.respira{animation:respira 2.6s ease-in-out infinite}
+@keyframes respira{50%{box-shadow:0 0 0 16px rgba(255,194,32,.08),0 0 70px rgba(255,194,32,.45)}}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#FFC220}
+.solo-lectores{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.marca{max-width:100%;transition:width .8s cubic-bezier(.6,0,.2,1)}
+.oculto{--lx:-999px;--ly:-999px;--lr:90px;-webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 0,#000 38%,transparent 100%);mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),#000 0,#000 38%,transparent 100%)}
+.letra{position:absolute;top:0;height:100%;display:block}
+.letra img{position:absolute;top:0;height:100%;max-width:none;pointer-events:none;filter:drop-shadow(0 0 14px rgba(169,221,247,.6))}
+.gira{animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.paso{position:relative;width:44px;height:44px;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.paso[aria-disabled="true"]{cursor:default}
+.paso::after{content:attr(data-nombre);position:absolute;top:42px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;line-height:16px;font-weight:700;color:#001E60;background:#FFFFFF;border-radius:8px;padding:6px 10px;opacity:0;pointer-events:none;transition:opacity .2s}
+.paso:hover::after,.paso:focus-visible::after{opacity:1}
+.paso[aria-current="step"]::after{display:none}
+.casilla{display:flex;align-items:center;gap:12px;box-sizing:border-box;min-height:80px;padding:12px 16px;border-radius:16px;color:#FFFFFF;text-align:left;cursor:pointer;border:1px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.06)}
+.casilla:hover{transform:translateY(-4px);background:rgba(255,255,255,.14);border-color:#FFC220}
+.casilla.llena{border-style:solid;border-color:rgba(255,194,32,.75);background:rgba(255,255,255,.12)}
+.casilla.borrador{border-style:solid;border-color:#FFB3BF}
+.casilla.invita{border-color:#FFC220;animation:respira 2.6s ease-in-out infinite}
+.casilla.activa{border-style:solid;border-color:#FFFFFF;background:rgba(255,255,255,.18)}
+.arbol{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50% 50% 24px 24px}
+.arbol:active{transform:none}
+.arbol::after{content:attr(data-nombre);position:absolute;left:50%;top:58%;transform:translateX(-50%);white-space:nowrap;font-size:14px;font-weight:700;color:#001E60;background:#FFFFFF;border-radius:1000px;padding:10px 16px;opacity:0;pointer-events:none;transition:opacity .2s}
+.arbol:hover::after{opacity:1}
+.cajon{position:absolute;z-index:4;top:16px;right:16px;bottom:16px;width:calc(50% - 24px);box-sizing:border-box;margin:0;padding:72px 32px 24px;display:flex;flex-direction:column;justify-content:safe center;gap:12px;overflow-y:auto;border-radius:28px;background:linear-gradient(160deg,rgba(60,120,230,.30),rgba(0,22,90,.62));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),-24px 24px 70px rgba(0,6,40,.45);animation:abre .45s cubic-bezier(.2,.8,.2,1) both}
+.cajon>*{width:100%;max-width:420px;margin-left:auto;margin-right:auto;box-sizing:border-box;flex-shrink:0}
+@media (max-width:939px){.cajon{width:calc(100% - 32px)}}
+.cajon.cierra{animation:cierra .28s ease-in forwards;pointer-events:none}
+@keyframes abre{from{opacity:0;transform:translateX(40%) scale(.97)}}
+@keyframes cierra{to{opacity:0;transform:translateX(40%) scale(.97)}}
+.descubrir[aria-disabled="true"]{background:rgba(255,255,255,.1)!important;color:#C9DAF7!important;border:1px solid rgba(255,255,255,.28)!important;box-shadow:none!important}
+.descubrir.listo{box-shadow:0 0 0 6px rgba(255,194,32,.20),0 0 36px rgba(255,194,32,.45)}
+.descubrir.pleno{animation:pleno 2.2s ease-in-out infinite}
+@keyframes pleno{0%,100%{box-shadow:0 0 0 6px rgba(255,194,32,.30),0 0 44px rgba(255,194,32,.55)}50%{box-shadow:0 0 0 12px rgba(255,194,32,.16),0 0 84px rgba(255,194,32,.85)}}
+.santa{animation:santa 1.9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes santa{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(18px) brightness(1.8)}}
+.pista{position:absolute;z-index:3;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
+.pista:active{transform:none}
+.pista::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 12px 4px rgba(169,221,247,.8),0 0 42px 14px rgba(77,189,245,.35);animation:pista 2.8s ease-in-out infinite}
+@keyframes pista{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
+.colgada{width:252px;animation:cuelga 1.6s cubic-bezier(.25,.9,.3,1) both}
+@keyframes cuelga{0%{opacity:0;transform:translateY(-30px) rotate(-7deg)}40%{opacity:1;transform:rotate(3.2deg)}68%{transform:rotate(-1.4deg)}100%{transform:none}}
+.mece{position:relative;display:block;padding-top:26px;transform-origin:50% 0;color:#001E60;text-decoration:none;filter:drop-shadow(0 16px 24px rgba(0,8,40,.5))}
+a.mece:hover{color:#001E60}
+.mece:hover,.mece:focus-within{animation:mece 1.8s ease-in-out}
+@keyframes mece{20%{transform:rotate(2.6deg)}45%{transform:rotate(-1.8deg)}70%{transform:rotate(.8deg)}}
+.e-ver:focus-visible{outline:3px solid #FFC220;outline-offset:3px}
+.hilo{position:absolute;z-index:1;left:50%;top:0;width:1.5px;height:48px;margin-left:-.75px;background:linear-gradient(rgba(255,224,150,0),#E5B94E 45%)}
+.argolla{position:absolute;z-index:1;left:50%;top:38px;width:20px;height:20px;margin-left:-10px;box-sizing:border-box;border:2px solid #E5B94E;border-radius:50%}
+.etiqueta{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:6px;box-sizing:border-box;padding:46px 16px 16px;text-align:center;background:linear-gradient(165deg,#FFFFFF 0%,#EFF5FF 55%,#D3E3FF 100%);clip-path:polygon(24% 0,76% 0,100% 40px,100% calc(100% - 12px),calc(100% - 4px) calc(100% - 4px),calc(100% - 12px) 100%,12px 100%,4px calc(100% - 4px),0 calc(100% - 12px),0 40px);-webkit-mask-image:radial-gradient(circle at 50% 22px,transparent 8px,#000 9px);mask-image:radial-gradient(circle at 50% 22px,transparent 8px,#000 9px)}
+.etiqueta::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:40%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent);transition:left .8s ease}
+.mece:hover .etiqueta::after,.mece:focus-within .etiqueta::after{left:130%}
+.e-titulo{display:flex;align-items:center;justify-content:center;font-size:21px;line-height:26px;font-weight:700;letter-spacing:-.01em}
+.e-filo{width:28px;height:2px;border-radius:2px;background:#FFC220}
+.e-precio{font-size:30px;line-height:34px;font-weight:900;letter-spacing:-.02em;color:#0053E2}
+.e-razon{width:100%;margin:0;font-size:13px;line-height:18px;text-align:left;color:#1F2E55}
+.e-razon b{display:block;margin-bottom:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4A5A85}
+.e-enlaces{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:4px}
+.e-ver{min-height:32px;padding:0 14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:1000px;border:1.5px solid #001E60;color:#001E60;text-decoration:none;font-size:13px;font-weight:700;transition:background-color .25s,color .25s}
+.e-ver:hover,.e-ver:focus-visible{background:#001E60;color:#FFFFFF}
+.vision-santa{margin:12px auto 0;max-width:640px;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)}
+.vision-santa figcaption{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#A9DDF7}
+.vision-santa blockquote{margin:4px 0 0;font-size:18px;line-height:26px;font-style:italic}
+@media (max-height:800px){.etiqueta{gap:5px;padding:42px 14px 14px}.e-titulo{min-height:44px;font-size:19px;line-height:22px}.e-precio{font-size:30px;line-height:34px}.e-ver{margin-top:4px;min-height:32px}}
+.acceso{box-sizing:border-box;width:100%;max-width:380px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:24px;background:linear-gradient(160deg,rgba(60,120,230,.34),rgba(0,22,90,.66));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.acceso label{font-size:14px;font-weight:700;margin-top:6px}
+.acceso .campo{padding:0 16px;min-height:48px}
+.acceso .pin{letter-spacing:.5em;font-weight:700;text-align:center;padding-left:.5em}
+.pestanas{display:flex;gap:4px;padding:3px;border-radius:1000px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);margin-bottom:6px}
+.pestanas button{flex:1;min-height:40px;padding:0 10px;border:0;border-radius:1000px;background:transparent;color:#FFFFFF;font-size:14px;font-weight:700;cursor:pointer}
+.pestanas button[aria-pressed="true"]{background:#FFFFFF;color:#001E60}
+.nota-acceso{min-height:20px;margin:2px 0 6px;font-size:13px;line-height:18px;color:#FFB3BF}
+.nota-acceso.guia{color:#A9DDF7}
+.aviso-amigos{margin:0;max-width:380px;font-size:12.5px;line-height:18px;color:#C9DAF7;text-shadow:0 2px 14px rgba(0,8,40,.9)}
+@media (max-width:600px){
+.tags{flex-shrink:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:18px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:6px 24px 14px;-webkit-overflow-scrolling:touch}
+.tags .colgada{flex:0 0 252px;scroll-snap-align:center}
+.tags::-webkit-scrollbar{display:none}
+@media (max-height:720px){.nota-libros{display:none}}
+.zona-espera{top:62%!important}
+.zona-espera h1{font-size:26px!important;line-height:32px!important}
+.zona-espera p{font-size:16px!important;line-height:22px!important}
+.pasos-nav{left:2px!important;right:auto!important;margin:0!important;top:18px!important}
+.casilla{flex-direction:column;justify-content:center;gap:6px;min-height:96px;padding:10px 6px;text-align:center}
+.casilla .cas-c{align-items:center}
+.casilla .cas-t{white-space:normal!important;font-size:14px!important;line-height:18px}
+.casilla:hover{transform:none}
+.libro:hover{transform:none}
+}
+.aviso-red{box-sizing:border-box;width:100%;max-width:440px;padding:24px 28px;display:flex;flex-direction:column;align-items:center;gap:10px;border-radius:24px;background:linear-gradient(160deg,rgba(60,120,230,.34),rgba(0,22,90,.66));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.idiomas{position:absolute;z-index:5;top:24px;right:92px;height:48px;box-sizing:border-box;display:flex;align-items:center;gap:2px;padding:3px;border-radius:1000px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.idiomas button{min-width:44px;height:40px;padding:0 10px;border:0;border-radius:1000px;background:transparent;color:#FFFFFF;font-size:14px;font-weight:700;letter-spacing:.04em;cursor:pointer}
+.idiomas button:hover{background:rgba(255,255,255,.14)}
+.idiomas button[aria-pressed="true"]{background:#FFFFFF;color:#001E60}
+.credito{position:absolute;left:24px;right:24px;bottom:16px;text-align:center;font-size:13px;line-height:19px;color:#C9DAF7;text-shadow:0 2px 12px rgba(0,8,40,.9)}
+.credito strong{display:block;font-weight:700;color:#FFFFFF}
+.bocina:hover{box-shadow:0 0 0 6px rgba(255,255,255,.14)}
+@media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div ref="{{ raiz }}" lang="{{ idioma }}" onPointerMove="{{ mueve }}" onPointerLeave="{{ fuera }}" onPointerDown="{{ toca }}" onClick="{{ activa }}" onKeyDown="{{ tecla }}" style="width:100%;height:100vh;height:100dvh;min-height:560px;position:relative;overflow:hidden;background:radial-gradient(120% 100% at 50% 30%,#0A47B8 0%,#001E60 58%,#000B28 100%);color:#FFFFFF;font-family:'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif">
+<canvas ref="{{ fondo }}" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas>
+<div role="status" class="solo-lectores">{{ aviso }}</div>
+
+<sc-if value="{{ conBocina }}" hint-placeholder-val="{{ true }}">
+<div class="idiomas" data-bocina="1" role="group" aria-label="{{ t.idiomaGrupo }}">
+  <button type="button" lang="es" onClick="{{ ponEs }}" aria-pressed="{{ esEs }}" aria-label="ES, español">ES</button>
+  <button type="button" lang="en" onClick="{{ ponEn }}" aria-pressed="{{ esEn }}" aria-label="EN, English">EN</button>
+</div>
+<button type="button" data-bocina="1" class="bocina" onClick="{{ sonar }}" aria-label="{{ etiquetaSonido }}" style="position:absolute;z-index:5;top:24px;right:32px;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#0053E2;color:#FFFFFF;display:flex;align-items:center;justify-content:center;cursor:pointer">
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6.5 9H3v6h3.5L11 19z"></path><sc-if value="{{ suena }}" hint-placeholder-val="{{ true }}"><path d="M15 9.2a4 4 0 0 1 0 5.6"></path><path d="M17.8 6.4a8 8 0 0 1 0 11.2"></path></sc-if><sc-if value="{{ callado }}" hint-placeholder-val="{{ false }}"><path d="M15.5 9.5l5 5"></path><path d="M20.5 9.5l-5 5"></path></sc-if></svg>
+</button>
+</sc-if>
+
+<sc-if value="{{ conPasos }}" hint-placeholder-val="{{ false }}">
+  <nav class="pasos-nav" aria-label="{{ t.pasosNav }}" style="position:absolute;z-index:3;top:12px;left:0;right:0;margin:0 auto;width:max-content;display:flex">
+    <sc-for list="{{ pasos }}" as="p" hint-placeholder-count="3">
+      <button type="button" class="paso" onClick="{{ p.ir }}" aria-label="{{ p.etiqueta }}" aria-current="{{ p.actual }}" aria-disabled="{{ p.bloqueado }}" data-nombre="{{ p.nombre }}"><span style="{{ p.estilo }}"></span></button>
+    </sc-for>
+  </nav>
+</sc-if>
+
+<sc-if value="{{ enPortada }}" hint-placeholder-val="{{ true }}">
+  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;box-sizing:border-box;text-align:center;user-select:none;-webkit-user-select:none">
+    <sc-if value="{{ conMarca }}" hint-placeholder-val="{{ true }}">
+      <div class="santa marca" style="{{ marca }}">
+        <h1 data-foco="1" tabindex="-1" aria-label="{{ t.marca }}" style="{{ ordenMarca }}">
+          <img src="assets/marca/santa.webp" alt="" draggable="false" style="display:block;width:100%;height:auto">
+          <span ref="{{ secreto }}" class="oculto" aria-hidden="true" style="{{ cajaSecreto }}"><sc-for list="{{ letras }}" as="l" hint-placeholder-count="7"><span data-letra="1" class="letra" style="{{ l.caja }}"><img src="{{ l.src }}" alt="" draggable="false" style="{{ l.imagen }}"></span></sc-for></span>
+        </h1>
+      </div>
+      <sc-if value="{{ sinRed }}" hint-placeholder-val="{{ false }}">
+        <div class="aviso-red entra" role="alert">
+          <svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFC220" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+          <h2 style="margin:0;font-size:22px;line-height:28px;font-weight:700">{{ avisoTitulo }}</h2>
+          <p style="margin:0;font-size:15px;line-height:22px;color:#C9DAF7">{{ avisoTexto }}</p>
+          <button type="button" id="entrar" class="principal" onClick="{{ entrar }}" aria-busy="{{ verificando }}" style="margin-top:8px;min-height:52px;padding:0 36px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer">{{ textoReintentar }}</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ conRed }}" hint-placeholder-val="{{ true }}">
+      <sc-if value="{{ sinForma }}" hint-placeholder-val="{{ true }}">
+      <button type="button" id="entrar" class="principal entra tarde" data-iman="1" onClick="{{ entrar }}" aria-busy="{{ verificando }}" style="min-height:56px;padding:0 36px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+        <sc-if value="{{ verificando }}" hint-placeholder-val="{{ false }}"><svg class="gira" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#001E60" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="30 20"></circle></svg></sc-if>
+        <span>{{ textoEntrar }}</span>
+      </button>
+      </sc-if>
+      <sc-if value="{{ conForma }}" hint-placeholder-val="{{ false }}">
+      <form class="acceso entra" onSubmit="{{ enviaAcceso }}" novalidate="novalidate" aria-labelledby="acceso-titulo">
+        <h2 id="acceso-titulo" class="solo-lectores">{{ t.accesoTitulo }}</h2>
+        <div class="pestanas" role="group" aria-label="{{ t.accesoTitulo }}">
+          <button type="button" onClick="{{ ponNuevo }}" aria-pressed="{{ esNuevo }}">{{ t.primeraVez }}</button>
+          <button type="button" onClick="{{ ponPin }}" aria-pressed="{{ esPin }}">{{ t.yaTengo }}</button>
+        </div>
+        <label for="acc-nombre">{{ t.nombreCompleto }}</label>
+        <input id="acc-nombre" class="campo" type="text" autocomplete="name" autocapitalize="words" value="{{ accNombre }}" onChange="{{ setAccNombre }}" aria-invalid="{{ accMalNombre }}" aria-describedby="acc-nota">
+        <label for="acc-pin">{{ t.pinEtiqueta }}</label>
+        <input id="acc-pin" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="{{ accPin }}" onChange="{{ setAccPin }}" aria-invalid="{{ accMalPin }}" aria-describedby="acc-nota">
+        <sc-if value="{{ esNuevo }}" hint-placeholder-val="{{ true }}">
+          <label for="acc-pin2">{{ t.pinRepite }}</label>
+          <input id="acc-pin2" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="{{ accPin2 }}" onChange="{{ setAccPin2 }}" aria-invalid="{{ accMalPin2 }}" aria-describedby="acc-nota">
+        </sc-if>
+        <div id="acc-nota" role="alert" class="{{ claseNota }}">{{ accNota }}</div>
+        <button type="submit" id="entrar" class="principal" data-iman="1" aria-busy="{{ verificando }}" style="min-height:56px;padding:0 36px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px">
+          <sc-if value="{{ verificando }}" hint-placeholder-val="{{ false }}"><svg class="gira" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7" fill="none" stroke="#001E60" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="30 20"></circle></svg></sc-if>
+          <span>{{ textoEnviar }}</span>
+        </button>
+      </form>
+      </sc-if>
+      <p class="aviso-amigos entra tarde2">{{ t.avisoAmigos }}</p>
+      </sc-if>
+    </sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ sinAbrir }}" hint-placeholder-val="{{ false }}">
+  <button type="button" class="pista" onClick="{{ abre }}" aria-label="{{ t.abrir }}"></button>
+</sc-if>
+
+<sc-if value="{{ enLibros }}" hint-placeholder-val="{{ false }}">
+  <div style="{{ cabeza }}">
+    <h1 data-foco="1" tabindex="-1" class="entra" style="margin:0;font-size:40px;line-height:48px;font-weight:700;letter-spacing:-0.02em">{{ t.hola }}</h1>
+    <div class="entra d1" style="font-size:16px;line-height:22px">{{ guia }}</div>
+    <button type="button" id="casilla-vision" class="{{ claseVision }}" onClick="{{ abreVisionBoard }}" aria-label="{{ etiquetaVision }}" style="pointer-events:auto"><span aria-hidden="true" style="{{ marcaVision }}">{{ iconoVision }}</span><span>{{ textoVision }}</span></button>
+  </div>
+  <button type="button" class="arbol" tabindex="-1" aria-hidden="true" onClick="{{ abrirSiguiente }}" data-nombre="{{ textoArbol }}" style="{{ zonaArbol }}"></button>
+  <div style="{{ pie }}">
+    <div class="entra d2" style="display:flex;justify-content:center;gap:12px">
+      <sc-for list="{{ casillas }}" as="c" hint-placeholder-count="3">
+        <button type="button" id="{{ c.id }}" class="{{ c.clase }}" onClick="{{ c.ir }}" aria-label="{{ c.etiqueta }}" style="{{ c.estilo }}">
+          <span class="{{ c.claseMarca }}" aria-hidden="true" style="{{ c.marca }}">{{ c.icono }}</span>
+          <span class="cas-c" style="display:flex;flex-direction:column;gap:2px;min-width:0">
+            <span class="cas-t" style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.titulo }}</span>
+            <span style="{{ c.estiloSub }}">{{ c.sub }}</span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="min-height:64px;display:flex;align-items:center">
+      <button type="button" id="listo" data-iman="1" class="{{ claseListo }}" onClick="{{ listo }}" aria-disabled="{{ faltaListo }}" style="min-height:56px;padding:0 40px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer">{{ textoListo }}</button>
+    </div>
+  </div>
+  <sc-if value="{{ conCajon }}" hint-placeholder-val="{{ false }}">
+    <form data-cajon="1" class="{{ claseCajon }}" role="dialog" aria-labelledby="cajon-titulo" onSubmit="{{ guardar }}" novalidate="novalidate">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <h2 id="cajon-titulo" style="margin:0;font-size:24px;line-height:30px;font-weight:700">{{ pregunta }}</h2>
+        <button type="button" onClick="{{ cerrarCajon }}" aria-label="{{ t.cerrar }}" style="flex-shrink:0;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.45);border-radius:50%;background:transparent;color:#FFFFFF;font-size:20px;line-height:1;cursor:pointer">✕</button>
+      </div>
+      <sc-if value="{{ conAviso }}" hint-placeholder-val="{{ false }}">
+        <div role="alert" style="font-size:14px;line-height:20px;color:#001E60;background:#FFC220;border-radius:8px;padding:10px 12px">{{ avisoCajon }}</div>
+      </sc-if>
+      <sc-if value="{{ modoLibro }}" hint-placeholder-val="{{ true }}">
+      <div class="{{ animaTarjeta }}" style="display:flex;flex-direction:column;gap:6px">
+        <label for="titulo" style="font-size:14px;font-weight:500">{{ t.nombreObsequio }}</label>
+        <input id="titulo" class="campo" type="text" value="{{ titulo }}" onChange="{{ setTitulo }}" required="required" aria-invalid="{{ malTitulo }}" aria-describedby="nota-titulo">
+        <div id="nota-titulo" style="min-height:18px;font-size:13px;line-height:18px;color:#FFB3BF"><sc-if value="{{ malTitulo }}" hint-placeholder-val="{{ false }}">{{ t.faltaNombre }}</sc-if></div>
+        <label for="razon" style="font-size:14px;font-weight:500">{{ t.razonEtiqueta }}</label>
+        <textarea id="razon" class="campo campo-area" rows="2" maxlength="300" onChange="{{ setRazon }}" aria-invalid="{{ malRazon }}" aria-describedby="ayuda-razon nota-razon" placeholder="{{ t.razonEjemplo }}">{{ razon }}</textarea>
+        <div id="ayuda-razon" style="font-size:13px;line-height:18px;color:#A9DDF7">{{ t.razonAyuda }} <span aria-hidden="true">{{ cuentaRazon }}</span></div>
+        <div id="nota-razon" style="font-size:13px;line-height:18px;color:#FFB3BF"><sc-if value="{{ malRazon }}" hint-placeholder-val="{{ false }}">{{ t.faltaRazon }}</sc-if></div>
+        <label for="link" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500">{{ t.linkEtiqueta }} <sc-if value="{{ linkBien }}" hint-placeholder-val="{{ false }}"><svg class="brinca" width="14" height="14" viewBox="0 0 14 14" role="img" aria-label="{{ t.linkValido }}"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#8CF0B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></label>
+      <input id="link" class="campo" type="url" placeholder="{{ t.pegaLink }}" value="{{ link }}" onChange="{{ setLink }}" aria-invalid="{{ malLink }}" aria-describedby="nota-link">
+      <div id="nota-link" style="min-height:18px;font-size:13px;line-height:18px;color:#FFB3BF"><sc-if value="{{ malLink }}" hint-placeholder-val="{{ false }}">{{ t.revisaLink }}</sc-if></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <label for="precio" style="font-size:14px;font-weight:500">{{ t.precio }}</label>
+        <div class="{{ late }}" style="font-size:24px;font-weight:900;background:#FFC220;color:#001E60;border-radius:8px;padding:4px 12px;font-variant-numeric:tabular-nums">{{ precioTexto }}</div>
+      </div>
+      <input id="precio" type="range" min="{{ precioMin }}" max="{{ precioMax }}" step="1" value="{{ precioBarra }}" onChange="{{ setPrecio }}" onClick="{{ setPrecio }}" aria-valuetext="{{ precioTexto }}" aria-describedby="nota-precio">
+      <div aria-hidden="true" style="display:flex;justify-content:space-between;font-size:13px;color:#A9DDF7"><span>{{ textoMin }}</span><span>{{ textoMax }}</span></div>
+      <div id="nota-precio" style="min-height:18px;font-size:13px;line-height:18px;color:#FFB3BF"><sc-if value="{{ guiaPrecio }}" hint-placeholder-val="{{ false }}"><span style="color:#A9DDF7">{{ t.muevePrecio }}</span></sc-if><sc-if value="{{ malPrecio }}" hint-placeholder-val="{{ false }}">{{ t.eligePrecio }}</sc-if></div>
+      <label for="link2" style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500">{{ t.link2Etiqueta }} <sc-if value="{{ link2Bien }}" hint-placeholder-val="{{ false }}"><svg class="brinca" width="14" height="14" viewBox="0 0 14 14" role="img" aria-label="{{ t.linkValido }}"><path d="M2 7.5l3.2 3L12 3.5" fill="none" stroke="#8CF0B8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if></label>
+      <input id="link2" class="campo" type="url" placeholder="{{ t.pegaLink }}" value="{{ link2 }}" onChange="{{ setLink2 }}" aria-invalid="{{ malLink2 }}" aria-describedby="nota-link2">
+      <div id="nota-link2" style="font-size:13px;line-height:18px;color:#FFB3BF"><sc-if value="{{ malLink2 }}" hint-placeholder-val="{{ false }}">{{ t.revisaLink }}</sc-if></div>
+      <div style="font-size:13px;line-height:18px;color:#A9DDF7">{{ t.linkAyuda }}</div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ modoVision }}" hint-placeholder-val="{{ false }}">
+        <div class="{{ animaTarjeta }}" style="display:flex;flex-direction:column;gap:6px">
+          <p id="ayuda-vision" style="margin:0 0 6px;font-size:14px;line-height:20px;color:#A9DDF7">{{ t.visionAyuda }}</p>
+          <label for="vision" style="font-size:14px;font-weight:500">{{ t.visionEtiqueta }}</label>
+          <textarea id="vision" class="campo campo-area" rows="6" maxlength="400" onChange="{{ setVision }}" aria-invalid="{{ malVision }}" aria-describedby="ayuda-vision nota-vision" placeholder="{{ t.visionEjemplo }}">{{ visionTexto }}</textarea>
+          <div id="nota-vision" style="min-height:18px;font-size:13px;line-height:18px;color:#FFB3BF"><span aria-hidden="true" style="color:#A9DDF7">{{ cuentaVision }}</span> <sc-if value="{{ malVision }}" hint-placeholder-val="{{ false }}">{{ t.faltaVision }}</sc-if></div>
+        </div>
+      </sc-if>
+      <button type="submit" id="guardar" data-iman="1" class="principal" style="flex-shrink:0;min-height:56px;margin-top:8px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;box-shadow:{{ anillo }};font-size:16px;font-weight:700;cursor:pointer">{{ boton }}</button>
+      <sc-if value="{{ conQuitar }}" hint-placeholder-val="{{ false }}">
+        <button type="button" onClick="{{ quitar }}" style="flex-shrink:0;min-height:44px;border:0;background:transparent;color:#FFFFFF;font-size:14px;font-weight:700;text-decoration:underline;cursor:pointer">{{ t.quitar }}</button>
+      </sc-if>
+    </form>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ enNombre }}" hint-placeholder-val="{{ false }}">
+  <h1 data-foco="1" tabindex="-1" class="solo-lectores">{{ nombreAccesible }}</h1>
+  <sc-if value="{{ mostrado }}" hint-placeholder-val="{{ false }}">
+    <div class="entra" style="{{ rotuloNombre }}">{{ t.teToco }}</div>
+    <div style="{{ zonaLibros }}">
+      <sc-if value="{{ conDepartamento }}" hint-placeholder-val="{{ false }}">
+        <!-- [integración] compacto (margen negativo) para que a 1280×720 todo quepa sin scroll -->
+        <div class="entra" style="margin-bottom:-8px;text-align:center;font-size:16px;line-height:20px;color:#A9DDF7;text-shadow:0 2px 18px rgba(0,8,40,.9)">{{ departamento }}</div>
+      </sc-if>
+      <sc-if value="{{ conVisionSanta }}" hint-placeholder-val="{{ false }}">
+        <figure class="entra d1 vision-santa"><figcaption>{{ t.visionDe }}</figcaption><blockquote>{{ visionSanta }}</blockquote></figure>
+      </sc-if>
+      <sc-if value="{{ sinObsequios }}" hint-placeholder-val="{{ false }}">
+        <p class="entra d2" style="margin:0 auto;max-width:520px;text-align:center;font-size:17px;line-height:24px;text-shadow:0 2px 18px rgba(0,8,40,.9)">{{ t.sinObsequios }}</p>
+      </sc-if>
+      <sc-if value="{{ conLibros }}" hint-placeholder-val="{{ true }}">
+        <p class="entra d2 nota-libros" style="margin:0 auto;max-width:560px;text-align:center;font-size:14px;line-height:20px;color:#A9DDF7;text-shadow:0 2px 18px rgba(0,8,40,.9)">{{ t.librosNota }}</p>
+      </sc-if>
+      <div class="tags" style="display:flex;flex-wrap:wrap;justify-content:center;gap:36px">
+        <sc-for list="{{ opciones }}" as="o" hint-placeholder-count="3">
+          <div class="colgada" style="{{ o.espera }}">
+            <div class="mece" role="group" aria-label="{{ o.etiqueta }}">
+              <span class="hilo" aria-hidden="true"></span><span class="argolla" aria-hidden="true"></span>
+              <div class="etiqueta">
+                <span class="e-titulo">{{ o.titulo }}</span>
+                <span class="e-filo" aria-hidden="true"></span>
+                <p class="e-razon"><b>{{ t.porque }}</b>{{ o.razon }}</p>
+                <span class="e-precio">{{ o.precio }}</span>
+                <div class="e-enlaces">
+                  <sc-if value="{{ o.conLink1 }}" hint-placeholder-val="{{ false }}"><a class="e-ver" href="{{ o.link }}" target="_blank" rel="noopener" aria-label="{{ o.etiquetaLink }}">{{ o.textoLink }}</a></sc-if>
+                  <sc-if value="{{ o.conLink2 }}" hint-placeholder-val="{{ false }}"><a class="e-ver" href="{{ o.link2 }}" target="_blank" rel="noopener" aria-label="{{ o.etiquetaLink2 }}">{{ o.textoLink2 }}</a></sc-if>
+                </div>
+              </div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      </div>
+      <div class="entra d5" style="{{ pieRevelacion }}">
+        <button type="button" class="principal" data-iman="1" onClick="{{ aFinal }}" style="min-height:56px;padding:0 40px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer">{{ t.continuar }}</button>
+        <div style="display:flex;align-items:center;gap:16px">
+          <button type="button" onClick="{{ ocultar }}" aria-pressed="{{ oculto }}" style="min-height:44px;border:0;background:transparent;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer">{{ textoOcultar }}</button>
+          <sc-if value="{{ conEjemplo }}" hint-placeholder-val="{{ true }}"><span style="font-size:12px;color:#A9DDF7">{{ t.ejemplo }}</span></sc-if>
+        </div>
+      </div>
+  </sc-if>
+</sc-if>
+
+<sc-if value="{{ enEspera }}" hint-placeholder-val="{{ false }}">
+  <div class="zona-espera" style="position:absolute;left:24px;right:24px;top:69%;bottom:12px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:10px;overflow-y:auto;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)">
+    <h1 data-foco="1" tabindex="-1" class="entra" style="margin:0;font-size:30px;line-height:36px;font-weight:700;letter-spacing:-0.01em">{{ t.esperaTitulo }}</h1>
+    <p class="entra d2" style="margin:0;max-width:520px;font-size:17px;line-height:24px;color:#A9DDF7">{{ t.esperaTexto }}</p>
+    <button type="button" class="principal entra d4" data-iman="1" onClick="{{ aObsequios }}" style="flex-shrink:0;margin-top:10px;min-height:52px;padding:0 36px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer">{{ t.verObsequios }}</button>
+    <sc-if value="{{ conFechaEvento }}" hint-placeholder-val="{{ false }}"><button type="button" class="entra d5" onClick="{{ aFecha }}" style="flex-shrink:0;min-height:44px;border:0;background:transparent;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer">{{ t.verFecha }}</button></sc-if>
+  </div>
+</sc-if>
+
+<sc-if value="{{ enFinal }}" hint-placeholder-val="{{ false }}">
+  <div style="position:absolute;left:24px;right:24px;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)">
+    <h1 data-foco="1" tabindex="-1" class="solo-lectores">{{ t.finalTitulo }}</h1>
+    <div class="entra tarde" style="font-size:28px;line-height:36px;font-weight:700;letter-spacing:-0.01em">{{ t.lugar }}</div>
+    <div class="entra tarde2" style="font-size:19px;color:#A9DDF7">{{ t.trae }}</div>
+  </div>
+</sc-if>
+
+<canvas ref="{{ magia }}" aria-hidden="true" style="position:absolute;z-index:6;left:0;top:0;width:100%;height:100%;pointer-events:none"></canvas>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"desde":{"editor":"enum","options":["portada","login","libros","nombre","final","sin-vpn","sin-match"],"default":"portada"},"nombre":{"editor":"text","default":"Ana Ejemplo"},"idioma":{"editor":"enum","options":["es","en"],"default":"es"},"$preview":{"width":1440,"height":900}}'>
+var CHISPA = [
+  'M460.1,151.9L459.8,147.5L458.2,143.4L455.4,140.0L451.8,137.5L447.6,136.1L444.7,135.9L440.3,136.7L436.4,138.7L433.3,141.8L431.1,145.6L420.4,185.6L392.0,201.9L398.5,177.2L398.6,172.2L397.2,167.4L393.4,162.0L390.7,160.0L386.2,158.0L382.9,157.5L377.9,157.9L371.9,160.6L368.3,164.1L365.9,168.5L350.4,226.0L255.1,280.9L251.6,283.5L248.7,286.6L246.4,290.3L244.9,294.3L244.2,298.6L244.7,305.0L246.1,309.1L248.2,312.8L251.1,316.1L254.5,318.7L260.4,321.3L266.9,322.0L273.2,320.8L277.1,319.1L372.4,264.1L429.9,279.4L436.5,279.2L442.6,276.5L447.1,271.6L449.4,265.4L449.2,258.8L446.5,252.7L443.0,249.1L438.7,246.7L414.0,240.0L442.4,223.7L482.3,234.3L488.2,234.1L493.5,231.7L496.7,228.6L499.3,223.4L499.6,217.5L498.4,213.3L496.0,209.6L492.7,206.8L488.6,205.0L479.1,202.4L507.5,186.1L511.0,183.5L515.2,178.6L517.1,174.7L518.2,170.6L518.5,166.3L517.9,162.0L515.5,156.0L513.0,152.5L509.9,149.5L504.2,146.4L497.9,145.0L493.6,145.2L489.4,146.2L485.5,147.9L457.1,164.3z',
+  'M491.4,394.0L495.0,391.5L497.8,388.0L499.4,383.9L499.7,379.5L498.8,375.2L496.7,371.4L493.5,368.3L491.0,366.8L486.7,365.6L482.3,365.7L442.4,376.3L414.0,360.0L438.7,353.3L443.0,350.9L446.5,347.3L448.2,344.4L449.5,339.6L449.1,333.0L447.1,328.4L445.1,325.7L439.7,321.9L434.9,320.5L429.9,320.6L372.4,335.9L277.1,280.9L273.2,279.2L266.9,278.0L262.5,278.3L258.4,279.4L254.5,281.3L251.1,283.9L248.2,287.2L246.1,290.9L244.3,297.1L244.2,301.4L244.9,305.7L247.4,311.6L251.6,316.5L255.1,319.1L350.4,374.0L365.9,431.5L369.4,437.2L374.7,441.0L381.2,442.5L387.7,441.5L393.4,438.0L397.2,432.6L398.6,427.8L398.5,422.8L392.0,398.1L420.4,414.4L431.1,454.4L434.2,459.3L439.0,462.8L443.2,464.0L449.1,463.6L454.3,461.0L457.4,457.8L459.4,453.9L460.2,449.6L459.7,445.2L457.1,435.7L485.5,452.1L489.4,453.8L493.6,454.8L497.9,455.0L504.2,453.6L509.9,450.5L513.0,447.5L515.5,444.0L517.3,440.1L518.3,435.9L518.2,429.4L516.2,423.3L513.9,419.6L511.0,416.5L507.5,413.9L479.1,397.6z',
+  'M297.4,542.1L301.4,544.0L305.7,544.6L310.1,544.0L314.1,542.1L317.3,539.1L319.6,535.3L320.7,531.1L320.7,528.1L319.6,523.9L317.3,520.1L288.1,490.8L288.1,458.0L306.3,476.1L310.5,478.6L315.4,479.8L318.7,479.8L323.5,478.6L329.1,474.9L332.7,469.4L334.0,464.6L334.0,461.2L332.7,456.4L330.2,452.1L288.1,410.0L288.1,300.0L287.7,295.7L286.5,291.6L284.4,287.8L280.1,283.0L276.5,280.6L272.5,278.9L268.3,278.1L264.0,278.1L259.7,278.9L255.8,280.6L250.6,284.4L246.7,289.6L244.6,295.7L244.1,300.0L244.1,410.0L202.1,452.1L199.0,458.0L198.3,464.6L200.2,470.9L204.4,476.1L210.3,479.2L216.9,479.8L221.7,478.6L226.0,476.1L244.1,458.0L244.1,490.8L214.9,520.1L212.2,525.2L211.6,531.1L212.7,535.3L215.9,540.2L220.8,543.5L225.1,544.5L229.5,544.3L233.6,542.8L237.1,540.2L244.1,533.2L244.1,566.0L244.6,570.3L246.7,576.4L249.1,580.0L252.2,583.0L257.7,586.3L261.8,587.6L266.1,588.0L270.4,587.6L274.6,586.3L280.1,583.0L283.1,580.0L285.5,576.4L287.7,570.3L288.1,566.0L288.1,533.2z',
+  'M72.1,448.1L72.5,452.5L74.1,456.6L76.8,460.0L80.5,462.5L84.6,463.9L87.6,464.1L91.9,463.3L95.8,461.3L99.0,458.2L101.1,454.4L111.9,414.4L140.3,398.1L133.7,422.8L133.6,427.8L135.0,432.6L138.9,438.0L141.5,440.0L146.1,442.0L152.7,442.4L156.0,441.6L160.4,439.4L164.0,435.9L166.4,431.5L181.9,374.0L277.1,319.1L280.6,316.5L283.6,313.4L285.9,309.7L287.8,303.6L288.1,299.3L287.6,295.0L286.2,290.9L284.0,287.2L279.5,282.5L275.9,280.3L271.8,278.7L265.4,278.0L259.1,279.2L255.1,280.9L159.9,335.9L102.4,320.6L95.7,320.8L89.7,323.5L85.2,328.4L82.8,334.6L83.0,341.2L85.8,347.3L89.2,350.9L93.6,353.3L118.3,360.0L89.9,376.3L49.9,365.7L44.1,365.9L38.8,368.3L35.6,371.4L33.0,376.6L32.6,382.5L33.8,386.7L36.2,390.4L39.6,393.2L43.6,395.0L53.2,397.6L24.8,413.9L21.3,416.5L17.1,421.4L15.2,425.3L14.1,429.4L14.0,435.9L14.9,440.1L16.7,444.0L19.2,447.5L22.4,450.5L28.0,453.6L32.2,454.7L36.5,455.0L42.8,453.8L46.8,452.1L75.2,435.7z',
+  'M40.9,206.0L37.2,208.5L34.5,212.0L32.9,216.1L32.5,220.5L33.5,224.8L34.8,227.4L37.6,230.8L41.3,233.2L45.5,234.4L49.9,234.3L89.9,223.7L118.3,240.0L93.6,246.7L89.2,249.1L85.8,252.7L83.0,258.8L82.6,262.1L83.2,267.0L84.3,270.2L87.2,274.3L92.6,278.1L97.4,279.5L102.4,279.4L159.9,264.1L255.1,319.1L259.1,320.8L265.4,322.0L269.7,321.7L273.9,320.6L277.7,318.7L281.2,316.1L284.0,312.8L286.2,309.1L287.9,302.9L287.8,296.4L286.7,292.3L284.8,288.4L280.6,283.5L277.1,280.9L181.9,226.0L166.4,168.5L162.9,162.8L157.5,159.0L151.1,157.5L144.5,158.5L138.9,162.0L135.0,167.4L133.6,172.2L133.7,177.2L140.3,201.9L111.9,185.6L101.1,145.6L98.0,140.7L93.3,137.2L89.1,136.0L83.2,136.4L78.0,139.0L74.9,142.2L72.9,146.1L72.1,150.4L72.6,154.8L75.2,164.3L46.8,147.9L42.8,146.2L38.6,145.2L34.3,145.0L28.0,146.4L22.4,149.5L19.2,152.5L16.7,156.0L14.9,159.9L14.0,164.1L14.1,170.6L16.0,176.7L18.3,180.4L21.3,183.5L24.8,186.1L53.2,202.4z',
+  'M234.9,57.9L230.9,56.0L226.5,55.4L222.2,56.0L218.2,57.9L215.9,59.8L213.3,63.3L211.8,67.5L211.6,71.9L212.7,76.1L214.9,79.9L244.1,109.2L244.1,142.0L226.0,123.9L221.7,121.4L216.9,120.2L210.3,120.8L207.2,122.1L203.2,125.1L201.1,127.6L199.0,132.2L198.3,138.8L199.5,143.6L202.1,147.9L244.1,190.0L244.1,300.0L244.6,304.3L245.8,308.4L247.8,312.2L252.2,317.0L255.8,319.4L259.7,321.1L264.0,321.9L268.3,321.9L272.5,321.1L276.5,319.4L281.7,315.6L285.5,310.4L287.7,304.3L288.1,300.0L288.1,190.0L330.2,147.9L333.3,142.0L334.0,135.4L332.0,129.1L327.8,123.9L322.0,120.8L315.4,120.2L310.5,121.4L306.3,123.9L288.1,142.0L288.1,109.2L317.3,79.9L320.1,74.8L320.7,68.9L319.6,64.7L316.3,59.8L312.8,57.2L307.2,55.5L302.8,55.7L298.7,57.2L295.1,59.8L288.1,66.8L288.1,34.0L287.7,29.7L286.5,25.6L284.4,21.8L280.1,17.0L274.6,13.7L270.4,12.4L266.1,12.0L261.8,12.4L257.7,13.7L252.2,17.0L247.8,21.8L245.8,25.6L244.6,29.7L244.1,34.0L244.1,66.8z'
+];
+// Spark con volumen: celdas de 368x412 -> 0 amarillo, 1 apagado, 2 a 7 un pétalo cada una
+var HOJA_SPARK = 'assets/marca/copo-volumen.webp';
+// Cinco tonos del Spark con volumen (celdas de 92x103): amarillo, crema, hielo, cielo, azul
+var HOJA_COLORES = 'assets/marca/copo-colores.webp';
+// Letras de nieve de la fecha: fila 0 en reposo, fila 1 encendida por dentro. [x, ancho, inicio, fin]
+var HOJA_FECHA = 'assets/letras/fecha.webp';
+var FECHA = {"alto":434,"g":{"0":[0,365,63,301],"1":[365,284,61,215],"2":[649,367,64,305],"3":[1016,365,63,301],"4":[1381,355,61,286],"5":[1736,334,61,270],"6":[2070,345,63,281],"7":[2415,348,61,287],"8":[2763,354,63,290],"9":[3117,345,63,281],"d":[3462,362,64,291],"e":[3824,350,63,286],"i":[4174,223,72,151],"c":[4397,336,66,270],"m":[4733,464,70,394],"b":[5197,361,70,296],"r":[5558,301,71,240],"D":[5859,405,70,340]}};
+// Letras de nieve del nombre de ejemplo (mismo volumen que la fecha). [x, ancho, inicio, fin]
+var HOJA_NOMBRE = 'assets/letras/abecedario.webp';
+// Letras de nieve: [x, y, ancho de celda, tinta izquierda, tinta derecha, perfil izquierdo, perfil derecho]
+var NOMBRE = {"alto":393,"base":283,"esc":0.62,"g":{"A":[0,0,262,35,226,[-1,-1,-1,-1,-1,123,107,99,91,84,75,68,60,52,44,37,35,38,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,139,154,163,170,178,186,194,202,210,217,225,226,223,-1,-1,-1,-1,-1,-1]],"B":[262,0,239,43,198,[-1,-1,-1,-1,-1,55,44,43,43,43,43,43,43,43,43,43,43,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,149,175,187,191,192,191,189,196,198,198,195,187,171,-1,-1,-1,-1,-1,-1]],"C":[501,0,245,39,205,[-1,-1,-1,-1,-1,113,79,61,50,44,40,39,40,41,46,55,69,90,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,165,196,205,205,197,97,89,91,183,200,204,204,187,-1,-1,-1,-1,-1,-1]],"D":[746,0,251,43,211,[-1,-1,-1,-1,-1,56,44,43,43,43,43,43,43,43,43,43,43,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,135,171,189,200,206,210,211,210,208,203,195,182,160,-1,-1,-1,-1,-1,-1]],"E":[997,0,236,46,196,[-1,-1,-1,-1,-1,59,47,46,46,46,46,46,46,46,46,46,46,48,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,183,195,196,194,96,165,168,167,156,186,195,196,193,-1,-1,-1,-1,-1,-1]],"F":[1233,0,239,46,195,[-1,-1,-1,-1,-1,59,47,46,46,46,46,46,46,46,46,46,46,48,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,184,195,195,194,96,165,167,167,156,95,95,95,92,-1,-1,-1,-1,-1,-1]],"G":[1472,0,264,44,217,[-1,-1,-1,-1,-1,112,81,64,54,48,44,44,44,46,51,59,72,92,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,174,204,211,211,202,213,217,217,217,217,217,214,197,-1,-1,-1,-1,-1,-1]],"H":[1736,0,250,44,205,[-1,-1,-1,-1,-1,57,45,44,44,44,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,193,205,205,205,205,205,205,205,205,205,205,205,203,-1,-1,-1,-1,-1,-1]],"I":[1986,0,136,43,92,[-1,-1,-1,-1,-1,56,44,43,43,43,43,43,43,43,43,43,43,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,80,91,92,92,92,92,92,92,92,92,92,92,90,-1,-1,-1,-1,-1,-1]],"J":[2122,0,216,39,169,[-1,-1,-1,-1,-1,134,122,120,120,120,120,120,120,56,41,39,43,59,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,157,168,169,169,169,169,169,169,169,168,165,156,141,-1,-1,-1,-1,-1,-1]],"K":[2338,0,232,45,189,[-1,-1,-1,-1,-1,58,46,45,45,45,45,45,45,45,45,45,46,48,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,173,187,188,184,168,152,134,141,159,176,188,189,184,-1,-1,-1,-1,-1,-1]],"L":[2570,0,224,47,186,[-1,-1,-1,-1,-1,60,48,47,47,47,47,47,47,47,47,47,47,50,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,83,95,96,96,96,96,96,96,96,99,185,186,184,-1,-1,-1,-1,-1,-1]],"M":[2794,0,290,44,246,[-1,-1,-1,-1,-1,57,44,44,44,44,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,232,245,246,246,246,246,246,246,246,246,246,246,244,-1,-1,-1,-1,-1,-1]],"N":[3084,0,255,43,210,[-1,-1,-1,-1,-1,57,44,43,43,43,43,43,43,43,43,43,43,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,197,209,210,210,210,210,210,210,210,210,210,210,207,-1,-1,-1,-1,-1,-1]],"Ñ":[3339,0,255,43,210,[-1,-1,97,80,76,57,44,43,43,43,43,43,43,43,43,43,43,46,-1,-1,-1,-1,-1,-1],[-1,-1,169,178,177,197,209,210,210,210,210,210,210,210,210,210,210,207,-1,-1,-1,-1,-1,-1]],"O":[3594,0,267,38,229,[-1,-1,-1,-1,-1,107,76,59,49,42,39,38,38,39,44,52,65,85,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,159,190,207,217,224,228,229,229,227,222,214,202,182,-1,-1,-1,-1,-1,-1]],"P":[3861,0,232,45,193,[-1,-1,-1,-1,-1,57,45,45,45,45,45,45,45,45,45,45,45,47,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,139,170,184,190,192,193,191,186,174,150,93,93,91,-1,-1,-1,-1,-1,-1]],"Q":[0,393,285,38,246,[-1,-1,-1,-1,-1,107,76,59,49,42,39,38,38,39,44,52,65,85,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,159,190,207,218,224,228,229,229,227,234,246,246,240,-1,-1,-1,-1,-1,-1]],"R":[285,393,236,46,196,[-1,-1,-1,-1,-1,58,46,46,46,46,46,46,46,46,46,46,46,48,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,140,171,185,191,194,194,192,187,176,186,196,196,190,-1,-1,-1,-1,-1,-1]],"S":[521,393,219,39,179,[-1,-1,-1,-1,-1,80,57,46,43,42,44,50,65,49,39,39,46,62,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,137,162,169,168,158,152,170,177,179,179,177,170,154,-1,-1,-1,-1,-1,-1]],"T":[740,393,246,39,207,[-1,-1,-1,-1,-1,49,39,39,43,99,99,99,99,99,99,99,99,101,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,197,207,207,203,147,147,147,147,147,147,147,147,145,-1,-1,-1,-1,-1,-1]],"U":[986,393,257,44,212,[-1,-1,-1,-1,-1,56,45,44,44,44,44,44,44,45,48,54,65,82,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,201,212,212,212,212,212,212,212,212,208,202,191,174,-1,-1,-1,-1,-1,-1]],"V":[1243,393,267,43,224,[-1,-1,-1,-1,-1,59,43,43,47,54,60,68,75,82,89,96,104,111,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,207,224,224,220,213,206,199,192,185,177,170,163,155,-1,-1,-1,-1,-1,-1]],"W":[1510,393,327,38,288,[-1,-1,-1,-1,-1,54,39,38,42,47,53,58,64,70,75,81,87,93,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,273,288,288,285,279,274,268,262,257,251,245,240,233,-1,-1,-1,-1,-1,-1]],"X":[1837,393,258,40,217,[-1,-1,-1,-1,-1,55,41,40,45,58,72,86,81,67,53,41,40,45,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,202,216,217,213,199,185,171,176,190,204,216,217,212,-1,-1,-1,-1,-1,-1]],"Y":[2095,393,244,37,207,[-1,-1,-1,-1,-1,52,37,37,41,52,63,74,85,95,97,97,97,99,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,191,206,207,202,191,181,169,159,148,146,146,146,144,-1,-1,-1,-1,-1,-1]],"Z":[2339,393,231,38,193,[-1,-1,-1,-1,-1,50,38,38,40,105,93,82,71,59,48,38,38,42,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,174,188,189,186,175,164,152,141,129,181,192,193,191,-1,-1,-1,-1,-1,-1]],"a":[2570,393,224,39,180,[-1,-1,-1,-1,-1,-1,-1,-1,-1,67,51,43,39,39,40,44,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,179,180,180,180,180,180,180,180,178,-1,-1,-1,-1,-1,-1]],"b":[2794,393,224,43,184,[-1,-1,-1,-1,-1,46,43,43,43,43,43,43,43,43,43,43,43,45,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,87,90,91,91,156,171,179,183,184,183,178,169,153,-1,-1,-1,-1,-1,-1]],"c":[3018,393,208,41,167,[-1,-1,-1,-1,-1,-1,-1,-1,-1,69,52,44,41,41,41,45,55,73,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,154,166,166,159,92,161,167,166,153,-1,-1,-1,-1,-1,-1]],"d":[3226,393,224,39,180,[-1,-1,-1,-1,-1,135,133,133,133,68,52,44,40,39,40,45,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,176,180,180,180,180,180,180,180,180,180,180,180,177,-1,-1,-1,-1,-1,-1]],"e":[3450,393,217,39,177,[-1,-1,-1,-1,-1,-1,-1,-1,107,65,50,43,39,39,39,43,52,68,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,120,158,171,177,177,176,166,170,171,165,-1,-1,-1,-1,-1,-1]],"f":[3667,393,182,36,145,[-1,-1,-1,-1,-1,81,67,60,59,38,36,37,49,59,59,59,59,61,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,137,140,140,133,143,145,145,132,108,108,108,108,105,-1,-1,-1,-1,-1,-1]],"g":[3849,393,221,39,177,[-1,-1,-1,-1,-1,-1,-1,-1,-1,66,50,43,39,39,40,45,55,62,52,52,59,94,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,175,177,177,177,177,177,177,177,177,174,167,154,121,-1,-1]],"h":[0,786,221,42,179,[-1,-1,-1,-1,-1,46,42,42,42,42,42,42,42,42,42,42,42,45,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,87,91,91,91,155,169,176,179,179,179,179,179,177,-1,-1,-1,-1,-1,-1]],"i":[221,786,138,44,93,[-1,-1,-1,-1,-1,48,44,44,50,46,45,45,45,45,45,45,45,47,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,90,93,93,88,91,93,93,93,93,93,93,93,91,-1,-1,-1,-1,-1,-1]],"j":[359,786,167,33,123,[-1,-1,-1,-1,-1,78,75,75,80,76,75,75,75,75,75,75,75,68,34,33,33,47,-1,-1],[-1,-1,-1,-1,-1,119,123,123,117,121,122,122,122,122,122,122,122,122,120,114,101,68,-1,-1]],"k":[526,786,208,44,170,[-1,-1,-1,-1,-1,47,44,44,44,44,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,89,92,92,92,150,158,158,148,137,157,169,170,163,-1,-1,-1,-1,-1,-1]],"l":[734,786,154,44,117,[-1,-1,-1,-1,-1,47,44,44,44,44,44,44,44,44,44,44,47,56,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,89,92,92,92,92,92,92,92,92,107,117,117,115,-1,-1,-1,-1,-1,-1]],"m":[888,786,288,43,244,[-1,-1,-1,-1,-1,-1,-1,-1,-1,45,43,43,43,43,43,43,43,45,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,226,237,242,244,244,244,244,244,242,-1,-1,-1,-1,-1,-1]],"n":[1176,786,224,44,180,[-1,-1,-1,-1,-1,-1,-1,-1,-1,45,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,160,172,178,180,180,180,180,180,178,-1,-1,-1,-1,-1,-1]],"ñ":[1400,786,224,44,180,[-1,-1,-1,-1,-1,79,63,60,63,45,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,154,162,161,150,160,172,178,180,180,180,180,180,178,-1,-1,-1,-1,-1,-1]],"o":[1624,786,223,38,184,[-1,-1,-1,-1,-1,-1,-1,-1,101,66,50,42,39,38,39,43,53,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,122,157,172,180,184,184,183,179,170,153,-1,-1,-1,-1,-1,-1]],"p":[1847,786,221,42,182,[-1,-1,-1,-1,-1,-1,-1,-1,-1,43,42,42,42,42,42,42,42,42,42,42,43,55,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,154,170,178,182,182,181,177,167,149,90,90,90,77,-1,-1]],"q":[2068,786,221,38,177,[-1,-1,-1,-1,-1,-1,-1,-1,-1,65,50,42,38,38,39,43,53,71,129,129,130,143,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,176,177,177,177,177,177,177,177,177,177,177,177,164,-1,-1]],"r":[2289,786,187,44,148,[-1,-1,-1,-1,-1,-1,-1,-1,-1,45,44,44,44,44,44,44,44,46,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,147,148,147,135,92,92,92,92,90,-1,-1,-1,-1,-1,-1]],"s":[2476,786,196,40,156,[-1,-1,-1,-1,-1,-1,-1,-1,-1,55,45,44,44,49,48,40,40,49,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,146,149,148,141,153,156,156,153,141,-1,-1,-1,-1,-1,-1]],"t":[2672,786,184,37,146,[-1,-1,-1,-1,-1,-1,63,60,59,39,37,38,49,60,60,61,65,76,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,105,108,109,144,146,145,133,108,127,140,140,138,-1,-1,-1,-1,-1,-1]],"u":[2856,786,223,42,179,[-1,-1,-1,-1,-1,-1,-1,-1,-1,44,42,42,42,42,43,46,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,178,179,179,179,179,179,179,179,177,-1,-1,-1,-1,-1,-1]],"v":[3079,786,224,38,185,[-1,-1,-1,-1,-1,-1,-1,-1,-1,40,38,41,48,57,65,73,82,90,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,183,185,182,175,167,158,150,142,133,-1,-1,-1,-1,-1,-1]],"w":[3303,786,272,37,235,[-1,-1,-1,-1,-1,-1,-1,-1,-1,38,37,39,45,52,59,65,72,79,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,234,235,233,226,220,213,206,200,193,-1,-1,-1,-1,-1,-1]],"x":[3575,786,213,38,174,[-1,-1,-1,-1,-1,-1,-1,-1,-1,42,38,40,53,65,51,39,38,44,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,171,174,172,159,147,161,173,174,168,-1,-1,-1,-1,-1,-1]],"y":[3788,786,223,38,185,[-1,-1,-1,-1,-1,-1,-1,-1,-1,40,38,41,51,61,72,83,87,80,72,69,69,85,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,184,185,182,175,168,161,153,146,139,132,124,117,106,-1,-1]],"z":[0,1179,218,39,179,[-1,-1,-1,-1,-1,-1,-1,-1,-1,46,44,45,61,67,50,39,39,43,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,173,175,174,161,145,170,179,179,177,-1,-1,-1,-1,-1,-1]],"Á":[218,1179,262,35,226,[-1,132,95,94,95,110,107,99,91,84,75,68,60,52,44,37,35,38,-1,-1,-1,-1,-1,-1],[-1,166,173,173,164,139,154,163,170,178,186,194,202,210,217,225,226,223,-1,-1,-1,-1,-1,-1]],"É":[480,1179,236,46,196,[-1,120,91,90,93,59,47,46,46,46,46,46,46,46,46,46,46,48,-1,-1,-1,-1,-1,-1],[-1,164,169,169,154,183,195,196,194,96,165,168,167,156,186,195,196,193,-1,-1,-1,-1,-1,-1]],"Í":[716,1179,146,33,112,[-1,71,35,33,35,50,47,46,46,46,46,46,46,46,46,46,46,48,-1,-1,-1,-1,-1,-1],[-1,106,112,112,103,82,94,95,95,95,95,95,95,95,95,95,95,92,-1,-1,-1,-1,-1,-1]],"Ó":[862,1179,267,38,229,[-1,135,98,96,98,107,76,59,49,42,39,38,38,39,44,52,65,85,-1,-1,-1,-1,-1,-1],[-1,169,176,176,166,159,190,207,217,224,228,229,229,227,222,214,202,182,-1,-1,-1,-1,-1,-1]],"Ú":[1129,1179,257,44,212,[-1,130,93,91,93,56,45,44,44,44,44,44,44,45,48,54,65,82,-1,-1,-1,-1,-1,-1],[-1,164,171,171,161,201,212,212,212,212,212,212,212,212,208,202,191,174,-1,-1,-1,-1,-1,-1]],"Ü":[1386,1179,257,44,212,[-1,80,76,76,80,56,45,44,44,44,44,44,44,45,48,54,65,82,-1,-1,-1,-1,-1,-1],[-1,178,182,182,178,201,212,212,212,212,212,212,212,212,208,202,191,174,-1,-1,-1,-1,-1,-1]],"á":[1643,1179,224,39,180,[-1,-1,-1,-1,126,84,82,83,95,67,51,43,39,39,40,44,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,153,161,161,155,105,179,180,180,180,180,180,180,180,178,-1,-1,-1,-1,-1,-1]],"é":[1867,1179,217,39,177,[-1,-1,-1,-1,123,82,79,80,93,65,50,43,39,39,39,43,52,68,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,150,158,158,152,120,158,171,177,177,176,166,170,171,165,-1,-1,-1,-1,-1,-1]],"í":[2084,1179,151,38,117,[-1,-1,-1,-1,82,40,38,39,51,44,43,43,43,43,43,43,43,45,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,109,117,117,111,61,89,91,91,91,91,91,91,91,89,-1,-1,-1,-1,-1,-1]],"ó":[2235,1179,223,38,184,[-1,-1,-1,-1,126,84,82,83,95,66,50,42,39,38,39,43,53,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,153,161,162,155,122,157,172,180,184,184,183,179,170,153,-1,-1,-1,-1,-1,-1]],"ú":[2458,1179,223,42,179,[-1,-1,-1,-1,126,85,82,83,96,44,42,42,42,42,43,46,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,153,161,161,155,105,178,179,179,179,179,179,179,179,177,-1,-1,-1,-1,-1,-1]],"ü":[2681,1179,223,42,179,[-1,-1,-1,-1,67,59,59,61,-1,44,42,42,42,42,43,46,54,70,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,156,165,165,163,-1,178,179,179,179,179,179,179,179,177,-1,-1,-1,-1,-1,-1]],"-":[2904,1179,184,36,141,[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,45,36,36,40,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,132,141,141,138,-1,-1,-1,-1,-1,-1,-1,-1,-1]],"'":[3088,1179,125,39,85,[-1,-1,-1,-1,-1,53,40,39,39,41,45,52,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,71,84,85,85,83,80,72,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1]],".":[3213,1179,132,40,91,[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,47,40,40,43,-1,-1,-1,-1,-1,-1],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,-1,85,91,91,88,-1,-1,-1,-1,-1,-1]]}};
+var LUCES = 620;
+var VUELTAS = 3.5;
+// Letras de "Secreto": [inicio, ancho, margen, ancho de la imagen, archivo]
+var LETRAS = [[41,270,66,400,'assets/marca/secreto-0.webp'],[309,266,65,396,'assets/marca/secreto-1.webp'],[574,242,69,379,'assets/marca/secreto-2.webp'],[815,201,74,337,'assets/marca/secreto-3.webp'],[1014,266,65,396,'assets/marca/secreto-4.webp'],[1278,209,61,331,'assets/marca/secreto-5.webp'],[1485,280,64,407,'assets/marca/secreto-6.webp']];
+// "Los peces en el río" (villancico tradicional, autor desconocido): [nota MIDI, pulsos] por frase, una sola voz
+var VILLANCICO = [
+  // Estribillo
+  [62,1,64,1, 65,1,65,1,65,1,65,1, 65,2,65,1,65,1, 67,1,65,1,67,1,65,1, 64,2,64,2],
+  [64,1,65,1, 67,1,65,1,67,1,65,1, 64,2,64,1,62,1, 61,1,62,1,64,1,65,1, 62,2,62,2],
+  [65,2,65,1,65,1, 65,2,65,1,65,1, 67,1,65,1,67,1,65,1, 64,4],
+  [65,1, 67,1,65,1,67,1,65,1, 64,2,64,1,62,1, 61,1,62,1,64,1,65,1, 62,4],
+  // Estrofa
+  [65,1, 65,1,65,1,65,1,64,1, 62,1,64,1,62,1,64,1, 61,1,57,4],
+  [67,1, 67,1,67,1,67,1,65,1, 64,1,65,1,64,1,65,1, 64,1,62,4],
+  [65,1, 65,1,65,1,65,1,64,1, 62,1,64,1,62,1,64,1, 61,1,57,4],
+  [67,1, 67,1,67,1,67,1,65,1, 64,1,65,1,64,1,65,1, 64,1,62,4]
+];
+// Notas que caen en tiempo fuerte, por frase: dan el compás
+var ACENTOS = [[2,6,9,13], [2,6,9,13], [0,3,6,10], [1,5,8,12], [1,5,9], [1,5,9], [1,5,9], [1,5,9]];
+var PULSO = .26;
+// Nivel general de salida; un compresor evita que sature
+var VOLUMEN = 4;
+// La misma melodía ya grabada; si no carga, se sintetiza en vivo
+var CINTA = 'assets/audio/peces.mp4';
+var PAUSA = 1.2;
+var VUELO = 2100;
+// La transición de la estrella, en milisegundos
+var ESTRELLA = { pulso: 1000, suelta: 2000, baja: 4600, escribe: 5400, fin: 6900 };
+function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+var PARTES = [[.7, 1], [.45, .7], [0, .45]];
+function azar(i, s) { var x = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return x - Math.floor(x); }
+function tope(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+function suave(k) { return k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2; }
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    // [integración] Con props.api los datos son reales (SSO, obsequios, sorteo); sin ella es el demo.
+    this.api = (props && props.api) || null;
+    this.yo = null; this.asignado = null; this.bloqueado = false; this.devMode = false;
+    this.fechaLimite = null; this.cerrado = false; // [integración] último día para registrar obsequios ('AAAA-MM-DD') y si ya pasó
+    this.fechaEvento = null; this.lugarEvento = ''; this.momentoEs = ''; this.momentoEn = ''; // [integración] el intercambio: de rules.yaml, no escrito a mano
+    this.precioMin = 300; this.precioMax = 400;
+    var pedido = (props && props.desde) || 'portada';
+    var sinRed = pedido === 'sin-vpn', solo = pedido === 'sin-match';
+    var desde = sinRed ? 'login' : solo ? 'espera' : pedido;
+    this.sinMatch = solo;
+    var ya = desde === 'nombre' || desde === 'final' || desde === 'espera';
+    var muestra = function () { return [{ link: 'tienda-ejemplo.com/inspired', link2: '', titulo: 'Inspired', razon: 'Quiero descubrir mejor lo que construimos.', precio: 320 }, { link: 'tienda-ejemplo.com/empowered', link2: '', titulo: 'Empowered', razon: 'Quiero liderar mejor a mi equipo.', precio: 350 }, null]; };
+    var vacio = function () { return { link: '', link2: '', titulo: '', razon: '', precio: null }; };
+    this.state = {
+      fase: desde === 'login' ? 'portada' : desde, santa: desde !== 'portada', mostrado: desde === 'final', ancho: 1440, alto: 900,
+      verificando: false, forma: false, accModo: 'nuevo', accNombre: '', accPin: '', accPin2: '', accError: '', accTocado: false, mudo: false, audible: false,
+      libros: solo ? muestra().map(function (l) { return l || vacio(); }) : [0, 1, 2].map(vacio),
+      sinRed: sinRed, i: 0, idioma: props && props.idioma === 'en' ? 'en' : 'es', intento: false, anima: '', guardando: false, latido: false,
+      guardados: solo ? muestra() : [null, null, null], cajon: false, recien: -1, avisoCajon: '',
+      modo: 'libro', vision: solo ? 'En 2027 quiero aprender a escuchar mejor y a decidir con más claridad.' : '', visionBorrador: solo ? 'En 2027 quiero aprender a escuchar mejor y a decidir con más claridad.' : '',
+      aviso: '', oculto: false, fuera: false
+    };
+    this.encendidas = [ya ? 0 : null, ya ? 0 : null, ya ? 0 : null];
+    this.W = 1440; this.H = 900; this.timers = []; this.prendidas = {}; this.polvo = []; this.rafagas = []; this.musica = null; this.cursor = null; this.arbolVista = 0; this.brinco = [0, 0, 0]; this.revela = null; this.pase = null; this.nombreVisto = 0;
+    this.luces = [];
+    for (var n = 0; n < LUCES; n++) {
+      var alt = Math.pow((n + .5) / LUCES, .62), orilla = n % 10 < 8, tono = azar(n, 73);
+      this.luces.push({
+        h: alt, a: orilla ? alt * VUELTAS * Math.PI * 2 + (n % 2) * Math.PI + (azar(n, 71) - .5) * .35 : azar(n, 71) * 6.28,
+        f: orilla ? .94 + azar(n, 72) * .1 : .2 + azar(n, 72) * .6, orilla: orilla,
+        color: tono < .34 ? 0 : tono < .54 ? 1 : tono < .72 ? 2 : tono < .9 ? 3 : 4,
+        tam: orilla ? .8 + azar(n, 74) * .5 : .55 + azar(n, 74) * .4, fase: azar(n, 75) * 6.28,
+        grupo: Math.floor((LUCES - 1 - n) * 9 / LUCES),
+        on: false, t: 0, x: 0, y: 0, z: 0
+      });
+    }
+    this.cierre = ya; this.sembrado = ya;
+    this.pasePendiente = desde === 'login' && !sinRed;
+    this.visto = desde === 'final' ? 2 : desde === 'nombre' ? 1 : 0;
+    this.revelado = ya && !solo;
+    this.pila = []; this.posados = []; this.pilaVista = 1; this.vuelo = null; this.rastro = [];
+    this.mouse = null; this.reloj = 0; this.giro = 0;
+    this.cometas = []; this.trepas = []; this.chispitas = []; this.bordes = []; this.ondas = [];
+    this.chispaVista = 0; this.cam = null; this.textos = {};
+    this.estela = [];
+    this.prendeEn = [0, 0, 0]; this.premio = null; this.golpes = []; this.compasF = null; this.fechaT0 = null; this.fechaVista = 0;
+    this.copos = [];
+    for (var j = 0; j < 150; j++) {
+      var cerca = j % 4 === 0;
+      this.copos.push({ x: azar(j, 31), y: azar(j, 32), tam: cerca ? 17 + azar(j, 33) * 11 : 7 + azar(j, 33) * 8, v: cerca ? .1 + azar(j, 34) * .04 : .055 + azar(j, 34) * .025, dx: 0, alfa: cerca ? .95 : .55, vx: 0, vy: 0, px: -999, py: -999, espera: desde === 'portada' ? 700 + 7600 * Math.sqrt(j / 150) : 0 });
+    }
+  }
+
+  ponRaiz = (el) => { this.raizEl = el; };
+  ponBoton = (el) => { this.botonEl = el; };
+  ponSecreto = (el) => { this.secretoEl = el; };
+
+  componentDidUpdate(antes) {
+    var idioma = this.props && this.props.idioma;
+    if (antes && antes.idioma !== idioma && (idioma === 'es' || idioma === 'en')) this.cambiaIdioma(idioma);
+  }
+  componentDidMount() {
+    var quieto = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.quieto = quieto;
+    if (this.props && this.props.desde === 'nombre') {
+      if (quieto) this.setState({ mostrado: true });
+      else this.espera(() => { if (this.state.fase === 'nombre') this.empiezaEstrella(); }, 300);
+    }
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) {
+      Promise.all([document.fonts.load("700 100px 'Nunito Web'"), document.fonts.load("900 100px 'Nunito Web'")]).then(() => { this.textos = {}; }).catch(() => {});
+    }
+  }
+  preparaAudio() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx || this.audio) return;
+      this.audio = new Ctx();
+      this.armaSalida();
+      this.audio.onstatechange = () => { if (this.sinCinta) this.setState({ audible: !!this.audio && this.audio.state === 'running' }); };
+    } catch (e) {}
+  }
+  // La música es un archivo de audio: suena aunque el audio sintetizado esté bloqueado
+  preparaCinta() {
+    if (this.cinta || this.sinCinta || typeof Audio !== 'function') return;
+    try {
+      var c = new Audio(CINTA);
+      c.loop = true; c.preload = 'auto';
+      c.onplaying = () => this.setState({ audible: true });
+      c.onpause = () => this.setState({ audible: false });
+      c.onerror = () => { this.sinCinta = true; this.cinta = null; this.setState({ audible: !!this.audio && this.audio.state === 'running' }); };
+      this.cinta = c;
+    } catch (e) { this.sinCinta = true; }
+  }
+  tocaCinta() {
+    this.preparaCinta();
+    var c = this.cinta;
+    if (!c || !c.paused || this.state.mudo) return;
+    try { var p = c.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  despierta() {
+    // en iPhone, que suene aunque el interruptor esté en silencio: hay bocina para apagarlo
+    try { if (typeof navigator !== 'undefined' && navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    this.tocaCinta();
+    this.preparaAudio();
+    if (this.audio && this.audio.state !== 'running' && this.audio.resume) {
+      var p = this.audio.resume();
+      if (p && p.then) p.then(() => { if (this.sinCinta) this.setState({ audible: true }); }).catch(() => {});
+    }
+  }
+  ponFondo = (el) => { this.cvF = el; this.arranca(); };
+  ponMagia = (el) => { this.cvM = el; this.arranca(); };
+  arranca() {
+    if (this.cvF && this.cvM && !this.raf && typeof requestAnimationFrame === 'function') {
+      this.quieto = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      this.raf = requestAnimationFrame(this.cuadro);
+    }
+  }
+  componentWillUnmount() {
+    this.timers.forEach(clearTimeout);
+    if (this.audio) this.audio.onstatechange = null;
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.audio && this.audio.close) this.audio.close();
+    this.audio = null; this.salida = null; this.musica = null;
+    if (this.cinta) { this.cinta.onpause = this.cinta.onplaying = this.cinta.onerror = null; this.cinta.pause(); this.cinta = null; }
+  }
+  // Texto según el idioma elegido
+  di(es, en) { return this.state.idioma === 'en' ? en : es; }
+  // [integración] 'AAAA-MM-DD' -> "lunes 7 de diciembre" / "Monday, December 7"
+  diaCierre() {
+    var p = (this.fechaLimite || '').split('-');
+    if (p.length !== 3) return '';
+    var en = this.state.idioma === 'en';
+    var texto = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(en ? 'en-US' : 'es-MX', { weekday: 'long', month: 'long', day: 'numeric' });
+    return en ? texto : texto.replace(',', '');
+  }
+  // [integración] 'AAAA-MM-DD' del intercambio -> las partes que usan la pantalla final y las letras de nieve (null si no hay fecha)
+  partesEvento() {
+    var p = (this.fechaEvento || '').split('-');
+    if (p.length !== 3) return null;
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return {
+      dia: String(+p[2]),
+      mesEs: d.toLocaleDateString('es-MX', { month: 'long' }), mesEn: d.toLocaleDateString('en-US', { month: 'long' }),
+      largoEs: d.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).replace(',', ''),
+      largoEn: d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })
+    };
+  }
+  // Recordatorio mientras todavía se puede registrar; tras el sorteo o el cierre ya no aplica
+  recuerdaCierre() { var d = this.diaCierre(); return d && !this.bloqueado && !this.cerrado ? this.di(' Cierra el ' + d + ' a las 11:59 pm.', ' Closes ' + d + ' at 11:59 PM.') : ''; }
+  // Lo que escribe la persona (y las ideas de ejemplo) se respeta tal cual
+  regalo(titulo) { return titulo; }
+  cambiaIdioma(idioma) {
+    if (idioma === this.state.idioma) return;
+    this.fechaT0 = null;
+    this.setState({ idioma: idioma, aviso: idioma === 'en' ? 'Language: English' : 'Idioma: español' });
+  }
+  espera(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  ahora() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
+  busca(sel) { return this.raizEl ? this.raizEl.querySelector(sel) : null; }
+  angosto() { return this.W < 940; }
+
+  armaSalida() {
+    try {
+      var a = this.audio;
+      var maestro = a.createGain(), seco = a.createGain(), eco = a.createConvolver(), humedo = a.createGain();
+      var musica = a.createGain(), efectos = a.createGain();
+      var largo = Math.floor(a.sampleRate * 2.4), cola = a.createBuffer(2, largo, a.sampleRate);
+      for (var canal = 0; canal < 2; canal++) {
+        var d = cola.getChannelData(canal);
+        for (var i = 0; i < largo; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / largo, 3.2);
+      }
+      eco.buffer = cola; seco.gain.value = .85; humedo.gain.value = .32;
+      musica.gain.value = .2; efectos.gain.value = 1;
+      musica.connect(maestro); efectos.connect(maestro);
+      var alto = a.createGain(), tope_ = a.createDynamicsCompressor();
+      alto.gain.value = VOLUMEN;
+      tope_.threshold.value = -10; tope_.knee.value = 8; tope_.ratio.value = 12; tope_.attack.value = .003; tope_.release.value = .25;
+      alto.connect(tope_); tope_.connect(a.destination);
+      maestro.connect(seco); seco.connect(alto);
+      maestro.connect(eco); eco.connect(humedo); humedo.connect(alto);
+      this.salida = { maestro: maestro, musica: musica, efectos: efectos, limite: tope_ };
+    } catch (e) { this.salida = null; }
+  }
+  // Timbre de caja de música: fundamental y armónicos que se apagan antes
+  timbre(f, cuando, volumen, largo, destino) {
+    var a = this.audio;
+    [[1, 1, 1], [2, .2, .55], [3.01, .07, .25], [5.43, .02, .1]].forEach(function (p) {
+      if (f * p[0] > 12000) return;
+      var o = a.createOscillator(), g = a.createGain(), fin = cuando + largo * p[2];
+      o.type = 'sine'; o.frequency.value = f * p[0];
+      g.gain.setValueAtTime(.0001, cuando);
+      g.gain.exponentialRampToValueAtTime(volumen * p[1], cuando + .006);
+      g.gain.exponentialRampToValueAtTime(.0001, fin);
+      o.connect(g); g.connect(destino); o.start(cuando); o.stop(fin + .05);
+    });
+  }
+  tono(f, retraso, volumen, largo) {
+    if (this.state.mudo || !this.audio || this.audio.state !== 'running' || !this.salida) return;
+    try { this.timbre(f, this.audio.currentTime + retraso, volumen, largo, this.salida.efectos); } catch (e) {}
+  }
+  campana(notas) { notas.forEach((f, k) => this.tono(f, k * .11, .06, 1.4)); }
+  // La música arranca a su volumen con el primer clic; baja un poco mientras se capturan los obsequios
+  sonarMusica() {
+    var s = this.state, suave_ = s.fase === 'libros' || s.fase === 'espera';
+    if (this.cinta) {
+      this.cinta.muted = s.mudo;
+      var v = suave_ ? .6 : 1;
+      if (this.cinta.volume !== v) this.cinta.volume = v;
+    }
+    var a = this.audio;
+    if (!a || a.state !== 'running' || !this.salida) return;
+    try {
+      var maestro = s.mudo ? 0 : 1;
+      if (maestro !== this.salida.vol) { this.salida.vol = maestro; this.salida.maestro.gain.setTargetAtTime(maestro, a.currentTime, .05); }
+      var nivel = suave_ ? .5 : .8;
+      if (nivel !== this.salida.nivel) { this.salida.nivel = nivel; this.salida.musica.gain.value = nivel; }
+      var toca = this.sinCinta && s.santa && s.fase !== 'final';
+      if (!toca || s.mudo) { if (s.fase === 'final' || s.mudo) this.musica = null; return; }
+      if (!this.musica) this.musica = { t: a.currentTime + .12, compas: 0 };
+      if (this.musica.t < a.currentTime - .3) this.musica.t = a.currentTime + .1;
+      while (this.musica.t < a.currentTime + .35) {
+        var compas = VILLANCICO[this.musica.compas], cuando = this.musica.t;
+        for (var i = 0; i < compas.length; i += 2) {
+          this.timbre(hz(compas[i] + 12), cuando, ACENTOS[this.musica.compas].indexOf(i / 2) >= 0 ? .11 : .07, .35 + compas[i + 1] * PULSO, this.salida.musica);
+          cuando += compas[i + 1] * PULSO;
+        }
+        this.musica.t = cuando;
+        this.musica.compas++;
+        if (this.musica.compas >= VILLANCICO.length) { this.musica.compas = 0; this.musica.t += 1.2; }
+      }
+    } catch (e) {}
+  }
+  // En la pantalla de la fecha la melodía marca los destellos; corre aunque no haya sonido
+  partitura() {
+    if (this.notas) return this.notas;
+    var t = .02, notas = [], n = 0;
+    VILLANCICO.forEach(function (frase, f) {
+      for (var i = 0; i < frase.length; i += 2) {
+        notas.push({ s: t, largo: frase[i + 1] * PULSO, fuerte: ACENTOS[f].indexOf(i / 2) >= 0, letra: n++ });
+        t += frase[i + 1] * PULSO;
+      }
+    });
+    notas.vuelta = t - .02 + PAUSA;
+    return this.notas = notas;
+  }
+  sonarFecha(t) {
+    if (this.state.fase !== 'final') { this.compasF = null; this.posF = null; if (this.golpes.length) this.golpes = []; return; }
+    if (this.cinta && !this.cinta.paused) {
+      var notas = this.partitura(), pos = this.cinta.currentTime % notas.vuelta, antes = this.posF === null || this.posF === undefined ? pos : this.posF;
+      for (var q = 0; q < notas.length; q++) {
+        var nt = notas[q];
+        if (pos >= antes ? nt.s > antes && nt.s <= pos : nt.s > antes || nt.s <= pos) this.golpes.push({ t: t, dur: 160 + nt.largo * 800, fuerte: nt.fuerte, letra: nt.letra });
+      }
+      this.posF = pos; this.compasF = null;
+      while (this.golpes.length && t - this.golpes[0].t > 2000) this.golpes.shift();
+      return;
+    }
+    this.posF = null;
+    if (!this.compasF) this.compasF = { t: t + 900, compas: 0, nota: 0 };
+    var m = this.compasF, a = this.audio, suena = this.sinCinta && a && a.state === 'running' && this.salida && !this.state.mudo;
+    if (m.t < t - 300) m.t = t + 100;
+    while (m.t < t + 350) {
+      var compas = VILLANCICO[m.compas], cuando = m.t;
+      for (var i = 0; i < compas.length; i += 2) {
+        var largo = compas[i + 1] * PULSO;
+        this.golpes.push({ t: cuando, dur: 160 + largo * 800, fuerte: ACENTOS[m.compas].indexOf(i / 2) >= 0, letra: m.nota++ });
+        if (suena) { try { this.timbre(hz(compas[i] + 12), a.currentTime + Math.max(0, cuando - t) / 1000, ACENTOS[m.compas].indexOf(i / 2) >= 0 ? .11 : .07, .35 + largo, this.salida.musica); } catch (e) {} }
+        cuando += largo * 1000;
+      }
+      m.t = cuando; m.compas++;
+      if (m.compas >= VILLANCICO.length) { m.compas = 0; m.t += 1200; }
+    }
+    while (this.golpes.length && t - this.golpes[0].t > 2000) this.golpes.shift();
+  }
+  // La fecha del intercambio en letras de nieve que se encienden por dentro con cada nota
+  fecha(g, t, r) {
+    var h = this.hojaFecha, W = this.W, H = this.H;
+    if (this.state.fase !== 'final') { this.fechaT0 = null; return; }
+    if (this.fechaT0 === null) this.fechaT0 = t;
+    var renglon = function (texto) {
+      var piezas = [], x = 0;
+      texto.split('').forEach(function (ch) {
+        if (ch === ' ') { x += 90; return; }
+        var d = FECHA.g[ch];
+        piezas.push({ d: d, x: x - d[2] });
+        x += d[3] - d[2] + (ch === '1' ? 22 : 6);
+      });
+      return { piezas: piezas, ancho: x };
+    };
+    var ingles = this.state.idioma === 'en', cuando = this.partesEvento();
+    if (!cuando) return;
+    var numero = cuando.dia, mes = ingles ? cuando.mesEn : 'de ' + cuando.mesEs;
+    // El arte de nieve solo trae algunos glifos (1, 7 y las letras de «diciembre»): con otra fecha se escribe con texto
+    var conNieve = !!h && h.complete && h.naturalWidth && (numero + mes).split('').every(function (ch) { return ch === ' ' || FECHA.g[ch]; });
+    if (!conNieve) {
+      g.globalAlpha = 1; g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.shadowColor = 'rgba(255,255,255,.55)'; g.shadowBlur = H * .025;
+      var tipo = "px 'Nunito Web', Inter, Arial, sans-serif";
+      var filas = ingles ? [[mes, .085, .26], [numero, .22, .44]] : [[numero, .22, .30], [mes, .085, .50]];
+      if (g.fillText) filas.forEach(function (f) { g.font = '900 ' + Math.round(H * f[1]) + tipo; g.fillText(f[0], W / 2, H * f[2]); });
+      g.shadowBlur = 0;
+      return;
+    }
+    var uno = renglon(numero), dos = renglon(mes);
+    var e1 = Math.min(W * .5 / uno.ancho, H * .34 / 300), e2 = Math.min(W * .6 / dos.ancho, H * .15 / 330);
+    // la línea base de cada letra está a 367 px dentro de su celda
+    // en inglés el mes va arriba y el número abajo
+    var base1 = H * .17 + 300 * e1, base2 = base1 + 300 * e2 + H * .04;
+    if (ingles) { base2 = H * .17 + 300 * e2; base1 = base2 + 300 * e1 + H * .045; }
+    var lista = ingles ? [[dos, e2, base2], [uno, e1, base1]] : [[uno, e1, base1], [dos, e2, base2]];
+    var n = uno.piezas.length + dos.piezas.length, k = 0;
+    for (var f = 0; f < 2; f++) {
+      var fila = lista[f][0], esc = lista[f][1], x0 = (W - fila.ancho * esc) / 2, y0 = lista[f][2] - 367 * esc, alto = FECHA.alto * esc;
+      for (var j = 0; j < fila.piezas.length; j++, k++) {
+        var p = fila.piezas[j], luz = this.quieto ? .4 : 0;
+        for (var q = 0; q < this.golpes.length && !this.quieto; q++) {
+          var gp = this.golpes[q], e = t - gp.t;
+          if (e < 0 || e > gp.dur) continue;
+          var env = e < 60 ? e / 60 : Math.pow(1 - (e - 60) / (gp.dur - 60), 1.6);
+          var peso = gp.letra % n === k ? .8 : gp.fuerte ? .4 : .12;
+          luz = Math.max(luz, env * peso);
+        }
+        var entrada = this.quieto ? 1 : tope((t - this.fechaT0 - 600 - k * 90) / 700);
+        if (entrada <= 0) continue;
+        var crece = 1 + (this.quieto ? 0 : luz * .02), w = p.d[1] * esc * crece, a = alto * crece;
+        var cx = x0 + (p.x + p.d[1] / 2) * esc, cy = y0 + alto / 2 + (1 - suave(entrada)) * -30;
+        g.globalCompositeOperation = 'lighter';
+        this.luzEn(g, 0, cx, cy, alto * 1.1, luz * entrada * .34);
+        g.globalCompositeOperation = 'source-over';
+        g.globalAlpha = entrada; g.drawImage(h, p.d[0], 0, p.d[1], FECHA.alto, cx - w / 2, cy - a / 2, w, a);
+        g.globalAlpha = tope(entrada * luz); g.drawImage(h, p.d[0], FECHA.alto, p.d[1], FECHA.alto, cx - w / 2, cy - a / 2, w, a);
+      }
+    }
+    g.globalAlpha = 1;
+  }
+  soplido() {
+    var a = this.audio;
+    if (this.state.mudo || !a || a.state !== 'running' || !this.salida) return;
+    try {
+      var largo = Math.floor(a.sampleRate * .8), buf = a.createBuffer(1, largo, a.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < largo; i++) d[i] = Math.random() * 2 - 1;
+      var fuente = a.createBufferSource(), filtro = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime;
+      fuente.buffer = buf; filtro.type = 'lowpass';
+      filtro.frequency.setValueAtTime(250, t); filtro.frequency.exponentialRampToValueAtTime(900, t + .25); filtro.frequency.exponentialRampToValueAtTime(200, t + .75);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.07, t + .2); g.gain.exponentialRampToValueAtTime(.0001, t + .75);
+      fuente.connect(filtro); filtro.connect(g); g.connect(this.salida.efectos); fuente.start(t);
+    } catch (e) {}
+  }
+
+  // Primer clic: aparece Santa, empieza la música y pasa una sola luz sobre la palabra escondida
+  abre() {
+    if (this.state.santa) return;
+    this.despierta(); this.musica = null;
+    this.pase = null; this.pasePendiente = true;
+    this.campana([1319, 1760, 2637]);
+    this.setState({ santa: true, aviso: this.di('Santa. Entra con tu nombre y tu PIN.', 'Santa. Sign in with your name and PIN.') });
+    this.enfoca('entrar', 1900);
+  }
+  // La pista: un solo paso de luz, que se cancela en cuanto quien mira mueve el cursor
+  pasaLuz(m, t) {
+    if (this.pasePendiente) { this.pasePendiente = false; this.pase = { t0: t + 1700 }; }
+    if (!this.pase) return;
+    var k = (t - this.pase.t0) / 2000;
+    if (k < 0) return;
+    var el = this.secretoEl;
+    if (!el || !el.getBoundingClientRect) return;
+    if (k >= 1) { this.pase = null; this.alumbra(null); return; }
+    var b = el.getBoundingClientRect();
+    if (!b.width) return;
+    this.alumbra(b.left + b.width * (-.1 + 1.2 * suave(k)), b.top + b.height * .5);
+    var c = this.caja(el);
+    if (c) { m.globalCompositeOperation = 'lighter'; this.luzEn(m, 1, c.x + c.w * (-.1 + 1.2 * suave(k)), c.y + c.h * .5, c.h * .9, Math.sin(k * Math.PI) * .4); m.globalCompositeOperation = 'source-over'; }
+  }
+  // Soplido: llega desde quien mira y empuja en círculo solo lo que está cerca
+  soplar(x, y) {
+    if (this.quieto) return;
+    var R = 190, t = this.ahora();
+    this.copos.forEach(function (f) {
+      var dx = f.px - x, dy = f.py - y, d = Math.sqrt(dx * dx + dy * dy);
+      if (!(d < R)) return;
+      var k = 1 - d / R, ux = d ? dx / d : 0, uy = d ? dy / d : -1;
+      f.vx += ux * (.55 * k + .08);
+      f.vy += uy * (.55 * k + .08);
+      f.z = Math.max(f.z || 0, k);
+    });
+    var volar = (px, py, k, tam) => {
+      var dx = px - x, dy = py - y, d = Math.sqrt(dx * dx + dy * dy), v = (.15 + Math.random() * .3) * (k + .3);
+      this.polvo.push({ t0: t, vida: 700 + Math.random() * 600, x: px, y: py, tam: tam, vx: (d ? dx / d : 0) * v, vy: (d ? dy / d : -1) * v });
+    };
+    this.posados = this.posados.filter((p) => {
+      var d = Math.sqrt(Math.pow(p.x - x, 2) + Math.pow(this.suelo(p.x) - y, 2));
+      if (d >= R) return true;
+      volar(p.x, this.suelo(p.x), 1 - d / R, p.tam);
+      return false;
+    });
+    for (var c = 0; c < this.pila.length; c++) {
+      var px = c * 6, py = this.H - this.pila[c];
+      var dist = Math.sqrt(Math.pow(px - x, 2) + Math.pow(py - y, 2));
+      if (dist >= 160 || this.pila[c] < 4 || this.state.fase !== 'portada') continue;
+      var f = 1 - dist / 160;
+      this.pila[c] *= 1 - .7 * f;
+      if (c % 2 === 0) volar(px, py, f, 4 + Math.random() * 7);
+    }
+    if (this.polvo.length > 260) this.polvo.splice(0, this.polvo.length - 260);
+    this.rafagas.push({ t0: t, x: x, y: y });
+    this.soplido();
+  }
+  viento(m, t, dt) {
+    for (var i = this.polvo.length - 1; i >= 0; i--) {
+      var p = this.polvo[i], v = (t - p.t0) / p.vida;
+      if (v >= 1) { this.polvo.splice(i, 1); continue; }
+      p.x += p.vx * dt; p.y += p.vy * dt; p.vy += .0004 * dt; p.vx *= 1 - .0018 * dt;
+      var tam = p.tam * (1 - .5 * v);
+      m.globalAlpha = 1 - v;
+      m.drawImage(this.copo, p.x - tam * .4435, p.y - tam / 2, tam * .887, tam);
+    }
+    // vaho redondo que se abre y se desvanece, como aliento sobre un cristal
+    for (var r = this.rafagas.length - 1; r >= 0; r--) {
+      var g = this.rafagas[r], k = (t - g.t0) / 750;
+      if (k >= 1) { this.rafagas.splice(r, 1); continue; }
+      var radio = 30 + 170 * (1 - Math.pow(1 - tope(k), 3)), a = Math.pow(1 - tope(k), 1.6);
+      var vaho = m.createRadialGradient(g.x, g.y, 0, g.x, g.y, radio);
+      vaho.addColorStop(0, 'rgba(222,244,255,' + (.10 * a).toFixed(3) + ')');
+      vaho.addColorStop(.68, 'rgba(222,244,255,' + (.28 * a).toFixed(3) + ')');
+      vaho.addColorStop(1, 'rgba(222,244,255,0)');
+      m.globalAlpha = 1; m.fillStyle = vaho;
+      m.beginPath(); m.arc(g.x, g.y, radio, 0, Math.PI * 2); m.fill();
+    }
+    m.globalAlpha = 1;
+  }
+  prender(i, el) {
+    if (this.prendidas[i]) return;
+    this.prendidas[i] = true;
+    this.tono(hz([79, 81, 84, 86, 88, 91, 93][i]), 0, .07, 1.6);
+    var c = this.caja(el);
+    if (c && !this.quieto) {
+      var t = this.ahora();
+      for (var k = 0; k < 10; k++) this.chispitas.push({ t0: t, vida: 400 + Math.random() * 500, x: c.x + c.w / 2, y: c.y + c.h / 2, vx: (Math.random() - .5) * 4, vy: (Math.random() - .5) * 4, color: k % 3 === 0 ? 2 : 1 });
+    }
+  }
+  // Coloca la linterna sobre la palabra; lejos de ella no se ve nada
+  alumbra(cx, cy) {
+    var el = this.secretoEl;
+    if (!el || !el.style || !el.style.setProperty) return;
+    var c = el.getBoundingClientRect(), ancho = el.offsetWidth || c.width;
+    if (!c.width) return;
+    var esc = ancho / c.width;
+    el.style.setProperty('--lr', (ancho * .17).toFixed(0) + 'px');
+    el.style.setProperty('--lx', cx === null ? '-999px' : ((cx - c.left) * esc).toFixed(0) + 'px');
+    el.style.setProperty('--ly', cx === null ? '-999px' : ((cy - c.top) * esc).toFixed(0) + 'px');
+  }
+  // Halo suave alrededor del cursor cuando alumbra la palabra
+  linterna(m) {
+    var c = this.caja(this.secretoEl), p = this.mouse;
+    if (!c || !c.w || !p) return;
+    var r = c.w * .17;
+    if (p.x < c.x - r || p.x > c.x + c.w + r || p.y < c.y - r || p.y > c.y + c.h + r) return;
+    var luz = m.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 1.15);
+    luz.addColorStop(0, 'rgba(169,221,247,.22)'); luz.addColorStop(.6, 'rgba(77,189,245,.10)'); luz.addColorStop(1, 'rgba(77,189,245,0)');
+    m.globalCompositeOperation = 'lighter'; m.fillStyle = luz;
+    m.beginPath(); m.arc(p.x, p.y, r * 1.15, 0, Math.PI * 2); m.fill();
+    m.globalCompositeOperation = 'source-over';
+  }
+
+  // [integración] Verifica la sesión SSO real (mínimo 700 ms, como el diseño) antes de volar al árbol
+  entrar() {
+    if (this.state.verificando) return;
+    // [integración] En modo prueba, "Cambiar de usuario" lleva al selector en vez de repetir la misma consulta
+    this.pase = null; this.pasePendiente = false; this.campana([1319, 1760]);
+    this.setState({ verificando: true, aviso: this.di('Entrando.', 'Signing in.') });
+    var minimo = new Promise((ok) => this.espera(ok, this.quieto ? 0 : 700));
+    var sesion = this.api ? this.api.sesion() : Promise.resolve({ estado: 'ok' });
+    Promise.all([sesion, minimo]).then((r) => {
+      r = r[0];
+      if (r.estado === 'ok') { if (r.yo) this.cargaYo(r); this.volar(); this.setState({ sinRed: false, fuera: false }); return; }
+      if (r.estado === 'sin-identidad') { this.setState({ verificando: false, forma: true, aviso: this.di('Escribe tu nombre y tu PIN para entrar.', 'Enter your name and PIN to sign in.') }); this.enfocaAcceso(); return; }
+      var fuera = r.estado === 'sin-lista';
+      this.devMode = !!r.devMode; this.identidad = r.identidad || ''; this.esAdmin = !!r.esAdmin;
+      this.setState({
+        verificando: false, sinRed: true, fuera: fuera,
+aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try again.')
+      });
+    });
+  }
+  enfocaAcceso() { this.espera(() => { var e = this.busca('#acc-nombre'); if (e && e.focus) e.focus(); }, 80); }
+  validaAcceso() {
+    var s = this.state, nombre = s.accNombre.replace(/\s+/g, ' ').trim();
+    if (nombre.split(' ').filter(Boolean).length < 2 || nombre.length < 5) return { campo: 'nombre', texto: this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') };
+    if (!/^\d{4}$/.test(s.accPin)) return { campo: 'pin', texto: this.di('El PIN son 4 números.', 'The PIN is 4 digits.') };
+    if (s.accModo === 'nuevo' && s.accPin !== s.accPin2) return { campo: 'pin2', texto: this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') };
+    return null;
+  }
+  enviaAcceso() {
+    if (this.state.verificando) return;
+    var mal = this.validaAcceso();
+    if (mal) { this.setState({ accTocado: true, accError: mal.campo }); return; }
+    var s = this.state;
+    this.pase = null; this.pasePendiente = false; this.campana([1319, 1760]);
+    this.setState({ verificando: true, accError: '', accTocado: false, aviso: this.di('Entrando.', 'Signing in.') });
+    var minimo = new Promise((ok) => this.espera(ok, this.quieto ? 0 : 500));
+    var pide = this.api ? this.api.acceso({ nuevo: s.accModo === 'nuevo', nombre: s.accNombre.replace(/\s+/g, ' ').trim(), pin: s.accPin }) : Promise.resolve({ estado: 'ok' });
+    Promise.all([pide, minimo]).then((r) => {
+      r = r[0];
+      if (r.estado === 'ok') { if (r.yo) this.cargaYo(r); this.volar(); this.setState({ sinRed: false, forma: false }); return; }
+      this.setState({ verificando: false, accError: 'servidor', accMensaje: r.mensaje || this.di('No pudimos entrar. Inténtalo de nuevo.', "We couldn't sign you in. Try again.") });
+    });
+  }
+  diaRevela() {
+    var p = (this.fechaRevela || '').split('-');
+    if (p.length !== 3) return '';
+    var en = this.state.idioma === 'en';
+    var texto = new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString(en ? 'en-US' : 'es-MX', { weekday: 'long', month: 'long', day: 'numeric' });
+    return en ? texto : texto.replace(',', '');
+  }
+  textoEspera() {
+    var d = this.diaRevela();
+    if (!d) return this.di('Tu registro ya quedó guardado. Regresa cuando se haga el sorteo para descubrir a quién le regalas.', "Your entry is saved. Come back after the draw to find out who you're gifting.");
+    return this.sorteoHecho ? this.di('Ya se hizo el sorteo. Regresa el ' + d + ' para descubrir a quién le regalas.', 'The draw is done. Come back on ' + d + ' to find out who you\'re gifting.') : this.di('Tu registro ya quedó guardado. Regresa el ' + d + ' para descubrir a quién le regalas.', 'Your entry is saved. Come back on ' + d + ' to find out who you\'re gifting.');
+  }
+  // Lo que la persona ya había guardado llega encendido en el árbol
+  cargaYo(r) {
+    this.fechaRevela = r.fechaRevela || null; this.sorteoHecho = !!r.sorteoHecho;
+    this.yo = r.yo; this.bloqueado = r.yo.bloqueado; this.devMode = r.devMode;
+    this.fechaLimite = r.fechaLimite || null; this.cerrado = !!r.cerrado;
+    this.fechaEvento = r.fechaEvento || null; this.lugarEvento = r.lugarEvento || ''; this.momentoEs = r.momentoEs || ''; this.momentoEn = r.momentoEn || '';
+    if (r.reglas.min != null) this.precioMin = r.reglas.min;
+    if (r.reglas.max != null) this.precioMax = r.reglas.max;
+    var guardados = r.yo.guardados;
+    guardados.forEach((g, k) => { this.encendidas[k] = g ? 0 : null; });
+    var vision = r.yo.vision || '';
+    this.setState({ guardados: guardados, vision: vision, visionBorrador: vision, libros: guardados.map((g) => g ? Object.assign({}, g) : { link: '', link2: '', titulo: '', razon: '', precio: null }) });
+  }
+  primerNombre() { return this.yo.nombre.trim().split(/\s+/)[0]; }
+  tienda(link) { try { return new URL(link).hostname.replace(/^www\./, ''); } catch (e) { return link; } }
+  volar() {
+    if (this.quieto) { this.ir('libros', { verificando: false }); return; }
+    var c = this.caja(this.busca('#entrar'));
+    this.vuelo = { t0: this.ahora(), x: c ? c.x + c.w / 2 : this.W / 2, y: c ? c.y + c.h / 2 : this.H * .7 };
+    this.rastro = [];
+    this.ir('vuelo', { verificando: false });
+  }
+  aterrizar() {
+    var fin = this.rumbo(1), t = this.ahora();
+    this.vuelo = null;
+    for (var i = 0; i < 36 && !this.quieto; i++) {
+      var a = i / 36 * Math.PI * 2;
+      this.chispitas.push({ t0: t + 60, vida: 600 + Math.random() * 600, x: fin.x, y: fin.y, vx: Math.cos(a) * (1 + Math.random() * 2.4), vy: Math.sin(a) * (1 + Math.random() * 2.4), color: i % 3 ? 1 : 0 });
+    }
+    var chispas = this.chispitas.slice();
+    this.campana([784, 1047, 1319]);
+    this.ir('libros', { aviso: this.di('Hola, Nombre. Cuéntanos algo de ti y agrega de 2 a 3 ideas de regalo.', 'Hi, Name. Tell us something about you and add 2 to 3 gift ideas.') + this.recuerdaCierre() });
+    this.chispitas = chispas;
+  }
+
+  // El árbol vive al centro y se recorre cuando el cajón está abierto
+  geoArbol(W, H, abierto) {
+    var chico = W < 940, disp = W - (abierto && !chico ? Math.round(W / 2) : 0);
+    var top = Math.round(H * .27), h = Math.max(200, H - 204 - top);
+    return { disp: disp, cx: disp / 2, top: top, h: h, r: Math.min(disp * .24, h * .42) };
+  }
+  camara(fase) {
+    var W = this.W, H = this.H, chico = this.angosto();
+    if (fase === 'libros') { var g = this.geoArbol(W, H, this.state.cajon === 'abierto'); return { cx: g.cx, top: g.top, h: g.h, r: g.r }; }
+    if (fase === 'vuelo') { var gv = this.geoArbol(W, H, false); return { cx: gv.cx, top: gv.top, h: gv.h, r: gv.r }; }
+    if (fase === 'nombre') { var an = H * .6; return { cx: W / 2, top: H * .24, h: an, r: Math.min(an * .42, W * .3) }; }
+    if (fase === 'espera') { var ae = H * .5; return { cx: W / 2, top: H * .17, h: ae, r: Math.min(ae * .42, W * .3) }; }
+    if (fase === 'final') { var af = H * .7; return { cx: W / 2, top: H * .13, h: af, r: Math.min(af * .42, W * .3) }; }
+    if (chico) return { cx: W / 2, top: 100, h: 160, r: 66 };
+    return { cx: W * .7, top: H * .14, h: H * .72, r: Math.min(W * .19, H * .29) };
+  }
+
+  // Spark oficial plano (amarillo, blanco, crema) ya reducido: a este tamaño se lee más nítido que el 3D
+  mini(tam) {
+    var lado = Math.max(4, Math.round(tam * (this.dpr || 1)));
+    if (!this.chispaPaths) return null;
+    if (this.minis && this.minis.lado === lado) return this.minis;
+    var caminos = this.chispaPaths;
+    var lista = ['#FFC220', '#FFFFFF', '#FFE7A8'].map(function (color) {
+      var c = document.createElement('canvas'); c.width = Math.round(lado * .887); c.height = lado;
+      var g = c.getContext('2d');
+      g.fillStyle = color; if (g.scale) { g.scale(lado / 600, lado / 600); caminos.forEach(function (path) { g.fill(path); }); }
+      return c;
+    });
+    lista.lado = lado; this.minis = lista;
+    return lista;
+  }
+
+  ir(fase, extra) {
+    var paso = { libros: 0, nombre: 1, final: 2 }[fase];
+    if (paso > this.visto) this.visto = paso;
+    if (fase === 'nombre') { this.revelado = true; this.nombreVisto = 0; }
+    this.revela = null; this.estela = [];
+    this.cometas = []; this.trepas = []; this.bordes = []; this.chispitas = [];
+    this.premio = null;
+    this.setState(Object.assign({ fase: fase, mostrado: true, cajon: false, recien: -1 }, extra || {}));
+    this.espera(() => { var el = this.busca('[data-foco]'); if (el) el.focus({ preventScroll: true }); }, 90);
+  }
+
+  sprite(color) {
+    var c = document.createElement('canvas'); c.width = c.height = 64;
+    var g = c.getContext('2d');
+    var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)');
+    r.addColorStop(.14, 'rgba(' + color + ',1)');
+    r.addColorStop(.4, 'rgba(' + color + ',.22)');
+    r.addColorStop(1, 'rgba(' + color + ',0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+    return c;
+  }
+  sparkBlanco() {
+    var c = document.createElement('canvas'); c.width = 114; c.height = 128;
+    var g = c.getContext('2d');
+    g.fillStyle = '#FFFFFF'; g.scale(128 / 600, 128 / 600);
+    this.chispaPaths.forEach(function (path) { g.fill(path); });
+    return c;
+  }
+  // alto = altura visible del Spark; devuelve false si la imagen aún no carga
+  spark3d(g, celda, x, y, alto, alfa) {
+    var h = this.hoja;
+    if (!h || !h.complete || !h.naturalWidth || alfa <= .01) return false;
+    var a = alto * 412 / 400, w = a * 368 / 412;
+    g.globalAlpha = tope(alfa);
+    g.drawImage(h, celda * 368, 0, 368, 412, x - w / 2, y - a / 2, w, a);
+    return true;
+  }
+  sparkAmarillo(g, x, y, alto, alfa, pulso) {
+    if (pulso === null && this.spark3d(g, 0, x, y, alto, alfa)) return;
+    var esc = alto / 600, orden = [5, 0, 1, 2, 3, 4], con3d = this.hoja && this.hoja.complete && this.hoja.naturalWidth;
+    for (var k = 0; k < 6; k++) {
+      var a = alfa;
+      if (pulso !== null) { var f = (pulso - orden.indexOf(k) / 6) % 1; if (f < 0) f += 1; a = alfa * (.25 + .75 * Math.pow(1 - f, 2)); }
+      if (con3d) { this.spark3d(g, 2 + k, x, y, alto, a); continue; }
+      g.save(); g.translate(x - 266.131 * esc, y - 300 * esc); g.scale(esc, esc); g.fillStyle = '#FFC220'; g.globalAlpha = tope(a); g.fill(this.chispaPaths[k]); g.restore();
+    }
+    g.globalAlpha = 1;
+  }
+  // Cuántos datos válidos tiene cada obsequio (0 a 3)
+  datos(k) {
+    if (this.cierre || this.state.fase === 'nombre' || this.state.fase === 'final' || this.state.fase === 'espera') return 3;
+    return this.state.guardados[k] && this.ahora() >= this.prendeEn[k] ? 3 : 0;
+  }
+  geometria(c) {
+    return { alto: Math.max(34, c.h * .095), base: c.top };
+  }
+  apagado() {
+    if (this.gris) return this.gris;
+    var h = this.hoja;
+    if (!h || !h.complete || !h.naturalWidth) return null;
+    var c = document.createElement('canvas'); c.width = 92; c.height = 103;
+    c.getContext('2d').drawImage(h, 368, 0, 368, 412, 0, 0, 92, 103);
+    this.gris = c;
+    return c;
+  }
+  // Árbol de luces: cada luz es un Spark; cada obsequio guardado enciende un tercio, de abajo hacia arriba
+  arbol(g, t, r, alfa) {
+    var c = this.cam, seg = r / 1000, encoge = 1;
+    var base = Math.max(5, c.h * .033), lista = this.luces;
+    var datos = [this.datos(0), this.datos(1), this.datos(2)], nuevos = [];
+    // de abajo hacia arriba: las luces nuevas se prenden una tras otra siguiendo la espiral
+    for (var i = lista.length - 1; i >= 0; i--) {
+      var p = lista[i], k = Math.floor(p.grupo / 3);
+      var prendido = p.grupo % 3 < datos[k];
+      if (prendido && !p.on) { p.on = true; nuevos.push(p); }
+      else if (!prendido) p.on = false;
+    }
+    var ritmo = Math.min(9, 2200 / Math.max(1, nuevos.length));
+    for (var q0 = 0; q0 < nuevos.length; q0++) nuevos[q0].t = t + (this.quieto ? -1000 : q0 * ritmo);
+    for (var u = 0; u < lista.length; u++) {
+      var p = lista[u];
+      var giro = p.a + seg * .42 + this.giro, rad = p.h * c.r * p.f * (.84 + .16 * ((p.h * 7) % 1)) * encoge;
+      p.z = Math.sin(giro);
+      p.x = c.cx + Math.cos(giro) * rad;
+      p.y = c.top + p.h * c.h + p.z * rad * .18;
+      p.v = p.on ? tope((t - p.t) / 600) : 0;
+    }
+    var orden = lista.slice().sort(function (a, b) { return a.z - b.z; });
+    g.globalCompositeOperation = 'lighter';
+    var brillos = [0, 1, 2, 2, 2];
+    // la punta de la espiral brilla mientras avanza
+    for (var h0 = 0; h0 < orden.length; h0++) {
+      var w = orden[h0];
+      if (w.orilla && w.v > 0 && w.v < .6 && !this.quieto) this.luzEn(g, 1, w.x, w.y, base * 3, alfa * (1 - w.v / .6) * .55);
+    }
+    for (var j = 0; j < orden.length; j += 3) {
+      var q = orden[j];
+      if (q.v > 0) this.luzEn(g, brillos[q.color], q.x, q.y, base * q.tam * 3.2, alfa * q.v * (.3 + (this.quieto ? 0 : .12 * Math.sin(r / 450 + q.fase))));
+    }
+    g.globalCompositeOperation = 'source-over';
+    var hoja = this.colores, gris = this.apagado();
+    var lista3d = hoja && hoja.complete && hoja.naturalWidth;
+    for (var n = 0; n < orden.length; n++) {
+      var s = orden[n], k2 = Math.floor(s.grupo / 3);
+      var salto = this.quieto ? 1 : 1 + Math.sin(s.v * Math.PI) * .6 + (this.brinco[k2] ? Math.sin(tope((t - this.brinco[k2]) / 500) * Math.PI) * .25 : 0);
+      var tit = this.quieto ? 1 : .9 + .1 * Math.sin(r / 380 + s.fase * 3);
+      var alto = base * s.tam * (.8 + .2 * s.z) * salto, ancho = alto * 92 / 103, prof = .62 + .38 * (s.z + 1) / 2;
+      if (s.v < 1 && gris) { g.globalAlpha = tope(alfa * prof * (1 - s.v) * .95); g.drawImage(gris, s.x - ancho * .45, s.y - alto * .45, ancho * .9, alto * .9); }
+      if (s.v > 0 && lista3d) { g.globalAlpha = tope(alfa * prof * s.v * tit * (s.orilla ? 1 : .6)); g.drawImage(hoja, s.color * 92, 0, 92, 103, s.x - ancho / 2, s.y - alto / 2, ancho, alto); }
+    }
+    g.globalAlpha = 1;
+  }
+  luzEn(g, color, x, y, s, a) {
+    if (a <= .01) return;
+    g.globalAlpha = tope(a);
+    g.drawImage(this.sprites[color], x - s / 2, y - s / 2, s, s);
+  }
+
+  medir() {
+    var el = this.raizEl;
+    var W = (el && el.clientWidth) || 1440, H = (el && el.clientHeight) || 900;
+    var dpr = Math.min(2, (typeof window !== 'undefined' && window.devicePixelRatio) || 1);
+    if (W !== this.W || H !== this.H || !this.medido) {
+      this.W = W; this.H = H; this.medido = true; this.textos = {};
+      [this.cvF, this.cvM].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+      this.setState({ ancho: W, alto: H });
+    }
+    this.dpr = dpr;
+  }
+
+  cuadro = (t) => {
+    this.raf = requestAnimationFrame(this.cuadro);
+    if (!this.cvF || !this.cvM || !this.cvF.getContext) return;
+    this.medir();
+    var g = this.cvF.getContext('2d'), m = this.cvM.getContext('2d');
+    if (!this.sprites) {
+      this.sprites = [this.sprite('255,194,32'), this.sprite('255,236,190'), this.sprite('120,200,255'), this.sprite('70,110,200'), this.sprite('110,240,180')];
+      this.chispaPaths = CHISPA.map(function (d) { return new Path2D(d); });
+      this.copo = this.sparkBlanco();
+      if (typeof Image !== 'undefined') { this.hojaFecha = new Image(); this.hojaFecha.src = HOJA_FECHA; this.hojaNombre = new Image(); this.hojaNombre.src = HOJA_NOMBRE; this.hoja = new Image(); this.hoja.src = HOJA_SPARK; this.colores = new Image(); this.colores.src = HOJA_COLORES; }
+    }
+    var W = this.W, H = this.H;
+    var dt = Math.min(50, this.antes ? t - this.antes : 16); this.antes = t;
+    var fase = this.state.fase;
+
+    var corre = this.quieto ? 0 : 1;
+    this.reloj += dt * corre;
+    var r = this.reloj;
+
+    var meta = this.camara(fase);
+    if (!this.cam) this.cam = Object.assign({}, meta);
+    var paso = this.quieto ? 1 : 1 - Math.pow(.004, dt / 1000);
+    for (var llave in meta) this.cam[llave] += (meta[llave] - this.cam[llave]) * paso;
+
+    g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.clearRect(0, 0, W, H);
+    m.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); m.clearRect(0, 0, W, H);
+
+    var portada = fase === 'portada';
+        this.sonarMusica();
+    this.sonarFecha(t);
+
+    g.fillStyle = '#FFFFFF';
+    for (var s = 0; s < (portada ? 0 : 170); s++) {
+      g.globalAlpha = .18 + .3 * Math.abs(Math.sin(r / 1300 + s));
+      var tam = s % 11 === 0 ? 2.2 : 1.2;
+      g.fillRect(azar(s, 41) * W, azar(s, 42) * H * .8, tam, tam);
+    }
+
+    var c = this.cam;
+    if (portada && this.state.santa && this.mouse) { g.globalCompositeOperation = 'lighter'; this.luzEn(g, 1, this.mouse.x, this.mouse.y, 320, .15); }
+    g.globalCompositeOperation = 'source-over';
+
+    // el árbol es la constante: aparece con el vuelo y se queda; detrás del nombre y de la fecha se atenúa
+    var ms = this.revela ? t - this.revela.t0 : Infinity;
+    var arbolMeta = portada ? 0 : fase === 'nombre' ? (ms < ESTRELLA.baja ? 1 : .15) : fase === 'final' ? .42 : 1;
+    this.arbolVista += (arbolMeta - this.arbolVista) * (this.quieto ? 1 : fase === 'vuelo' ? .045 : .06);
+    if (portada) this.arbolVista = 0;
+    if (this.arbolVista > .01) this.arbol(g, t, r, this.arbolVista);
+
+    // la estrella de la punta
+    var llena = this.encendidas.every(function (e) { return e !== null && t >= e + 900; });
+    var chispaMeta = fase === 'final' || fase === 'espera' || fase === 'libros' && llena ? 1 : 0;
+    this.chispaVista += (chispaMeta - this.chispaVista) * (this.quieto ? 1 : .05);
+    if (portada || fase === 'nombre') this.chispaVista = 0;
+    if (this.chispaVista > .01) {
+      var geo = this.geometria(c), alto = geo.alto;
+      var sy = geo.base - alto * .5 - (1 - this.chispaVista) * 90;
+      g.globalCompositeOperation = 'lighter';
+      this.luzEn(g, 0, c.cx, sy, alto * (2.8 + (this.quieto ? 0 : Math.sin(r / 600) * .3)), this.chispaVista * .55);
+      g.globalCompositeOperation = 'source-over';
+      this.spark3d(g, 0, c.cx, sy, alto, this.chispaVista * (fase === 'final' ? .8 : 1));
+    }
+    g.globalCompositeOperation = 'source-over';
+
+    this.nombre(g, t, r);
+    // oscurece un poco el centro para que la fecha se lea sobre el árbol
+    if (fase === 'final') {
+      var sombra = g.createRadialGradient(W / 2, H * .46, 0, W / 2, H * .46, W * .42);
+      sombra.addColorStop(0, 'rgba(0,12,52,.55)'); sombra.addColorStop(1, 'rgba(0,12,52,0)');
+      g.globalAlpha = 1; g.fillStyle = sombra; g.fillRect(0, 0, W, H);
+    }
+    this.fecha(g, t, r);
+
+    var pilaMeta = portada ? 1 : 0;
+    this.pilaVista += (pilaMeta - this.pilaVista) * .04;
+    if (this.pilaVista > .02) this.monton(g, dt);
+
+    // la nieve no pasa por encima del cajón; los destellos de los campos sí
+    var tapa = fase === 'libros' && this.state.cajon === 'abierto' && !this.angosto();
+    if (tapa) { m.save(); m.beginPath(); m.rect(0, 0, W / 2, H); m.clip(); }
+    this.nieve(m, t, dt, corre, r);
+    this.viento(m, t, dt);
+    if (tapa) m.restore();
+    this.transicion(g, m, t);
+    this.efectos(m, t, dt);
+    // un Spark lleva el obsequio guardado a su casilla
+    if (this.premio) {
+      var pr = this.premio, kp = tope((t - pr.t0) / 700), ep = suave(kp), meta2 = this.caja(this.busca('#casilla-' + pr.k));
+      if (meta2 && t >= pr.t0) {
+        var px = pr.x + (meta2.x + 32 - pr.x) * ep, py = pr.y + (meta2.y + meta2.h / 2 - pr.y) * ep - Math.sin(kp * Math.PI) * 120;
+        m.globalCompositeOperation = 'lighter'; this.luzEn(m, 0, px, py, 90 * (1 - kp * .5), .6); m.globalCompositeOperation = 'source-over';
+        this.sparkAmarillo(m, px, py, 56 - 26 * kp, 1, null);
+      }
+      if (kp >= 1 || fase !== 'libros') this.premio = null;
+    }
+    if (portada && this.state.santa) {
+      this.pasaLuz(m, t);
+      this.linterna(m);
+    }
+    if (fase === 'vuelo' && this.vuelo !== null) this.volando(m, t);
+    g.globalAlpha = 1; m.globalAlpha = 1;
+  };
+
+  columnas() {
+    var n = Math.ceil(this.W / 6) + 1;
+    while (this.pila.length < n) this.pila.push(0);
+    return n;
+  }
+  suelo(x) {
+    var k = Math.max(0, Math.min(this.pila.length - 1, Math.round(x / 6)));
+    return this.H - (this.pila[k] || 0);
+  }
+  depositar(x, tam) {
+    var n = this.columnas(), centro = Math.round(x / 6);
+    for (var k = -7; k <= 7; k++) {
+      var c = centro + k;
+      if (c < 0 || c >= n) continue;
+      var tope_ = 78 + 26 * Math.sin(c / 17) + 12 * Math.sin(c / 5);
+      this.pila[c] = Math.min(tope_, this.pila[c] + 3.4 * Math.exp(-k * k / 16));
+    }
+  }
+  monton(g, dt) {
+    var n = this.columnas(), H = this.H;
+    if (this.state.fase === 'portada') {
+      for (var i = 0; i < n; i++) if (this.pila[i] < 30 + 9 * Math.sin(i / 11) + 5 * Math.sin(i / 3.7)) this.pila[i] += dt * .0028;
+    }
+    var grad = g.createLinearGradient(0, H - 120, 0, H);
+    grad.addColorStop(0, '#FFFFFF'); grad.addColorStop(1, '#A9C8F2');
+    g.globalAlpha = tope(this.pilaVista); g.fillStyle = grad;
+    g.beginPath(); g.moveTo(0, H);
+    for (var c = 0; c < n; c++) {
+      var suma = 0, cuantos = 0;
+      for (var v = -2; v <= 2; v++) if (c + v >= 0 && c + v < n) { suma += this.pila[c + v]; cuantos++; }
+      g.lineTo(c * 6, H - suma / cuantos);
+    }
+    g.lineTo(this.W, H); g.closePath(); g.fill();
+    for (var p = 0; p < this.posados.length; p++) {
+      var s = this.posados[p];
+      g.globalAlpha = tope(this.pilaVista * .9);
+      g.drawImage(this.copo, s.x - s.tam * .4435, this.suelo(s.x) - s.tam * .55, s.tam * .887, s.tam);
+    }
+  }
+  nieve(m, t, dt, corre, r) {
+    var W = this.W, H = this.H;
+    if (this.quieto) return;
+    var fase = this.state.fase;
+    var portada = fase === 'portada';
+    var fuerza = portada ? 1 : fase === 'libros' ? .35 : fase === 'vuelo' ? .25 : .6;
+    var escala = portada ? 1 : .7;
+    for (var i = 0; i < this.copos.length; i++) {
+      var f = this.copos[i];
+            f.y += f.v * dt * corre / H;
+      if (f.vx || f.vy) {
+        f.x += f.vx * dt / W; f.y += f.vy * dt / H;
+        f.vx *= Math.exp(-dt / 420); f.vy *= Math.exp(-dt / 320);
+        if (Math.abs(f.vx) < .004) f.vx = 0;
+        if (Math.abs(f.vy) < .004) f.vy = 0;
+        if (f.x < -.03) f.x += 1.06; else if (f.x > 1.03) f.x -= 1.06;
+      }
+      var x = f.x * W + Math.sin(r / 1400 + i) * (f.tam * .9) + f.dx, y = f.y * H;
+      // empujado hacia el fondo por el soplido: se ve más pequeño y luego regresa
+      var tam = f.tam * escala * (1 - .6 * (f.z || 0));
+      if (f.z) { f.z *= Math.exp(-dt / 450); if (f.z < .01) f.z = 0; }
+      f.px = x; f.py = y;
+      var aterriza = portada && y >= this.suelo(x) - tam * .3;
+      if (aterriza || f.y > 1.03) {
+        if (aterriza) {
+          this.depositar(x, tam);
+          if (i % 3 === 0) { this.posados.push({ x: x, tam: tam * .85 }); if (this.posados.length > 60) this.posados.shift(); }
+        }
+        f.y = -.04; f.x = azar(i, Math.floor(r / 700) % 97 + 1); f.dx = 0; f.vx = 0; f.vy = 0;
+        continue;
+      }
+      if (this.mouse && corre > 0) {
+        var mx = x - this.mouse.x, my = y - this.mouse.y, d = Math.sqrt(mx * mx + my * my);
+        if (d < 90 && d > 0) f.dx += mx / d * (90 - d) * .09;
+      }
+      f.dx *= 1 - .025 * corre;
+      m.globalAlpha = tope(f.alfa * fuerza);
+      m.drawImage(this.copo, x - tam * .4435, y - tam / 2, tam * .887, tam);
+    }
+    m.globalAlpha = 1;
+  }
+
+  rumbo(k) {
+    var W = this.W, H = this.H, v = this.vuelo || { x: W / 2, y: H * .7 };
+    var g = this.geoArbol(W, H, false), x1 = g.cx, y1 = g.top - 18;
+    var e = suave(tope(k)), u = 1 - e;
+    var cx = W * .06, cy = H * .05, dx = W * 1.02, dy = H * .08;
+    return {
+      x: u * u * u * v.x + 3 * u * u * e * cx + 3 * u * e * e * dx + e * e * e * x1,
+      y: u * u * u * v.y + 3 * u * u * e * cy + 3 * u * e * e * dy + e * e * e * y1,
+      tam: Math.min(W, H) * (.05 + .1 * Math.sin(tope(k) * Math.PI))
+    };
+  }
+  volando(m, t) {
+    var k = tope((t - this.vuelo.t0) / VUELO);
+    var pos = this.rumbo(k);
+    if (k < 1) this.rastro.push({ x: pos.x, y: pos.y, tam: pos.tam, t: t });
+    while (this.rastro.length && t - this.rastro[0].t > 500) this.rastro.shift();
+    m.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < this.rastro.length; i++) {
+      var p = this.rastro[i], vida = 1 - (t - p.t) / 500;
+      this.luzEn(m, i % 4 ? 1 : 0, p.x + Math.sin(i * 7) * p.tam * .2, p.y + Math.cos(i * 5) * p.tam * .2, 6 + p.tam * .22 * vida, vida * .8);
+    }
+    this.luzEn(m, 0, pos.x, pos.y, pos.tam * 1.9, .24);
+    m.globalCompositeOperation = 'source-over';
+    this.sparkAmarillo(m, pos.x, pos.y, pos.tam, 1, null);
+    if (k >= 1) this.aterrizar();
+  }
+
+  // ── La estrella: el árbol se completa, la punta late, se suelta, da una vuelta amplia y escribe el nombre
+  // El nombre a revelar (dato de ejemplo; se puede cambiar en los ajustes de la mesa)
+  quien() {
+    var n = String(this.asignado ? this.asignado.nombre : (this.props && this.props.nombre) || '').normalize('NFC').replace(/’/g, "'").replace(/\s+/g, ' ').trim();
+    return n || 'Ana Ejemplo';
+  }
+  letra(ch) { return NOMBRE.g[ch] || NOMBRE.g[ch.normalize('NFD').charAt(0)]; }
+  // Acomoda una línea midiendo el perfil de cada letra para que no se encimen ni queden huecos
+  linea(texto) {
+    var x = 0, antes = null, piezas = [];
+    Array.from(texto).forEach((ch) => {
+      if (ch === ' ') { x += 56; antes = null; return; }
+      var d = this.letra(ch);
+      if (!d) return;
+      var ox = x - d[3];
+      if (antes) {
+        var min = -Infinity;
+        for (var b = 0; b < 24; b++) {
+          if (d[5][b] < 0) continue;
+          for (var k = Math.max(0, b - 1); k <= Math.min(23, b + 1); k++) if (antes.d[6][k] >= 0) min = Math.max(min, antes.x + antes.d[6][k] - d[5][b] - (k === b ? 0 : 20));
+        }
+        var derecha = antes.x + antes.d[4];
+        ox = min === -Infinity ? derecha + 8 - d[3] : Math.max(min + 8, derecha - 40 - d[3]);
+      }
+      antes = { d: d, x: ox }; piezas.push(antes);
+      x = Math.max(x, ox + d[4]);
+    });
+    return { piezas: piezas, ancho: x };
+  }
+  cajaNombre() {
+    var W = this.W, H = this.H, texto = this.quien(), llave = W + 'x' + H + texto;
+    if (this.caja_n && this.caja_n.llave === llave) return this.caja_n;
+    // los nombres largos se parten en dos líneas, lo más parejas posible
+    var partes = [texto], palabras = texto.split(' ');
+    if (texto.length > 14 && palabras.length > 1) {
+      var mejor = Infinity;
+      for (var k = 1; k < palabras.length; k++) {
+        var a = palabras.slice(0, k).join(' '), b = palabras.slice(k).join(' ');
+        if (Math.max(a.length, b.length) < mejor) { mejor = Math.max(a.length, b.length); partes = [a, b]; }
+      }
+    }
+    var lineas = partes.map((p) => this.linea(p));
+    var max = Math.max.apply(null, lineas.map(function (l) { return l.ancho; })) || 1, dos = lineas.length > 1;
+    var esc = Math.min(W * (dos ? .58 : .5) / max, H * (dos ? .095 : .12) / 205);
+    var cy = H * .22, paso = 272 * esc, piezas = [];
+    var primera = cy + 93 * esc - (lineas.length - 1) / 2 * paso;
+    lineas.forEach(function (l, n) {
+      var x0 = (W - l.ancho * esc) / 2;
+      l.piezas.forEach(function (p) { piezas.push({ d: p.d, px: x0 + p.x * esc, base: primera + n * paso }); });
+    });
+    var ultima = primera + (lineas.length - 1) * paso;
+    this.caja_n = {
+      llave: llave, texto: texto, piezas: piezas, esc: esc, x0: (W - max * esc) / 2, ancho: max * esc, cy: cy,
+      arriba: primera - NOMBRE.base * esc, abajo: ultima + (NOMBRE.alto - NOMBRE.base) * esc, techo: primera - 236 * esc, pie: ultima + 66 * esc
+    };
+    return this.caja_n;
+  }
+  empiezaEstrella() {
+    this.revela = { t0: this.ahora(), campanas: 0 };
+    this.estela = [];
+    this.setState({ mostrado: false, aviso: this.di('Tu árbol está completo. Descubriendo a quién le regalas.', "Your tree is complete. Revealing who you're gifting.") });
+  }
+  terminaEstrella() {
+    if (!this.revela && this.state.mostrado) return;
+    this.revela = null; this.estela = [];
+    this.setState({ mostrado: true, aviso: this.di('Te tocó regalarle a ', "You're gifting ") + this.quien() + '.' });
+  }
+  // Posición de la estrella en cada momento de la transición
+  estrella(ms) {
+    var W = this.W, H = this.H, c = this.camara('nombre'), n = this.cajaNombre();
+    var punta = { x: c.cx, y: c.top - this.geometria(c).alto * .5, tam: this.geometria(c).alto };
+    if (ms < ESTRELLA.suelta) {
+      var late = ms < ESTRELLA.pulso ? 0 : Math.pow(Math.sin((ms - ESTRELLA.pulso) / (ESTRELLA.suelta - ESTRELLA.pulso) * Math.PI * 2), 2);
+      return { x: punta.x, y: punta.y, tam: punta.tam * (1 + late * .45), brillo: late };
+    }
+    var rx = Math.min(W * .34, H * .62), ry = H * .22, oy = c.top + c.h * .42;
+    // una vuelta completa: empieza y termina arriba, ensanchándose con suavidad
+    var orbita = function (q) {
+      var a = -Math.PI / 2 + q * Math.PI * 2, abre = tope(Math.min(q, 1 - q) * 4);
+      return { x: c.cx + Math.cos(a) * rx * suave(abre), y: oy + Math.sin(a) * (ry * suave(abre) + (oy - punta.y) * (1 - suave(abre))) };
+    };
+    if (ms < ESTRELLA.baja) {
+      var q = (ms - ESTRELLA.suelta) / (ESTRELLA.baja - ESTRELLA.suelta);
+      var o = orbita(suave(q) * .5 + q * .5);
+      return { x: o.x, y: o.y, tam: punta.tam * 1.15, brillo: .6 };
+    }
+    var ini = { x: n.x0 - 40, y: n.cy };
+    if (ms < ESTRELLA.escribe) {
+      var k = suave((ms - ESTRELLA.baja) / (ESTRELLA.escribe - ESTRELLA.baja)), u = 1 - k;
+      var cx = n.x0 - W * .12, cy = punta.y - H * .04;
+      return { x: u * u * punta.x + 2 * u * k * cx + k * k * ini.x, y: u * u * punta.y + 2 * u * k * cy + k * k * ini.y, tam: punta.tam, brillo: .6 };
+    }
+    var e = suave(tope((ms - ESTRELLA.escribe) / (ESTRELLA.fin - ESTRELLA.escribe)));
+    return { x: ini.x + (n.ancho + 80) * e, y: n.cy - Math.sin(e * Math.PI * 2) * 14, tam: punta.tam * (1 - e * .45), brillo: .7 };
+  }
+  // Estela tipo aurora: cortinas de luz que cuelgan del camino de la estrella, ondean y se apagan
+  rayo(color) {
+    var c = document.createElement('canvas'); c.width = 32; c.height = 128;
+    var g = c.getContext('2d');
+    for (var x = 0; x < 32; x++) {
+      var borde = Math.pow(Math.sin((x + .5) / 32 * Math.PI), 2);
+      var v = g.createLinearGradient(0, 0, 0, 128);
+      v.addColorStop(0, 'rgba(' + color + ',0)'); v.addColorStop(.14, 'rgba(' + color + ',' + borde.toFixed(3) + ')');
+      v.addColorStop(.42, 'rgba(' + color + ',' + (borde * .45).toFixed(3) + ')'); v.addColorStop(1, 'rgba(' + color + ',0)');
+      g.fillStyle = v; g.fillRect(x, 0, 1, 128);
+    }
+    return c;
+  }
+  velos(g, t) {
+    var e = this.estela, VIDA = 1500;
+    while (e.length && t - e[0].t > VIDA) e.shift();
+    if (e.length < 3) return;
+    if (!this.rayos) this.rayos = [this.rayo('90,245,170'), this.rayo('77,189,245'), this.rayo('160,130,255')];
+    g.save(); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
+    for (var i = 1; i < e.length; i++) {
+      var a = e[i - 1], b = e[i], vida = tope(1 - (t - b.t) / VIDA);
+      var largo = Math.hypot(b.x - a.x, b.y - a.y), pasos = Math.max(1, Math.ceil(largo / 9));
+      for (var k = 0; k < pasos; k++) {
+        var q = (k + 1) / pasos, x = a.x + (b.x - a.x) * q, y = a.y + (b.y - a.y) * q, fase = (a.t + (b.t - a.t) * q) / 170;
+        var alto = (80 + 80 * Math.abs(Math.sin(fase) * Math.cos(fase * .37))) * (.6 + .4 * vida) + 40 * (1 - vida);
+        var tono = Math.sin(fase * .45);
+        g.globalAlpha = Math.pow(vida, 1.3) * .3;
+        g.drawImage(this.rayos[tono > .35 ? 2 : tono > -.35 ? 1 : 0], x - 13, y - alto * .2 + Math.sin(fase * 1.4) * 9 * (1 - vida), 26, alto);
+      }
+      g.globalAlpha = 1; g.strokeStyle = 'rgba(200,255,230,' + (vida * vida * .2).toFixed(3) + ')'; g.lineWidth = 2 * vida + .5;
+      g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke();
+    }
+    g.restore();
+    g.globalAlpha = 1;
+  }
+  transicion(g, m, t) {
+    if (!this.revela) return;
+    var ms = t - this.revela.t0;
+    if (ms >= ESTRELLA.fin + 100) {
+      var fin = this.estrella(ESTRELLA.fin);
+      for (var i = 0; i < 26; i++) this.chispitas.push({ t0: t, vida: 500 + Math.random() * 700, x: fin.x, y: fin.y, vx: (Math.random() - .5) * 5, vy: (Math.random() - .5) * 5, color: i % 3 ? 1 : 0 });
+      this.terminaEstrella();
+      return;
+    }
+    var p = this.estrella(ms);
+    if (ms > ESTRELLA.suelta) this.estela.push({ x: p.x, y: p.y, t: t });
+    this.velos(g, t);
+    var marcas = [[ESTRELLA.pulso, [784]], [ESTRELLA.suelta, [988, 1319]], [ESTRELLA.escribe, [784, 988, 1175, 1568, 2093]]];
+    if (this.revela.campanas < marcas.length && ms >= marcas[this.revela.campanas][0]) this.campana(marcas[this.revela.campanas++][1]);
+    var alfa = tope(ms / 700);
+    m.globalCompositeOperation = 'lighter';
+    this.luzEn(m, 0, p.x, p.y, p.tam * (2.4 + p.brillo * 2), alfa * (.35 + p.brillo * .3));
+    if (ms > ESTRELLA.suelta && Math.random() < .5) this.chispitas.push({ t0: t, vida: 500 + Math.random() * 400, x: p.x, y: p.y, vx: (Math.random() - .5) * 1.2, vy: Math.random() * .8, color: 1 });
+    m.globalCompositeOperation = 'source-over';
+    this.sparkAmarillo(m, p.x, p.y, p.tam, alfa, null);
+  }
+  // El nombre en nieve sólida; solo destellos y Sparks diminutos a su alrededor
+  nombre(g, t, r) {
+    if (this.state.fase !== 'nombre') return;
+    var n = this.cajaNombre(), h = this.hojaNombre, esc = n.esc, alto = (n.abajo - n.arriba) * .86;
+    var corte = n.x0 + n.ancho + 80, entero = true;
+    if (this.revela) {
+      var ms = t - this.revela.t0;
+      if (ms < ESTRELLA.escribe) return;
+      corte = this.estrella(ms).x; entero = false;
+    }
+    this.nombreVisto += ((this.state.oculto ? 0 : 1) - this.nombreVisto) * (this.quieto ? 1 : .09);
+    var alfa = this.revela ? 1 : this.nombreVisto;
+    if (this.revela) this.nombreVisto = 1;
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    this.luzEn(g, 2, this.W / 2, n.cy, n.ancho * 1.15, .13 * alfa * tope((corte - n.x0) / n.ancho));
+    g.globalCompositeOperation = 'source-over';
+    if (!entero) { g.beginPath(); g.rect(0, n.arriba - 10, Math.max(0, corte), n.abajo - n.arriba + 20); g.clip(); }
+    g.globalAlpha = tope(alfa);
+    if (h && h.complete && h.naturalWidth) {
+      for (var j = 0; j < n.piezas.length; j++) {
+        var p = n.piezas[j];
+        g.drawImage(h, p.d[0], p.d[1], p.d[2], NOMBRE.alto, p.px, p.base - NOMBRE.base * esc, p.d[2] * esc, NOMBRE.alto * esc);
+      }
+    } else {
+      g.fillStyle = '#FFFFFF'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '900 ' + Math.round(alto * .4) + "px 'Nunito Web', Inter, Arial, sans-serif";
+      if (g.fillText) g.fillText(n.texto, this.W / 2, n.cy);
+    }
+    g.restore();
+    g.globalAlpha = 1;
+    // destellos de cuatro puntas sobre la nieve, como los de los botones
+    var seg = this.quieto ? 0 : r / 1000;
+    g.globalCompositeOperation = 'lighter';
+    for (var d = 0; d < 16; d++) {
+      var brilla = this.quieto ? 0 : Math.pow(Math.max(0, Math.sin(seg * 1.9 + d * 2.3)), 6);
+      var pz = n.piezas[(d * 3) % n.piezas.length];
+      var x = pz.px + (pz.d[3] + (pz.d[4] - pz.d[3]) * (.2 + .6 * azar(d, 91))) * esc;
+      var y = pz.base - (25 + 136 * azar(d, 92)) * esc;
+      if (brilla < .02 || x > corte) continue;
+      var l = 7 + 9 * brilla;
+      this.luzEn(g, 1, x, y, l * 2.6, brilla * alfa);
+      g.globalAlpha = brilla * alfa; g.strokeStyle = '#FFFFFF'; g.lineWidth = 1.2;
+      g.beginPath(); g.moveTo(x - l, y); g.lineTo(x + l, y); g.moveTo(x, y - l); g.lineTo(x, y + l); g.stroke();
+      g.globalAlpha = 1;
+    }
+    g.globalCompositeOperation = 'source-over';
+    var minis = this.mini(11);
+    for (var q = 0; q < 14 && minis; q++) {
+      var lado = q % 2 ? 1 : -1;
+      var mx = this.W / 2 + (azar(q, 93) - .5) * (n.ancho + 150) + Math.sin(seg * .6 + q) * 8;
+      var my = n.cy + lado * (alto * (.34 + .16 * azar(q, 94))) + Math.cos(seg * .8 + q * 2) * 6;
+      if (mx > corte) continue;
+      var tam = 8 + 9 * azar(q, 95);
+      g.globalAlpha = Math.max(alfa, .6) * (.35 + .45 * Math.abs(Math.sin(seg * 1.1 + q)));
+      g.drawImage(minis[q % 3], mx - tam * .4435, my - tam / 2, tam * .887, tam);
+    }
+    g.globalAlpha = 1;
+  }
+
+  efectos(m, t, dt) {
+    m.globalCompositeOperation = 'lighter';
+    for (var i = this.cometas.length - 1; i >= 0; i--) {
+      var c = this.cometas[i], k = (t - c.t0) / 850;
+      if (k >= 1) { this.cometas.splice(i, 1); continue; }
+      for (var j = 0; j < 26; j++) {
+        var q = suave(tope(k - j * .012)), u = 1 - q;
+        var x = u * u * c.x0 + 2 * u * q * c.cx + q * q * c.x1;
+        var y = u * u * c.y0 + 2 * u * q * c.cy + q * q * c.y1;
+        this.luzEn(m, 1, x, y, 46 - j * 1.6, (1 - j / 26) * (j ? .7 : 1));
+      }
+    }
+    for (var s = this.chispitas.length - 1; s >= 0; s--) {
+      var p = this.chispitas[s], v = (t - p.t0) / p.vida;
+      if (v < 0) continue;
+      if (v >= 1) { this.chispitas.splice(s, 1); continue; }
+      p.x += p.vx * dt / 16; p.y += p.vy * dt / 16;
+      this.luzEn(m, p.color, p.x, p.y, 14 * (1 - v) + 3, 1 - v);
+    }
+    for (var b = this.bordes.length - 1; b >= 0; b--) {
+      var bd = this.bordes[b], w = (t - bd.t0) / 1000;
+      if (w >= 1) { this.bordes.splice(b, 1); continue; }
+      var largo = 2 * (bd.w + bd.h);
+      for (var n = 0; n < 22; n++) {
+        var d = suave(tope(w - n * .008)) * largo, bx, by;
+        if (d < bd.w) { bx = bd.x + d; by = bd.y; }
+        else if (d < bd.w + bd.h) { bx = bd.x + bd.w; by = bd.y + d - bd.w; }
+        else if (d < 2 * bd.w + bd.h) { bx = bd.x + bd.w - (d - bd.w - bd.h); by = bd.y + bd.h; }
+        else { bx = bd.x; by = bd.y + bd.h - (d - 2 * bd.w - bd.h); }
+        this.luzEn(m, 4, bx, by, 30 - n, (1 - n / 22) * (1 - w * .5));
+      }
+    }
+    m.globalCompositeOperation = 'source-over';
+  }
+
+  caja(el) {
+    if (!el || !this.raizEl || !el.getBoundingClientRect) return null;
+    var b = el.getBoundingClientRect(), r = this.raizEl.getBoundingClientRect();
+    if (!r.width) return null;
+    var e = this.W / r.width;
+    return { x: (b.left - r.left) * e, y: (b.top - r.top) * e, w: b.width * e, h: b.height * e };
+  }
+  chispear(id) {
+    var c = this.caja(this.busca('#' + id));
+    if (!c || this.quieto) return;
+    var t = this.ahora();
+    for (var i = 0; i < 4; i++) this.chispitas.push({ t0: t, vida: 600 + Math.random() * 500, x: c.x + Math.random() * c.w, y: c.y + 4, vx: (Math.random() - .5) * 1.2, vy: -.7 - Math.random() * 1.3, color: Math.random() < .5 ? 0 : 1 });
+  }
+
+  // Al guardar, los Sparks de ese obsequio dan un brinco
+  lanzar(parte, espera) {
+    var t = this.ahora();
+    this.encendidas[parte] = t + (this.quieto ? -2000 : espera);
+    if (this.quieto) return;
+    this.brinco[parte] = t + espera;
+    this.luces.forEach((p, i) => {
+      if (i % 8 || Math.floor(p.grupo / 3) !== parte) return;
+      this.chispitas.push({ t0: t + espera, vida: 500 + Math.random() * 500, x: p.x, y: p.y, vx: (Math.random() - .5) * 2.4, vy: (Math.random() - .5) * 2.4, color: i % 16 ? 1 : 0 });
+    });
+  }
+
+  errores(l) {
+    var valido = function (v) { return /^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}([\/?#]\S*)?$/i.test(v); };
+    var sinEsquema = function (v) { return v.trim().replace(/^https?:\/\//i, '').toLowerCase(); };
+    var l2 = (l.link2 || '').trim();
+    // El segundo link es opcional; si está, debe ser válido y distinto del primero
+    return { link: !!l.link.trim() && !valido(l.link.trim()), link2: !!l2 && (!valido(l2) || sinEsquema(l2) === sinEsquema(l.link)), titulo: !l.titulo.trim(), razon: (l.razon || '').trim().length < 10, precio: l.precio === null };
+  }
+  completo(l) { var e = this.errores(l); return !e.link && !e.link2 && !e.titulo && !e.razon && !e.precio; }
+  cambia(campo, valor) {
+    var antes = this.state.libros[this.state.i];
+    if (campo === 'link') {
+      var eraMalo = this.errores(antes).link;
+      if (eraMalo && !this.errores(Object.assign({}, antes, { link: valor })).link) {
+        var caja = this.caja(this.busca('#link'));
+        if (caja && !this.quieto) this.bordes.push(Object.assign({ t0: this.ahora() }, caja));
+        this.campana([1047]);
+      }
+    }
+    this.chispear(campo === 'precio' ? 'precio' : campo);
+    this.setState(function (s) {
+      var libros = s.libros.map(function (l, j) {
+        if (j !== s.i) return l;
+        var copia = Object.assign({}, l); copia[campo] = valor; return copia;
+      });
+      return { libros: libros, latido: campo === 'precio' ? !s.latido : s.latido };
+    });
+  }
+
+  vacio(l) { return !l.link.trim() && !(l.link2 || '').trim() && !l.titulo.trim() && !(l.razon || '').trim() && l.precio === null; }
+  // Marca lo que falta en un obsequio y lleva el foco al primer campo pendiente
+  reclama(j) {
+    var e = this.errores(this.state.libros[j]);
+    var primero = ['titulo', 'razon', 'link', 'link2', 'precio'].find(function (c) { return e[c]; });
+    this.setState({ i: j, intento: true, anima: 'sacude', aviso: this.di('Falta completar el regalo ' + (j + 1) + '.', 'Gift ' + (j + 1) + ' is incomplete.') });
+    this.espera(() => {
+      this.setState({ anima: '' });
+      var el = this.busca('#' + primero); if (el) el.focus({ preventScroll: true });
+    }, 380);
+  }
+  enfoca(id, ms) { this.espera(() => { var el = this.busca('#' + id); if (el && el.focus) el.focus({ preventScroll: true }); }, ms); }
+  // Tras el sorteo o el cierre del registro nada se edita: avisa por qué y regresa true
+  sinEdicion() {
+    var motivo = this.bloqueado ? this.di('El sorteo ya se hizo: tu registro ya no se puede cambiar.', 'The draw is done: your entry can no longer be changed.') : this.cerrado ? this.di('El registro cerró el ' + this.diaCierre() + ': tu registro ya no se puede cambiar.', 'Registration closed ' + this.diaCierre() + ': your entry can no longer be changed.') : '';
+    if (motivo) this.setState({ aviso: motivo });
+    return !!motivo;
+  }
+  // El algo de mí vive en el mismo cajón, pero no es una casilla del árbol: es un texto de la persona
+  abreVision(aviso) {
+    var s = this.state;
+    if (s.guardando || this.sinEdicion()) return;
+    this.setState({ modo: 'vision', cajon: 'abierto', recien: -1, intento: false, anima: '', visionBorrador: s.vision, avisoCajon: aviso || '', aviso: aviso ? this.di(aviso[0], aviso[1]) : this.di('Algo de ti.', 'Something about you.') });
+    this.enfoca('vision', 420);
+  }
+  guardaVision() {
+    var s = this.state, texto = s.visionBorrador.trim();
+    if (s.cajon !== 'abierto' || s.guardando) return;
+    if (texto.length < 20 || texto.length > 400) {
+      this.setState({ intento: true, anima: 'sacude', aviso: this.di('Cuéntanos un poco más de ti.', 'Tell us a bit more about you.') });
+      this.espera(() => { this.setState({ anima: '' }); var el = this.busca('#vision'); if (el) el.focus({ preventScroll: true }); }, 380);
+      return;
+    }
+    this.persiste(s.guardados, () => this.celebraVision(texto), texto);
+  }
+  celebraVision(texto) {
+    this.campana([659, 880, 1319]);
+    this.cierraCajon({ vision: texto, visionBorrador: texto, aviso: this.di('Guardado.', 'Saved.') });
+  }
+  // Abre el cajón; un libro guardado se abre tal como quedó
+  abreCajon(k, aviso) {
+    var s = this.state;
+    if (s.guardando) return;
+    // [integración] tras el sorteo o el cierre del registro nada se edita
+    if (this.sinEdicion()) return;
+    var libros = s.libros;
+    if (s.guardados[k] && !(s.cajon && s.modo !== 'vision' && s.i === k)) libros = libros.map(function (l, j) { return j === k ? Object.assign({}, s.guardados[k]) : l; });
+    // [integración] avisoCajon es [es, en] para que cambie con el idioma
+    this.setState({ i: k, modo: 'libro', libros: libros, cajon: 'abierto', recien: -1, intento: false, anima: '', avisoCajon: aviso || '', aviso: aviso ? this.di(aviso[0], aviso[1]) : this.di('Regalo ' + (k + 1) + ' de 3.', 'Gift ' + (k + 1) + ' of 3.') });
+    this.enfoca('titulo', 420);
+  }
+  // Cerrar sin guardar conserva un borrador nuevo y descarta cambios a uno ya guardado
+  cierraCajon(extra) {
+    var s = this.state, k = s.i, vision = s.modo === 'vision';
+    if (s.cajon !== 'abierto') return;
+    var libros = s.libros;
+    if (!extra && !vision && s.guardados[k]) libros = libros.map(function (l, j) { return j === k ? Object.assign({}, s.guardados[k]) : l; });
+    // Cerrar sin guardar descarta lo escrito del algo de mí, igual que un regalo ya guardado
+    this.setState(Object.assign({ cajon: 'cerrando', libros: libros, intento: false }, !extra && vision ? { visionBorrador: s.vision } : {}, extra || {}));
+    this.espera(() => { if (this.state.cajon === 'cerrando') this.setState({ cajon: false }); }, this.quieto ? 0 : 280);
+    this.enfoca(vision ? 'casilla-vision' : 'casilla-' + k, 320);
+  }
+  guarda() {
+    if (this.state.modo === 'vision') { this.guardaVision(); return; }
+    var s = this.state, k = s.i, l = s.libros[k];
+    if (s.cajon !== 'abierto' || s.guardando) return;
+    if (!this.completo(l)) { this.reclama(k); return; }
+    var guardados = s.guardados.map(function (x, j) { return j === k ? Object.assign({}, l) : x; });
+    this.persiste(guardados, () => this.celebraGuardado(k, guardados));
+  }
+  // [integración] Primero lo acepta el servidor; si no, el cajón sigue abierto con el motivo
+  persiste(guardados, hecho, vision) {
+    if (!this.api) { hecho(); return; }
+    this.setState({ guardando: true });
+    this.api.guardar(guardados, vision === undefined ? this.state.vision : vision).then(() => { this.setState({ guardando: false }); hecho(); }, (e) => {
+      var en = "We couldn't save it. Check the fields and try again.";
+      this.setState({ guardando: false, avisoCajon: [e.mensaje, en], aviso: this.di(e.mensaje, en) });
+    });
+  }
+  celebraGuardado(k, guardados) {
+    var s = this.state, nuevo = !s.guardados[k], t = this.ahora();
+    var desde = this.caja(this.busca('#guardar'));
+    if (nuevo) {
+      this.prendeEn[k] = this.quieto ? 0 : t + 500;
+      this.lanzar(k, 500);
+    }
+    if (desde && !this.quieto) this.premio = { t0: t, k: k, x: desde.x + desde.w / 2, y: desde.y + desde.h / 2 };
+    this.campana([659, 880, 1319]);
+    this.cierraCajon({ guardados: guardados, recien: k, aviso: this.di('Regalo ' + (k + 1) + ' guardado.', 'Gift ' + (k + 1) + ' saved.') });
+  }
+  // "Descubrir": requiere al menos dos obsequios guardados; un borrador pendiente no se pierde en silencio
+  listo() {
+    var s = this.state;
+    if (s.guardando) return;
+    var guardados = s.guardados.filter(Boolean).length;
+    if (!s.vision) { this.abreVision(); return; }  // primero tu algo de mí: es lo que le da sentido a tus regalos
+    if (guardados < 2) { this.abreCajon(s.guardados.findIndex((g) => !g)); return; }
+    if (this.revelado) { this.ir('nombre', { oculto: false }); return; }
+    var pendiente = s.libros.findIndex((x, j) => !s.guardados[j] && !this.vacio(x));
+    if (pendiente >= 0) { this.abreCajon(pendiente, ['Guarda este regalo o quítalo antes de continuar.', 'Save this gift or remove it before continuing.']); return; }
+    this.cerrar();
+  }
+  // Enciende lo que falte del árbol y pasa a la siguiente pantalla
+  // Enciende lo que falte del árbol y arranca la transición de la estrella
+  cerrar() {
+    this.cierre = true;
+    [0, 1, 2].forEach((k) => { if (this.encendidas[k] === null) this.lanzar(k, 200); });
+    this.campana([659, 880]);
+    // [integración] La persona asignada sale del sorteo real; sin sorteo, pantalla de espera
+    if (!this.api) { this.revelaAsignado(); return; }
+    this.setState({ guardando: true });
+    this.api.miSanta().then((r) => {
+      this.sinMatch = !r.sorteo; if (r.sorteoHecho) this.sorteoHecho = true;
+      this.asignado = r.sorteo ? r.persona : null;
+      this.setState({ guardando: false });
+      this.revelaAsignado();
+    }, () => {
+      this.setState({ guardando: false, aviso: this.di('No pudimos consultar el sorteo. Inténtalo de nuevo.', "We couldn't check the draw. Try again.") });
+    });
+  }
+  revelaAsignado() {
+    if (this.sinMatch) { this.ir('espera', { aviso: this.di('Todavía no eres el santa secreto de nadie. Regresa cuando se haga el sorteo.', "You're not anyone's Secret Santa yet. Come back after the draw.") }); return; }
+    if (this.quieto) { this.ir('nombre', { oculto: false, aviso: this.di('Te tocó regalarle a ', "You're gifting ") + this.quien() + '.' }); return; }
+    this.ir('nombre', { oculto: false });
+    this.empiezaEstrella();
+  }
+  quitar() {
+    var k = this.state.i;
+    var guardados = this.state.guardados.map(function (g, j) { return j === k ? null : g; });
+    // [integración] solo se avisa al servidor si la casilla ya estaba guardada
+    if (this.state.guardados[k]) this.persiste(guardados, () => this.vaciaCasilla(k, guardados));
+    else this.vaciaCasilla(k, guardados);
+  }
+  vaciaCasilla(k, guardados) {
+    var vacio = { link: '', link2: '', titulo: '', razon: '', precio: null };
+    this.cierre = false; this.encendidas[k] = null;
+    [0, 1, 2].forEach((j) => { if (j !== k && this.state.guardados[j] && this.encendidas[j] === null) this.encendidas[j] = 0; });
+    this.cierraCajon({
+      libros: this.state.libros.map(function (l, j) { return j === k ? vacio : l; }),
+      guardados: guardados,
+      aviso: this.di('Quitaste el regalo ' + (k + 1) + '.', 'You removed gift ' + (k + 1) + '.')
+    });
+  }
+
+  irPaso(n) {
+    var s = this.state;
+    if (this.revela || !this.puedePaso(n)) return;
+    if (n === 0) { if (s.fase !== 'libros') this.ir('libros', { intento: false }); return; }
+    if (n === 1) { if (s.fase !== 'nombre') this.ir('nombre', { oculto: false }); return; }
+    if (s.fase !== 'final') this.ir('final');
+  }
+  puedePaso(n) {
+    return n === 0 || this.revelado && n <= Math.max(1, this.visto + (this.visto === 1 ? 1 : 0));
+  }
+  // Efecto imán: el botón principal se acerca al cursor cuando está cerca
+  imantar(ev) {
+    var raiz = this.raizEl;
+    if (this.quieto || !raiz || !raiz.querySelectorAll || ev && ev.pointerType === 'touch') return;
+    var r = raiz.getBoundingClientRect(), esc = r.width ? this.W / r.width : 1;
+    var limite = function (v, m) { return v < -m ? -m : v > m ? m : v; };
+    Array.prototype.forEach.call(raiz.querySelectorAll('[data-iman]'), function (b) {
+      var x = 0, y = 0;
+      if (ev) {
+        var c = b.getBoundingClientRect(), antes = b.iman || { x: 0, y: 0 };
+        var dx = (ev.clientX - (c.left + c.width / 2)) * esc + antes.x, dy = (ev.clientY - (c.top + c.height / 2)) * esc + antes.y;
+        var lejos = Math.hypot(Math.max(0, Math.abs(dx) - c.width * esc / 2), Math.max(0, Math.abs(dy) - c.height * esc / 2));
+        if (lejos < 90) {
+          var fuerza = Math.min(1, (1 - lejos / 90) * 1.5);
+          x = Math.round(limite(dx * .18, 12) * fuerza * 10) / 10; y = Math.round(limite(dy * .35, 9) * fuerza * 10) / 10;
+        }
+      }
+      b.iman = { x: x, y: y };
+      b.style.translate = x || y ? x + 'px ' + y + 'px' : '';
+    });
+  }
+
+
+  renderVals() {
+    var s = this.state;
+    var l = s.libros[s.i];
+    var e = this.errores(l);
+    var chico = s.ancho < 940;
+    var listos = s.guardados.filter(Boolean).length;
+    var abierto = s.cajon === 'abierto';
+    var geo = this.geoArbol(s.ancho, s.alto, abierto);
+    var der = s.ancho - geo.disp;
+    var anchoCasilla = Math.floor(Math.min(256, (geo.disp - 56) / 3));
+    var casillas = s.libros.map((x, j) => {
+      var g = s.guardados[j], borrador = !g && !this.vacio(x), activa = !!s.cajon && s.modo !== 'vision' && s.i === j;
+      var titulo = g ? this.regalo(g.titulo) : borrador ? (x.titulo.trim() || this.di('Regalo ', 'Gift ') + (j + 1)) : anchoCasilla < 224 ? this.di('Agregar', 'Add') : this.di('Agregar regalo', 'Add gift');
+      var invita = !g && !borrador && !!s.vision && j === s.guardados.findIndex((x) => !x);
+      var puedeEditar = !this.bloqueado && !this.cerrado;
+      var sub = g ? '$' + g.precio + (puedeEditar ? this.di(' · Editar', ' · Edit') : '') : borrador ? this.di('Sin guardar', 'Not saved') : listos >= 2 ? this.di('Opcional', 'Optional') : invita ? (listos ? this.di('Falta este', 'One to go') : this.di('Empieza aquí', 'Start here')) : this.di('Necesario', 'Required');
+      if (!g && !borrador && j === 2 && listos < 2) sub = this.di('Opcional', 'Optional');
+      return {
+        id: 'casilla-' + j, titulo: titulo, sub: sub,
+        icono: g ? '✓' : borrador ? '…' : '+',
+        clase: 'casilla' + (activa ? ' activa' : g ? ' llena' : borrador ? ' borrador' : invita ? ' invita' : ''),
+        claseMarca: g && s.recien === j ? 'brinca' : '',
+        // [a11y 2.5.3] El nombre accesible contiene el texto visible (título + subtítulo); después dice cuál obsequio es
+        etiqueta: g
+          ? this.di('Regalo ', 'Gift ') + (j + 1) + this.di(', guardado: ', ', saved: ') + this.regalo(g.titulo) + ', $' + g.precio + (puedeEditar ? this.di('. Editar', '. Edit') : '')
+          : titulo + ' ' + sub + '. ' + this.di('Regalo ', 'Gift ') + (j + 1) + (borrador ? this.di('. Terminar', '. Finish') : ''),
+        estilo: 'width:' + anchoCasilla + 'px',
+        marca: 'flex-shrink:0;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;box-sizing:border-box;font-size:18px;font-weight:700;' + (g ? 'background:#FFC220;color:#001E60;box-shadow:0 0 16px rgba(255,194,32,.7)' : 'border:1px solid rgba(255,255,255,.6);color:#FFFFFF') + (g && s.recien === j ? ';animation-delay:.65s' : ''),
+        estiloSub: 'font-size:13px;color:' + (borrador ? '#FFB3BF' : '#A9DDF7'),
+        ir: () => this.abreCajon(j)
+      };
+    });
+    var siguiente = s.guardados.findIndex((g) => !g);
+    var lado = ';left:0;right:' + der + 'px;transition:right .45s cubic-bezier(.2,.8,.2,1)';
+    var cabeza = 'position:absolute;z-index:2;top:' + (s.ancho < 600 ? 84 : 64) + 'px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 24px;text-align:center;pointer-events:none' + lado;
+    var pie = 'position:absolute;z-index:3;bottom:max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:14px' + lado;
+    var zonaArbol = 'left:' + Math.round(geo.cx - geo.r) + 'px;top:' + (geo.top - 44) + 'px;width:' + Math.round(geo.r * 2) + 'px;height:' + Math.round(geo.h + 52) + 'px';
+    var tam = Math.round(Math.min(780, s.ancho * .62, s.alto * .95));
+    // [integración] Obsequios reales de tu persona (2 o 3); sin API, los de ejemplo
+    var demora = [.1, .28, .46];
+    var fuente = this.asignado ? this.asignado.obsequios : [['Una taza bonita', 180, 'Tomo café todos los días.'], ['Un libro de cuentos', 250, 'Me gusta leer antes de dormir.'], ['Un juego de mesa', 400, 'Para jugar con amigos.']].map(function (o) { return { titulo: o[0], precio: o[1], razon: o[2], link: 'https://example.com/uno', link2: 'https://example.org/dos' }; });
+    var opciones = fuente.map((o, n) => {
+      var titulo = this.regalo(o.titulo), precio = '$' + o.precio;
+      var enlaces = [o.link, o.link2].filter(Boolean);
+      // [a11y 2.5.3] el nombre accesible empieza con el texto visible ("Ejemplo 1 · tienda.com")
+      var nombreLink = (k) => this.di('Ver idea ', 'See idea ') + (k + 1) + ' · ' + this.tienda(enlaces[k]);
+      var abre = this.di(' (se abre en otra pestaña)', ' (opens in a new tab)');
+      return {
+        titulo: titulo, precio: precio, razon: o.razon || '', espera: 'animation-delay:' + demora[n] + 's',
+        conLink1: enlaces.length > 0, link: enlaces[0] || '', textoLink: enlaces.length ? nombreLink(0) : '', etiquetaLink: enlaces.length ? nombreLink(0) + abre : '',
+        conLink2: enlaces.length > 1, link2: enlaces[1] || '', textoLink2: enlaces.length > 1 ? nombreLink(1) : '', etiquetaLink2: enlaces.length > 1 ? nombreLink(1) + abre : '',
+        etiqueta: titulo + ', ' + precio + '. ' + this.di('Por qué: ', 'Why: ') + (o.razon || '')
+      };
+    });
+    // Píldora del algo de mí (arriba del árbol)
+    var visionLista = !!s.vision, puedeEditarV = !this.bloqueado && !this.cerrado;
+    var textoVision = visionLista ? this.di('Sobre mí', 'About me') + (puedeEditarV ? this.di(' · Editar', ' · Edit') : '') : this.di('Cuéntanos algo de ti', 'Tell us something about you');
+    var actual = { libros: 0, nombre: 1, espera: 1, final: 2 }[s.fase];
+    if (s.fase === 'nombre' && !s.mostrado) actual = undefined;
+    var pasos = [this.di('Tus ideas de regalo', 'Your gift ideas'), this.di('A quién le regalas', "Who you're gifting"), this.di('El intercambio', 'The exchange')].map((nombre, n) => {
+      var aqui = n === actual, puede = this.puedePaso(n);
+      return {
+        nombre: nombre, actual: aqui ? 'step' : 'false', bloqueado: puede ? 'false' : 'true',
+        etiqueta: this.di('Paso ', 'Step ') + (n + 1) + this.di(' de 3: ', ' of 3: ') + nombre + (puede ? '' : this.di(', aún no disponible', ', not available yet')),
+        ir: () => this.irPaso(n),
+        estilo: 'display:block;height:8px;border-radius:1000px;transition:width .35s cubic-bezier(.2,1.4,.4,1),background-color .35s;width:' + (aqui ? 28 : 8) + 'px;background:' + (aqui ? '#FFFFFF' : puede ? 'rgba(255,255,255,.7)' : 'rgba(255,255,255,.28)')
+      };
+    });
+    return {
+      conPasos: actual !== undefined, pasos: pasos,
+      raiz: this.ponRaiz, fondo: this.ponFondo, magia: this.ponMagia, refBoton: this.ponBoton, secreto: this.ponSecreto,
+      enPortada: s.fase === 'portada', conMarca: s.santa, sinAbrir: s.fase === 'portada' && !s.santa,
+      conBocina: s.santa || s.fase !== 'portada',
+      abre: () => this.abre(),
+      marca: 'width:' + (s.forma ? Math.min(tam, Math.max(200, Math.round(s.alto * .26) * 2)) : tam) + 'px',
+      letras: (s.idioma === 'en' ? LETRAS.slice(0, 6) : LETRAS).map(function (d) {
+        var corre = s.idioma === 'en' ? 147 : 0;
+        return {
+          src: d[4],
+          caja: 'left:' + ((d[0] + corre) / 1823 * 100).toFixed(2) + '%;width:' + (d[1] / 1823 * 100).toFixed(2) + '%',
+          imagen: 'left:' + (-d[2] / d[1] * 100).toFixed(2) + '%;width:' + (d[3] / d[1] * 100).toFixed(2) + '%'
+        };
+      }),
+      ordenMarca: 'margin:0;font-size:1em;line-height:0;display:flex;flex-direction:' + (s.idioma === 'en' ? 'column-reverse' : 'column'),
+      cajaSecreto: 'display:block;position:relative;width:70%;aspect-ratio:1823/494;margin:' + (s.idioma === 'en' ? '0 auto' : '-2% auto 0'),
+      t: {
+        marca: this.di('Santa Secreto', 'Secret Santa'),
+        pasosNav: this.di('Pasos', 'Steps'),
+        abrir: this.di('Abrir', 'Open'),
+        hola: this.yo ? this.di('Hola, ', 'Hi, ') + this.primerNombre() : this.di('Hola, Nombre', 'Hi, Name'),
+        cerrar: this.di('Cerrar', 'Close'),
+        nombreObsequio: this.di('Qué te gustaría recibir', "What you'd like to receive"),
+        faltaNombre: this.di('Escribe qué te gustaría recibir.', 'Enter what you would like to receive.'),
+        linkValido: this.di('Link válido', 'Valid link'),
+        pegaLink: this.di('Pega un link de ejemplo', 'Paste an example link'),
+        revisaLink: this.di('Revisa el link, por ejemplo tienda.com/producto', 'Check the link, for example store.com/product'),
+        precio: this.di('Precio', 'Price'),
+        muevePrecio: this.di('Mueve la barra para elegir el precio.', 'Move the slider to choose the price.'),
+        eligePrecio: this.di('Elige el precio en la barra.', 'Choose the price with the slider.'),
+        quitar: this.di('Quitar regalo', 'Remove gift'),
+        teToco: this.di('Te tocó regalarle a', 'You\'re the Secret Santa for'),
+        porque: this.di('Por qué', 'Why'),
+        continuar: this.di('Continuar', 'Continue'),
+ejemplo: this.di('Datos de ejemplo', 'Sample data'),
+esperaTitulo: this.di('Todavía no eres el santa secreto de nadie', 'You\'re not anyone\'s Secret Santa yet'),
+        esperaTexto: this.textoEspera(),
+        // [integración] "Regresa mañana" asumía un sorteo diario; la fecha del sorteo sigue pendiente
+sinObsequios: this.di('Todavía no termina su registro. Vuelve más tarde para ver sus ideas de regalo.', 'They haven\'t finished yet. Come back later to see their gift ideas.'),
+        verObsequios: this.di('Ver mis ideas', 'See my ideas'),
+        verFecha: this.di('Ver el intercambio', 'See the exchange'),
+        finalTitulo: (function (c) { return c ? this.di('Intercambio el ' + c.largoEs, 'Gift exchange on ' + c.largoEn) : this.di('Intercambio de regalos', 'Gift exchange'); }).call(this, this.partesEvento()),
+lugar: [this.lugarEvento, this.di(this.momentoEs, this.momentoEn || this.momentoEs)].filter(Boolean).join(' · ') || this.di('Guarda el secreto hasta el intercambio', 'Keep the secret until the exchange'),
+        trae: this.di('Lleva tu regalo envuelto', 'Bring your gift wrapped'),
+        idiomaGrupo: this.di('Idioma', 'Language'),
+        accesoTitulo: this.di('Entrar al intercambio', 'Join the exchange'),
+        primeraVez: this.di('Primera vez', 'First time'), yaTengo: this.di('Ya tengo PIN', 'I have a PIN'),
+        nombreCompleto: this.di('Nombre y apellido', 'First and last name'),
+        pinEtiqueta: this.di('PIN de 4 números', '4-digit PIN'), pinRepite: this.di('Repite tu PIN', 'Repeat your PIN'),
+        avisoAmigos: this.di('Esto es un intercambio entre amigos, no una app corporativa. No subas información confidencial de tu empresa.', 'This is an exchange between friends, not a corporate app. Please do not share any confidential company information.'),
+visionDe: this.di('Algo de esta persona', 'About them'),
+librosNota: this.di('Estas son las ideas que dejó esta persona. Los links son solo referencias, no una indicación de qué comprar.', 'These are the ideas this person left. Links are just references, not buying instructions.'),
+visionAyuda: this.di('Cuéntale a tu Santa algo de ti: qué te gusta, qué te emociona o qué te vendría bien. Así elegirá un regalo que de verdad disfrutes.', 'Tell your Santa something about you: what you like, what excites you or what would be nice to get. That way they can pick a gift you\'ll really enjoy.'),
+visionEtiqueta: this.di('Algo de mí', 'About me'),
+visionEjemplo: this.di('Ej. Me encanta el café, ando aprendiendo a hornear y siempre pierdo mis audífonos.', 'E.g. I love coffee, I\'m learning to bake and I always lose my earbuds.'),
+faltaVision: this.di('Cuéntanos un poco más de ti (al menos 20 caracteres).', 'Tell us a bit more about you (at least 20 characters).'),
+razonEtiqueta: this.di('¿Por qué te gustaría?', 'Why would you like it?'),
+razonAyuda: this.di('Dale una pista a tu Santa de por qué esta idea te gustaría.', 'Give your Santa a hint about why you\'d like this idea.'),
+razonEjemplo: this.di('Ej. Siempre he querido probarlo.', 'E.g. I\'ve always wanted to try it.'),
+faltaRazon: this.di('Cuéntale a tu Santa por qué te gustaría (al menos 10 caracteres).', 'Tell your Santa why you\'d like it (at least 10 characters).'),
+linkEtiqueta: this.di('Link de referencia (opcional)', 'Reference link (optional)'),
+link2Etiqueta: this.di('Otro link (opcional)', 'Another link (optional)'),
+linkAyuda: this.di('Son referencias para orientar, no una indicación de qué comprar.', 'References to guide your Santa, not buying instructions.'),
+      },
+      idioma: s.idioma, esEs: s.idioma === 'es' ? 'true' : 'false', esEn: s.idioma === 'en' ? 'true' : 'false',
+      ponEs: () => this.cambiaIdioma('es'), ponEn: () => this.cambiaIdioma('en'),
+      sinRed: s.sinRed, conRed: !s.sinRed, textoReintentar: s.fuera && this.devMode ? this.di('Cambiar de usuario', 'Switch user') : s.verificando ? this.di('Verificando tu conexión…', 'Checking your connection…') : this.di('Reintentar', 'Try again'),
+      verificando: s.verificando, textoEntrar: s.verificando ? this.di('Entrando…', 'Signing in…') : this.di('Participar', 'Join in'),
+      conFechaEvento: !!this.fechaEvento,
+      sinForma: !s.forma, conForma: !!s.forma, esNuevo: s.accModo === 'nuevo' ? 'true' : 'false', esPin: s.accModo === 'pin' ? 'true' : 'false',
+      accNombre: s.accNombre, accPin: s.accPin, accPin2: s.accPin2,
+      accMalNombre: s.accError === 'nombre', accMalPin: s.accError === 'pin', accMalPin2: s.accError === 'pin2',
+      claseNota: s.accError ? 'nota-acceso' : 'nota-acceso guia',
+      accNota: s.accError === 'servidor' ? s.accMensaje : s.accError === 'nombre' ? this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') : s.accError === 'pin' ? this.di('El PIN son 4 números.', 'The PIN is 4 digits.') : s.accError === 'pin2' ? this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') : s.accModo === 'nuevo' ? this.di('Elige 4 números que recuerdes. Si lo olvidas, pídele a quien organiza que lo reinicie.', 'Pick 4 digits you will remember. If you forget it, ask the organizer to reset it.') : '',
+      textoEnviar: s.verificando ? this.di('Entrando…', 'Signing in…') : s.accModo === 'nuevo' ? this.di('Crear mi acceso', 'Create my access') : this.di('Entrar', 'Sign in'),
+      ponNuevo: () => this.setState({ accModo: 'nuevo', accError: '' }), ponPin: () => this.setState({ accModo: 'pin', accError: '' }),
+      setAccNombre: (ev) => this.setState({ accNombre: ev.target.value, accError: '' }),
+      setAccPin: (ev) => this.setState({ accPin: ev.target.value.replace(/\D/g, '').slice(0, 4), accError: '' }),
+      setAccPin2: (ev) => this.setState({ accPin2: ev.target.value.replace(/\D/g, '').slice(0, 4), accError: '' }),
+      enviaAcceso: (ev) => { ev.preventDefault(); this.enviaAcceso(); },
+      entrar: () => this.entrar(),
+      // [integración] Un owner que no participa (no está en la lista) no debe quedarse sin salida: se le ofrece su panel
+verPanel: false, textoPanel: '',
+      // [integración] El mismo aviso sirve para "sin VPN" y para "no estás en la lista"
+avisoTitulo: this.di('No hay conexión', 'No connection'),
+avisoTexto: this.di('No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.', "We couldn't connect. Check your internet and try again."),
+      precioMin: this.precioMin, precioMax: this.precioMax, textoMin: '$' + this.precioMin, textoMax: '$' + this.precioMax,
+      conDepartamento: !!this.asignado && !!this.asignado.departamento && !s.oculto, departamento: this.asignado ? this.asignado.departamento : '',
+      sinObsequios: !!this.asignado && !this.asignado.listo,
+      conEjemplo: !this.asignado || this.devMode,
+      activa: (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('[data-bocina]')) return;
+        this.despierta();
+      },
+      toca: (ev) => {
+        var destino = ev.target && ev.target.closest ? ev.target : null;
+        if (destino && destino.closest('[data-bocina]')) return;
+        this.despierta();
+        if (this.state.fase === 'vuelo') { this.aterrizar(); return; }
+        if (destino && destino.closest('button,a,input,label,form')) return;
+        if (this.state.fase === 'portada' && !this.state.santa) { this.abre(); return; }
+        var r = this.raizEl && this.raizEl.getBoundingClientRect();
+        if (!r || !r.width) return;
+        var esc = this.W / r.width;
+        this.soplar((ev.clientX - r.left) * esc, (ev.clientY - r.top) * esc);
+      },
+      tecla: (ev) => {
+        this.despierta();
+        if (ev.key !== 'Escape') return;
+        if (this.state.cajon === 'abierto') { this.cierraCajon(); return; }
+        if (this.state.fase === 'vuelo') this.aterrizar();
+        else if (this.revela) this.terminaEstrella();
+      },
+      suena: s.audible && !s.mudo, callado: !(s.audible && !s.mudo),
+      etiquetaSonido: s.audible && !s.mudo ? this.di('Silenciar sonido', 'Mute sound') : this.di('Activar sonido', 'Turn sound on'),
+      mueve: (ev) => {
+        if (!this.raizEl) return;
+        this.imantar(ev);
+        var r = this.raizEl.getBoundingClientRect();
+        if (!r.width) return;
+        var esc = this.W / r.width;
+        var nuevo = { x: (ev.clientX - r.left) * esc, y: (ev.clientY - r.top) * esc };
+        this.mouse = nuevo;
+        if (this.pase) this.pase = null;
+        var antes = this.cursor || { x: ev.clientX, y: ev.clientY };
+        this.cursor = { x: ev.clientX, y: ev.clientY };
+        this.alumbra(ev.clientX, ev.clientY);
+        var el = this.secretoEl;
+        if (this.state.fase !== 'portada' || !this.state.santa || !el || !el.querySelectorAll) return;
+        // se recorre el trayecto para que un movimiento rápido no se salte letras
+        var letras = el.querySelectorAll('[data-letra]');
+        var pasos = Math.min(60, Math.ceil(Math.hypot(ev.clientX - antes.x, ev.clientY - antes.y) / 12) || 1);
+        var cajas = Array.prototype.map.call(letras, function (l) { return l.getBoundingClientRect(); });
+        for (var p = 1; p <= pasos; p++) {
+          var x = antes.x + (ev.clientX - antes.x) * p / pasos, y = antes.y + (ev.clientY - antes.y) * p / pasos;
+          for (var i = 0; i < cajas.length; i++) {
+            var c = cajas[i];
+            if (c.width && x >= c.left - 4 && x <= c.right + 4 && y >= c.top - 6 && y <= c.bottom + 6) this.prender(i, letras[i]);
+          }
+        }
+      },
+      fuera: () => { this.imantar(null); this.mouse = null; this.cursor = null; this.alumbra(null); },
+      aviso: s.aviso,
+      sonar: () => {
+        if (this.state.audible && !this.state.mudo) { if (this.cinta) this.cinta.muted = true; this.setState({ mudo: true }); return; }
+        this.state.mudo = false; if (this.cinta) this.cinta.muted = false; this.despierta(); this.musica = null; this.setState({ mudo: false });
+        this.espera(() => this.campana([1760, 2637]), 80);
+      },
+      enLibros: s.fase === 'libros', enNombre: s.fase === 'nombre', enFinal: s.fase === 'final', enEspera: s.fase === 'espera',
+      aObsequios: () => this.ir('libros', { intento: false }), aFecha: () => this.ir('final'),
+      mostrado: s.mostrado,
+      aFinal: () => this.ir('final'),
+      casillas: casillas, cabeza: cabeza, pie: pie, zonaArbol: zonaArbol,
+      textoArbol: siguiente < 0 ? this.di('Editar regalos', 'Edit gifts') : this.di('Agregar regalo', 'Add gift'),
+      abrirSiguiente: () => (s.vision ? this.abreCajon(siguiente < 0 ? 0 : siguiente) : this.abreVision()),
+      listo: () => this.listo(), faltaListo: listos < 2 || !s.vision ? 'true' : 'false',
+      claseListo: 'principal descubrir' + (!s.vision || this.revelado ? '' : listos >= 3 ? ' pleno' : listos === 2 ? ' listo' : ''),
+      textoListo: this.revelado && listos >= 2 && s.vision ? this.di('Ver a quién le regalo', "See who I'm gifting") : !s.vision ? this.di('Cuéntanos algo de ti para continuar', 'Tell us something about you to continue') : listos === 0 ? this.di('Agrega al menos dos regalos', 'Add at least two gifts') : listos === 1 ? this.di('Agrega uno más para continuar', 'Add one more to continue') : this.di('Descubrir a quién le regalo', "Reveal who I'm gifting"),
+      guia: (this.bloqueado ? this.di('El sorteo ya se hizo: tu registro quedó así.', 'The draw is done: your entry is final.') : this.cerrado ? this.di('El registro cerró: tu registro quedó así.', 'Registration closed: your entry is final.') : !s.vision ? this.di('Empieza contando algo de ti; luego agrega de dos a tres ideas de regalo.', 'Start by telling us something about you, then add two or three gift ideas.') : listos === 0 ? this.di('Agrega de dos a tres ideas de regalo: lo que quieras, grande o chico.', 'Add two or three gift ideas: anything you like, big or small.') : listos === 1 ? this.di('Vas muy bien. Falta uno más.', 'Looking good. One more to go.') : listos === 2 ? this.di('Una opción más le da más para elegir a tu santa.', 'A third option gives your Santa more to choose from.') : this.di('Tu árbol está completo.', 'Your tree is complete.')) + this.recuerdaCierre(),
+      conCajon: !!s.cajon, claseCajon: s.cajon === 'cerrando' ? 'cajon cierra' : 'cajon',
+      cerrarCajon: () => this.cierraCajon(), conAviso: !!s.avisoCajon, avisoCajon: s.avisoCajon && this.di(s.avisoCajon[0], s.avisoCajon[1]),
+      pregunta: s.modo === 'vision' ? this.di('Algo de ti', 'Something about you') : this.di('Regalo ', 'Gift ') + (s.i + 1) + this.di(' de 3', ' of 3') + (s.i === 2 ? this.di(' (opcional)', ' (optional)') : ''),
+      conQuitar: s.modo !== 'vision' && (!!s.guardados[s.i] || !this.vacio(l)),
+      quitar: () => this.quitar(),
+      guiaPrecio: l.precio === null && !s.intento,
+      anillo: (s.modo === 'vision' ? s.visionBorrador.trim().length >= 20 : this.completo(l)) ? '0 0 0 5px rgba(255,194,32,.55),0 0 36px rgba(255,194,32,.45)' : 'none',
+      animaTarjeta: s.anima,
+      link: l.link, link2: l.link2 || '', razon: l.razon || '', titulo: l.titulo, linkBien: !!l.link.trim() && !e.link, link2Bien: !!(l.link2 || '').trim() && !e.link2, cuentaRazon: (l.razon || '').length + '/300',
+      malLink: s.intento && e.link, malLink2: s.intento && e.link2, malRazon: s.intento && e.razon, malTitulo: s.intento && e.titulo, malPrecio: s.intento && e.precio,
+      precioBarra: l.precio === null ? Math.round((this.precioMin + this.precioMax) / 2) : l.precio,
+      precioTexto: l.precio === null ? '$ ---' : '$' + l.precio,
+      late: l.precio === null ? '' : s.latido ? 'late-a' : 'late-b',
+      setLink: (ev) => this.cambia('link', ev.target.value),
+      setLink2: (ev) => this.cambia('link2', ev.target.value),
+      setRazon: (ev) => this.cambia('razon', ev.target.value),
+      setTitulo: (ev) => this.cambia('titulo', ev.target.value),
+      setPrecio: (ev) => this.cambia('precio', Number(ev.target.value)),
+      guardar: (ev) => { ev.preventDefault(); this.guarda(); },
+      boton: s.modo === 'vision' ? this.di('Guardar', 'Save') : s.guardados[s.i] ? this.di('Guardar cambios', 'Save changes') : this.di('Guardar regalo', 'Save gift'),
+      nombreAccesible: !s.mostrado ? this.di('Descubriendo a quién le regalas', "Revealing who you're gifting") : s.oculto ? this.di('Nombre oculto', 'Name hidden') : this.di('Te tocó regalarle a ', "You're gifting ") + this.quien() + (this.asignado ? this.di(', de ', ', from ') + this.asignado.departamento : ''),
+      rotuloNombre: 'position:absolute;left:0;right:0;text-align:center;font-size:19px;color:#A9DDF7;top:' + Math.round(this.cajaNombre().techo - 36) + 'px',
+      zonaLibros: 'position:absolute;left:24px;right:24px;bottom:132px;top:' + Math.round(Math.max(s.alto * .35, this.cajaNombre().pie + 8)) + 'px;display:flex;flex-direction:column;justify-content:safe center;gap:14px;overflow-y:auto',
+      pieRevelacion: 'position:absolute;left:24px;right:24px;bottom:12px;display:flex;flex-direction:column;align-items:center;gap:8px',
+      oculto: s.oculto,
+      textoOcultar: s.oculto ? this.di('Mostrar nombre', 'Show name') : this.di('Ocultar nombre', 'Hide name'),
+      ocultar: () => {
+        var c = this.cajaNombre(), t = this.ahora();
+        for (var i = 0; i < 30 && !this.quieto; i++) this.chispitas.push({ t0: t + i * 8, vida: 500 + Math.random() * 600, x: c.x0 + Math.random() * c.ancho, y: c.cy + (Math.random() - .5) * 60, vx: (Math.random() - .5) * 2, vy: -Math.random() * 1.6, color: i % 3 ? 1 : 0 });
+        this.setState({ oculto: !this.state.oculto });
+      },
+      opciones: opciones,
+      modoLibro: s.modo !== 'vision', modoVision: s.modo === 'vision',
+      claseVision: 'pildora' + (!!s.cajon && s.modo === 'vision' ? ' activa' : visionLista ? ' llena' : ' invita'),
+      iconoVision: visionLista ? '\u2713' : '+',
+      marcaVision: 'flex-shrink:0;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;box-sizing:border-box;font-size:16px;font-weight:700;' + (visionLista ? 'background:#FFC220;color:#001E60' : 'border:1px solid rgba(255,255,255,.6);color:#FFFFFF'),
+      textoVision: textoVision, etiquetaVision: textoVision + (visionLista ? '' : this.di('. Empieza aquí', '. Start here')),
+      abreVisionBoard: () => this.abreVision(),
+      visionTexto: s.visionBorrador, setVision: (ev) => this.setState({ visionBorrador: ev.target.value }),
+      malVision: s.intento && s.visionBorrador.trim().length < 20, cuentaVision: s.visionBorrador.length + '/400',
+      conVisionSanta: !!this.asignado && !!this.asignado.vision && !s.oculto, visionSanta: this.asignado ? this.asignado.vision || '' : '',
+      conLibros: opciones.length > 0
+    };
+  }
+}
+</script>
+</body>
+</html>

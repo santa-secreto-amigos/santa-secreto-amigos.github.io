@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#001E60">
+<title>Santa Secreto · Organización</title>
+<style>
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito Web';src:url('fuentes/nunito-700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;background:#000B28;color:#fff;font-family:'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif;font-size:16px;line-height:1.45}
+main{max-width:640px;margin:0 auto;padding:24px 18px 64px}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:18px;margin:28px 0 10px}
+p{margin:0 0 10px;color:#C9DAF7}
+.tarjeta{padding:18px;border-radius:20px;background:linear-gradient(160deg,rgba(60,120,230,.30),rgba(0,22,90,.62));border:1px solid rgba(255,255,255,.2)}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+input:focus{outline:3px solid #FFC220;outline-offset:2px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:1000px;border:0;cursor:pointer;background:#fff;color:#001E60}
+button.sec{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5)}
+button.peligro{background:transparent;color:#FFB3BF;border:1px solid rgba(255,179,191,.6)}
+button:disabled{opacity:.5;cursor:default}
+.fila{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 0;border-top:1px solid rgba(255,255,255,.14)}
+.fila:first-child{border-top:0}
+.nombre{font-weight:700}
+.etq{display:inline-block;margin-right:6px;padding:2px 10px;border-radius:1000px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.14);color:#fff}
+.etq.ok{background:#8CF0B8;color:#003D1E}
+.etq.falta{background:#FFC220;color:#001E60}
+.acciones{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.acciones button{min-height:38px;padding:0 12px;font-size:13.5px}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.cifra{padding:12px;border-radius:14px;background:rgba(255,255,255,.08);text-align:center}
+.cifra b{display:block;font-size:28px}
+.error{color:#FFB3BF;min-height:22px;margin-top:8px}
+.ok-msg{color:#8CF0B8}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+dt{color:#A9DDF7}dd{margin:0}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main>
+  <h1>Santa Secreto · Organización</h1>
+  <p>Aquí ves quién ya se registró y puedes reiniciar PIN o hacer el sorteo. Este panel no muestra a quién le toca a quién.</p>
+
+  <form id="entrada" class="tarjeta">
+    <label for="pin">PIN de organización</label>
+    <input id="pin" type="password" autocomplete="off" inputmode="numeric">
+    <div style="margin-top:12px"><button type="submit">Entrar</button></div>
+    <div id="error-entrada" class="error" role="alert"></div>
+  </form>
+
+  <section id="panel" class="oculto">
+    <div id="aviso" class="error" role="status"></div>
+    <div class="cifras">
+      <div class="cifra"><b id="c-total">0</b>registradas</div>
+      <div class="cifra"><b id="c-listas">0</b>completas</div>
+      <div class="cifra"><b id="c-pin">0</b>sin PIN</div>
+    </div>
+    <div class="tarjeta">
+      <dl>
+        <dt>Registro</dt><dd id="f-registro"></dd>
+        <dt>Sorteo</dt><dd id="f-sorteo"></dd>
+        <dt>Revelación</dt><dd id="f-revela"></dd>
+      </dl>
+      <p style="margin:12px 0 0;font-size:13.5px">Las fechas y el rango de precios se cambian en la pestaña <b>Config</b> de la hoja de cálculo.</p>
+    </div>
+
+    <h2>Personas</h2>
+    <div id="lista" class="tarjeta"></div>
+
+    <h2>Sorteo</h2>
+    <div class="tarjeta">
+      <p id="sorteo-texto"></p>
+      <div class="acciones" style="justify-content:flex-start">
+        <button id="b-sorteo" type="button">Hacer el sorteo ahora</button>
+        <button id="b-rehacer" type="button" class="peligro">Rehacer el sorteo</button>
+      </div>
+      <p style="margin:12px 0 0;font-size:13.5px">Si no haces nada, el sorteo se hace solo la primera vez que alguien abra la app después de que cierre el registro.</p>
+    </div>
+    <div style="margin-top:22px"><button id="salir" type="button" class="sec">Salir</button></div>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var pin = '';
+  function direccion() {
+    var url = (window.SANTA_CONFIG && window.SANTA_CONFIG.url) || '';
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { var m = /[?&]api=([^&]+)/.exec(location.search); if (m) url = decodeURIComponent(m[1]); }
+    return url;
+  }
+  function pide(cuerpo) {
+    cuerpo.a = 'admin'; cuerpo.pin = pin;
+    return fetch(direccion(), { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) })
+      .then(function (r) { return r.text(); })
+      .then(function (t) { var d = JSON.parse(t); if (!d.ok) throw new Error(d.mensaje || 'No se pudo completar.'); return d; });
+  }
+  function fechaLarga(txt) {
+    var p = String(txt || '').split('-'); if (p.length !== 3) return txt || '—';
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function pinta(d) {
+    $('entrada').classList.add('oculto'); $('panel').classList.remove('oculto');
+    var ps = d.personas;
+    $('c-total').textContent = ps.length;
+    $('c-listas').textContent = ps.filter(function (p) { return p.listo; }).length;
+    $('c-pin').textContent = ps.filter(function (p) { return !p.conPin; }).length;
+    $('f-registro').textContent = (d.fases.cerrado ? 'Cerrado' : 'Abierto') + ' · hasta el ' + fechaLarga(d.config.registroCierra) + ', 11:59 pm';
+    $('f-sorteo').textContent = d.fases.sorteoHecho ? 'Hecho' : 'Pendiente · se hace solo desde ' + d.fases.sorteoDesde;
+    $('f-revela').textContent = (d.fases.revela ? 'Ya abierta' : 'Cerrada') + ' · ' + fechaLarga(d.config.revelaDia);
+    $('lista').innerHTML = ps.length ? '' : '<p style="margin:0">Todavía no hay nadie registrado.</p>';
+    ps.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }).forEach(function (p) {
+      var fila = document.createElement('div'); fila.className = 'fila';
+      var faltan = [];
+      if (!p.conVision) faltan.push('falta "algo de mí"');
+      if (p.ideas < 2) faltan.push(p.ideas + ' de 2 ideas mínimas');
+      fila.innerHTML = '<div><div class="nombre">' + esc(p.nombre) + '</div><div>' +
+        (p.listo ? '<span class="etq ok">Completa</span>' : '<span class="etq falta">' + esc(faltan.join(' · ')) + '</span>') +
+        (p.conPin ? '' : '<span class="etq">PIN reiniciado</span>') + '</div></div>' +
+        '<div class="acciones"><button class="sec" data-op="reiniciarPin">Reiniciar PIN</button>' + (d.fases.sorteoHecho ? '' : '<button class="peligro" data-op="borrar">Quitar</button>') + '</div>';
+      fila.querySelectorAll('button').forEach(function (b) {
+        b.onclick = function () {
+          var op = b.getAttribute('data-op');
+          var txt = op === 'borrar' ? '¿Quitar a ' + p.nombre + ' del intercambio? Se borran sus ideas.' : '¿Reiniciar el PIN de ' + p.nombre + '? Podrá crear uno nuevo entrando como "Primera vez".';
+          if (confirm(txt)) ejecuta({ op: op, id: p.id });
+        };
+      });
+      $('lista').appendChild(fila);
+    });
+    $('sorteo-texto').textContent = d.fases.sorteoHecho ? 'El sorteo ya se hizo.' : 'El sorteo todavía no se hace. Se necesitan al menos 3 personas.';
+    $('b-sorteo').classList.toggle('oculto', d.fases.sorteoHecho);
+    $('b-rehacer').classList.toggle('oculto', !d.fases.sorteoHecho);
+  }
+  function ejecuta(cuerpo) {
+    $('aviso').textContent = '';
+    return pide(cuerpo).then(pinta, function (e) { $('aviso').textContent = e.message; });
+  }
+  $('entrada').onsubmit = function (ev) {
+    ev.preventDefault(); pin = $('pin').value; $('error-entrada').textContent = '';
+    pide({ op: 'estado' }).then(function (d) { try { sessionStorage.setItem('santa.admin', pin); } catch (e) {} pinta(d); },
+      function (e) { $('error-entrada').textContent = e.message || 'No pudimos conectarnos.'; });
+  };
+  $('b-sorteo').onclick = function () { if (confirm('¿Hacer el sorteo ahora con las personas registradas?')) ejecuta({ op: 'sorteo' }); };
+  $('b-rehacer').onclick = function () { if (confirm('Esto borra el sorteo anterior y hace uno nuevo. ¿Seguro?')) ejecuta({ op: 'sorteo', rehacer: true }); };
+  $('salir').onclick = function () { try { sessionStorage.removeItem('santa.admin'); } catch (e) {} pin = ''; location.reload(); };
+  try { var g = sessionStorage.getItem('santa.admin'); if (g) { pin = g; pide({ op: 'estado' }).then(pinta, function () { pin = ''; }); } } catch (e) {}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Santa Secreto · Código QR</title>
+<style>
+@font-face{font-family:'Nunito Web';src:url('../fuentes/nunito-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Nunito Web';src:url('../fuentes/nunito-700.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#001E60;color:#fff;font-family:'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:24px 18px 48px;text-align:center}
+h1{font-size:26px;margin:0 0 6px}
+p{margin:0 0 14px;color:#C9DAF7}
+label{display:block;text-align:left;font-weight:700;font-size:14px;margin:18px 0 6px}
+input{width:100%;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+#cartel{margin:22px auto 0;padding:22px 22px 18px;border-radius:24px;background:#fff;color:#001E60;max-width:360px}
+#cartel h2{margin:0 0 4px;font-size:30px}
+#cartel p{color:#33477A;margin:0 0 12px;font-size:15px}
+#qr svg{display:block;width:100%;height:auto}
+#url{margin-top:10px;font-size:13px;color:#33477A;word-break:break-all}
+button{margin:18px 6px 0;min-height:46px;padding:0 22px;border-radius:1000px;border:0;background:#fff;color:#001E60;font:inherit;font-weight:700;cursor:pointer}
+@media print{body{background:#fff}main>*:not(#cartel){display:none}#cartel{margin:0 auto;box-shadow:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Código QR de Santa Secreto</h1>
+  <p>Pega la dirección de la página, imprime el cartel o guarda la imagen y mándala por WhatsApp.</p>
+  <label for="dir">Dirección de la página</label>
+  <input id="dir" type="url" inputmode="url" autocomplete="off">
+  <div id="cartel">
+    <h2>Santa Secreto</h2>
+    <p>Escanea para entrar al intercambio</p>
+    <div id="qr"></div>
+    <div id="url"></div>
+  </div>
+  <button id="bajar" type="button">Guardar imagen</button>
+  <button id="imprimir" type="button">Imprimir</button>
+</main>
+<script src="qrcode.js"></script>
+<script>
+(function () {
+  var dir = document.getElementById('dir');
+  var inicial = location.href.replace(/qr\/(index\.html)?(\?.*)?(#.*)?$/, '');
+  if (/^(file:|about:)/.test(inicial)) inicial = '';
+  dir.value = inicial;
+  function pinta() {
+    var url = dir.value.trim();
+    document.getElementById('url').textContent = url;
+    var cont = document.getElementById('qr');
+    if (!url) { cont.innerHTML = ''; return; }
+    var q = qrcode(0, 'M'); q.addData(url); q.make();
+    cont.innerHTML = q.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+  }
+  dir.addEventListener('input', pinta); pinta();
+  document.getElementById('imprimir').onclick = function () { window.print(); };
+  document.getElementById('bajar').onclick = function () {
+    var svg = document.querySelector('#qr svg'); if (!svg) return;
+    var xml = new XMLSerializer().serializeToString(svg);
+    var img = new Image();
+    img.onload = function () {
+      var lado = 1024, c = document.createElement('canvas'); c.width = lado; c.height = lado + 0;
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, lado, lado); g.imageSmoothingEnabled = false; g.drawImage(img, 0, 0, lado, lado);
+      var a = document.createElement('a'); a.download = 'santa-secreto-qr.png'; a.href = c.toDataURL('image/png'); a.click();
+    };
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  };
+})();
+</script>
+</body>
+</html>
