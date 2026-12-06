@@ -978,7 +978,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     }
     var chispas = this.chispitas.slice();
     this.campana([784, 1047, 1319]);
-    this.ir('libros', { aviso: this.di('Hola, Nombre. Cuéntanos algo de ti y agrega de 2 a 3 ideas de regalo.', 'Hi, Name. Tell us something about you and add 2 to 3 gift ideas.') + this.recuerdaCierre() });
+    this.ir('libros', { aviso: this.di('Hola, Nombre. Cuéntanos qué te gustaría aprender el próximo año y agrega de 2 a 3 ideas de regalo.', 'Hi, Name. Tell us what you\'d like to learn next year and add 2 to 3 gift ideas.') + this.recuerdaCierre() });
     this.chispitas = chispas;
   }
 
@@ -1679,14 +1679,14 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
   abreVision(aviso) {
     var s = this.state;
     if (s.guardando || this.sinEdicion()) return;
-    this.setState({ modo: 'vision', cajon: 'abierto', recien: -1, intento: false, anima: '', visionBorrador: s.vision, avisoCajon: aviso || '', aviso: aviso ? this.di(aviso[0], aviso[1]) : this.di('Algo de ti.', 'Something about you.') });
+    this.setState({ modo: 'vision', cajon: 'abierto', recien: -1, intento: false, anima: '', visionBorrador: s.vision, avisoCajon: aviso || '', aviso: aviso ? this.di(aviso[0], aviso[1]) : this.di('Qué quiero aprender.', 'What I want to learn.') });
     this.enfoca('vision', 420);
   }
   guardaVision() {
     var s = this.state, texto = s.visionBorrador.trim();
     if (s.cajon !== 'abierto' || s.guardando) return;
     if (texto.length < 20 || texto.length > 400) {
-      this.setState({ intento: true, anima: 'sacude', aviso: this.di('Cuéntanos un poco más de ti.', 'Tell us a bit more about you.') });
+      this.setState({ intento: true, anima: 'sacude', aviso: this.di('Cuéntanos un poco más de lo que quieres aprender.', 'Tell us a bit more about what you want to learn.') });
       this.espera(() => { this.setState({ anima: '' }); var el = this.busca('#vision'); if (el) el.focus({ preventScroll: true }); }, 380);
       return;
     }
@@ -1890,7 +1890,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     });
     // Píldora del algo de mí (arriba del árbol)
     var visionLista = !!s.vision, puedeEditarV = !this.bloqueado && !this.cerrado;
-    var textoVision = visionLista ? this.di('Sobre mí', 'About me') + (puedeEditarV ? this.di(' · Editar', ' · Edit') : '') : this.di('Cuéntanos algo de ti', 'Tell us something about you');
+    var textoVision = visionLista ? this.di('Quiero aprender', 'I want to learn') + (puedeEditarV ? this.di(' · Editar', ' · Edit') : '') : this.di('¿Qué quieres aprender?', 'What do you want to learn?');
     var actual = { libros: 0, nombre: 1, espera: 1, final: 2 }[s.fase];
     if (s.fase === 'nombre' && !s.mostrado) actual = undefined;
     var pasos = [this.di('Tus ideas de regalo', 'Your gift ideas'), this.di('A quién le regalas', "Who you're gifting"), this.di('El intercambio', 'The exchange')].map((nombre, n) => {
@@ -1953,12 +1953,12 @@ lugar: [this.lugarEvento, this.di(this.momentoEs, this.momentoEn || this.momento
         nombreCompleto: this.di('Nombre y apellido', 'First and last name'),
         pinEtiqueta: this.di('PIN de 4 números', '4-digit PIN'), pinRepite: this.di('Repite tu PIN', 'Repeat your PIN'),
         avisoAmigos: this.di('Esto es un intercambio entre amigos, no una app corporativa. No subas información confidencial de tu empresa.', 'This is an exchange between friends, not a corporate app. Please do not share any confidential company information.'),
-visionDe: this.di('Algo de esta persona', 'About them'),
+visionDe: this.di('Lo que quiere aprender', 'What they want to learn'),
 librosNota: this.di('Estas son las ideas que dejó esta persona. Los links son solo referencias, no una indicación de qué comprar.', 'These are the ideas this person left. Links are just references, not buying instructions.'),
-visionAyuda: this.di('Cuéntale a tu Santa algo de ti: qué te gusta, qué te emociona o qué te vendría bien. Así elegirá un regalo que de verdad disfrutes.', 'Tell your Santa something about you: what you like, what excites you or what would be nice to get. That way they can pick a gift you\'ll really enjoy.'),
-visionEtiqueta: this.di('Algo de mí', 'About me'),
-visionEjemplo: this.di('Ej. Me encanta el café, ando aprendiendo a hornear y siempre pierdo mis audífonos.', 'E.g. I love coffee, I\'m learning to bake and I always lose my earbuds.'),
-faltaVision: this.di('Cuéntanos un poco más de ti (al menos 20 caracteres).', 'Tell us a bit more about you (at least 20 characters).'),
+visionAyuda: this.di('Cuéntale a tu Santa qué te gustaría aprender el próximo año. Tu regalo será algo que te ayude a lograrlo: un libro, un cuaderno de notas, material o la inscripción a un curso.', 'Tell your Santa what you\'d like to learn next year. Your gift will be something that helps you get there: a book, a notebook, supplies or a course sign-up.'),
+visionEtiqueta: this.di('Lo que quiero aprender el próximo año', 'What I want to learn next year'),
+visionEjemplo: this.di('Ej. Quiero aprender a tocar la guitarra y mejorar mi inglés.', 'E.g. I want to learn to play the guitar and improve my English.'),
+faltaVision: this.di('Cuéntanos un poco más de lo que quieres aprender (al menos 20 caracteres).', 'Tell us a bit more about what you want to learn (at least 20 characters).'),
 razonEtiqueta: this.di('¿Por qué te gustaría?', 'Why would you like it?'),
 razonAyuda: this.di('Dale una pista a tu Santa de por qué esta idea te gustaría.', 'Give your Santa a hint about why you\'d like this idea.'),
 razonEjemplo: this.di('Ej. Siempre he querido probarlo.', 'E.g. I\'ve always wanted to try it.'),
@@ -2060,11 +2060,11 @@ avisoTexto: this.di('No pudimos conectarnos. Revisa tu internet e inténtalo de 
       abrirSiguiente: () => (s.vision ? this.abreCajon(siguiente < 0 ? 0 : siguiente) : this.abreVision()),
       listo: () => this.listo(), faltaListo: listos < 2 || !s.vision ? 'true' : 'false',
       claseListo: 'principal descubrir' + (!s.vision || this.revelado ? '' : listos >= 3 ? ' pleno' : listos === 2 ? ' listo' : ''),
-      textoListo: this.revelado && listos >= 2 && s.vision ? this.di('Ver a quién le regalo', "See who I'm gifting") : !s.vision ? this.di('Cuéntanos algo de ti para continuar', 'Tell us something about you to continue') : listos === 0 ? this.di('Agrega al menos dos regalos', 'Add at least two gifts') : listos === 1 ? this.di('Agrega uno más para continuar', 'Add one more to continue') : this.di('Descubrir a quién le regalo', "Reveal who I'm gifting"),
-      guia: (this.bloqueado ? this.di('El sorteo ya se hizo: tu registro quedó así.', 'The draw is done: your entry is final.') : this.cerrado ? this.di('El registro cerró: tu registro quedó así.', 'Registration closed: your entry is final.') : !s.vision ? this.di('Empieza contando algo de ti; luego agrega de dos a tres ideas de regalo.', 'Start by telling us something about you, then add two or three gift ideas.') : listos === 0 ? this.di('Agrega de dos a tres ideas de regalo: lo que quieras, grande o chico.', 'Add two or three gift ideas: anything you like, big or small.') : listos === 1 ? this.di('Vas muy bien. Falta uno más.', 'Looking good. One more to go.') : listos === 2 ? this.di('Una opción más le da más para elegir a tu santa.', 'A third option gives your Santa more to choose from.') : this.di('Tu árbol está completo.', 'Your tree is complete.')) + this.recuerdaCierre(),
+      textoListo: this.revelado && listos >= 2 && s.vision ? this.di('Ver a quién le regalo', "See who I'm gifting") : !s.vision ? this.di('Cuéntanos qué quieres aprender para continuar', 'Tell us what you want to learn to continue') : listos === 0 ? this.di('Agrega al menos dos regalos', 'Add at least two gifts') : listos === 1 ? this.di('Agrega uno más para continuar', 'Add one more to continue') : this.di('Descubrir a quién le regalo', "Reveal who I'm gifting"),
+      guia: (this.bloqueado ? this.di('El sorteo ya se hizo: tu registro quedó así.', 'The draw is done: your entry is final.') : this.cerrado ? this.di('El registro cerró: tu registro quedó así.', 'Registration closed: your entry is final.') : !s.vision ? this.di('Empieza contando qué quieres aprender el próximo año; luego agrega de dos a tres ideas de regalo.', 'Start by telling us what you want to learn next year, then add two or three gift ideas.') : listos === 0 ? this.di('Agrega de dos a tres ideas de regalo para aprenderlo: un libro, un cuaderno, material o un curso.', 'Add two or three gift ideas to help you learn it: a book, a notebook, supplies or a course.') : listos === 1 ? this.di('Vas muy bien. Falta uno más.', 'Looking good. One more to go.') : listos === 2 ? this.di('Una opción más le da más para elegir a tu santa.', 'A third option gives your Santa more to choose from.') : this.di('Tu árbol está completo.', 'Your tree is complete.')) + this.recuerdaCierre(),
       conCajon: !!s.cajon, claseCajon: s.cajon === 'cerrando' ? 'cajon cierra' : 'cajon',
       cerrarCajon: () => this.cierraCajon(), conAviso: !!s.avisoCajon, avisoCajon: s.avisoCajon && this.di(s.avisoCajon[0], s.avisoCajon[1]),
-      pregunta: s.modo === 'vision' ? this.di('Algo de ti', 'Something about you') : this.di('Regalo ', 'Gift ') + (s.i + 1) + this.di(' de 3', ' of 3') + (s.i === 2 ? this.di(' (opcional)', ' (optional)') : ''),
+      pregunta: s.modo === 'vision' ? this.di('Qué quiero aprender', 'What I want to learn') : this.di('Regalo ', 'Gift ') + (s.i + 1) + this.di(' de 3', ' of 3') + (s.i === 2 ? this.di(' (opcional)', ' (optional)') : ''),
       conQuitar: s.modo !== 'vision' && (!!s.guardados[s.i] || !this.vacio(l)),
       quitar: () => this.quitar(),
       guiaPrecio: l.precio === null && !s.intento,
