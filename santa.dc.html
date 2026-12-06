@@ -28,6 +28,8 @@ button:active{transform:scale(.96)}
 .cajon .campo{min-height:44px}
 .cajon .campo-area{min-height:72px}
 .cajon #guardar{position:sticky;bottom:20px;z-index:2;box-shadow:0 10px 26px 16px rgba(8,48,160,.96)}
+.cajon{scroll-padding-bottom:110px}
+@media (max-height:760px){.cajon{gap:6px;padding-top:64px;padding-bottom:12px}.cajon label{font-size:13px!important}.cajon .campo{min-height:40px}.cajon .campo-area{min-height:56px}.cajon #nota-titulo:empty,.cajon #nota-link:empty,.cajon #nota-precio:empty,.cajon #nota-razon:empty,.cajon #nota-link2:empty{min-height:0!important;margin-top:-6px}.cajon #guardar{min-height:48px!important;bottom:10px;box-shadow:0 8px 18px 10px rgba(8,48,160,.96)}}
 .pildora{display:inline-flex;align-items:center;gap:10px;box-sizing:border-box;min-height:44px;padding:6px 18px 6px 8px;border-radius:1000px;color:#FFFFFF;font:700 15px 'Nunito Web',Nunito,'Segoe UI',Arial,sans-serif;cursor:pointer;border:1px dashed rgba(255,255,255,.55);background:rgba(255,255,255,.08)}
 .pildora:hover{background:rgba(255,255,255,.16);border-color:#FFC220}
 .pildora.invita{border-color:#FFC220;animation:respira 2.6s ease-in-out infinite}
@@ -89,6 +91,17 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:#FFC220}
 @keyframes santa{from{opacity:0;transform:scale(.94) translateY(10px);filter:blur(18px) brightness(1.8)}}
 .pista{position:absolute;z-index:3;inset:0;width:100%;padding:0;border:0;background:transparent;cursor:pointer}
 .pista:active{transform:none}
+.pista-texto{position:absolute;left:0;right:0;top:calc(50% + 30px);text-align:center;font-size:16px;font-weight:700;letter-spacing:.02em;color:#C9DAF7;text-shadow:0 2px 14px rgba(0,8,40,.9);animation:aparece .8s 1.2s both,late 2.8s 2s ease-in-out infinite}
+@keyframes aparece{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes late{0%,100%{opacity:1}50%{opacity:.55}}
+@media (max-height:740px){
+.portada-caja:has(.acceso){gap:10px!important;padding:78px 16px 10px!important;justify-content:flex-start!important}
+.portada-caja .acceso{padding:12px 18px 14px;gap:3px}
+.portada-caja .acceso label{margin-top:3px}
+.portada-caja .acceso .campo{min-height:42px}
+.portada-caja .acceso .nota-acceso{min-height:16px;margin:2px 0 4px}
+.portada-caja .acceso #entrar{min-height:50px!important}
+}
 .pista::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 12px 4px rgba(169,221,247,.8),0 0 42px 14px rgba(77,189,245,.35);animation:pista 2.8s ease-in-out infinite}
 @keyframes pista{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
 .colgada{width:252px;animation:cuelga 1.6s cubic-bezier(.25,.9,.3,1) both}
@@ -124,7 +137,7 @@ a.mece:hover{color:#001E60}
 .pestanas button[aria-pressed="true"]{background:#FFFFFF;color:#001E60}
 .nota-acceso{min-height:20px;margin:2px 0 6px;font-size:13px;line-height:18px;color:#FFB3BF}
 .nota-acceso.guia{color:#A9DDF7}
-.aviso-amigos{margin:0;max-width:380px;font-size:12.5px;line-height:18px;color:#C9DAF7;text-shadow:0 2px 14px rgba(0,8,40,.9)}
+.aviso-amigos{position:relative;z-index:7;margin:0;max-width:380px;padding:6px 12px;border-radius:12px;background:rgba(0,22,90,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;line-height:18px;color:#E3ECFB;text-shadow:0 1px 8px rgba(0,8,40,.9)}
 @media (max-width:600px){
 .tags{flex-shrink:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:18px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:6px 24px 14px;-webkit-overflow-scrolling:touch}
 .tags .colgada{flex:0 0 252px;scroll-snap-align:center}
@@ -174,7 +187,7 @@ a.mece:hover{color:#001E60}
 </sc-if>
 
 <sc-if value="{{ enPortada }}" hint-placeholder-val="{{ true }}">
-  <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;box-sizing:border-box;text-align:center;user-select:none;-webkit-user-select:none">
+  <div class="portada-caja" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;box-sizing:border-box;text-align:center;user-select:none;-webkit-user-select:none">
     <sc-if value="{{ conMarca }}" hint-placeholder-val="{{ true }}">
       <div class="santa marca" style="{{ marca }}">
         <h1 data-foco="1" tabindex="-1" aria-label="{{ t.marca }}" style="{{ ordenMarca }}">
@@ -226,7 +239,7 @@ a.mece:hover{color:#001E60}
 </sc-if>
 
 <sc-if value="{{ sinAbrir }}" hint-placeholder-val="{{ false }}">
-  <button type="button" class="pista" onClick="{{ abre }}" aria-label="{{ t.abrir }}"></button>
+  <button type="button" class="pista" onClick="{{ abre }}" aria-label="{{ t.abrir }}"><span class="pista-texto" aria-hidden="true">{{ t.tocar }}</span></button>
 </sc-if>
 
 <sc-if value="{{ enLibros }}" hint-placeholder-val="{{ false }}">
@@ -587,6 +600,11 @@ class Component extends DCLogic {
   espera(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   ahora() { return typeof performance !== 'undefined' ? performance.now() : Date.now(); }
   busca(sel) { return this.raizEl ? this.raizEl.querySelector(sel) : null; }
+  // Si el servidor tarda más de 3 s, el botón lo dice para que no parezca trabado
+  marcaLento() {
+    clearTimeout(this.relojLento);
+    this.relojLento = setTimeout(() => { if (this.state.verificando) this.setState({ lento: true }); }, 3000);
+  }
   angosto() { return this.W < 940; }
 
   armaSalida() {
@@ -897,7 +915,8 @@ class Component extends DCLogic {
     if (this.state.verificando) return;
     // [integración] En modo prueba, "Cambiar de usuario" lleva al selector en vez de repetir la misma consulta
     this.pase = null; this.pasePendiente = false; this.campana([1319, 1760]);
-    this.setState({ verificando: true, aviso: this.di('Entrando.', 'Signing in.') });
+    this.setState({ verificando: true, lento: false, aviso: this.di('Entrando.', 'Signing in.') });
+    this.marcaLento();
     var minimo = new Promise((ok) => this.espera(ok, this.quieto ? 0 : 700));
     var sesion = this.api ? this.api.sesion() : Promise.resolve({ estado: 'ok' });
     Promise.all([sesion, minimo]).then((r) => {
@@ -926,7 +945,8 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     if (mal) { this.setState({ accTocado: true, accError: mal.campo }); return; }
     var s = this.state;
     this.pase = null; this.pasePendiente = false; this.campana([1319, 1760]);
-    this.setState({ verificando: true, accError: '', accTocado: false, aviso: this.di('Entrando.', 'Signing in.') });
+    this.setState({ verificando: true, lento: false, accError: '', accTocado: false, aviso: this.di('Entrando.', 'Signing in.') });
+    this.marcaLento();
     var minimo = new Promise((ok) => this.espera(ok, this.quieto ? 0 : 500));
     var pide = this.api ? this.api.acceso({ nuevo: s.accModo === 'nuevo', nombre: s.accNombre.replace(/\s+/g, ' ').trim(), pin: s.accPin }) : Promise.resolve({ estado: 'ok' });
     Promise.all([pide, minimo]).then((r) => {
@@ -1295,6 +1315,9 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     var portada = fase === 'portada';
     var fuerza = portada ? 1 : fase === 'libros' ? .35 : fase === 'vuelo' ? .25 : .6;
     var escala = portada ? 1 : .7;
+    // Sobre una tarjeta o formulario abierto los sparks casi desaparecen: no tapan lo que se lee o escribe
+    var zonas = [];
+    ['.acceso', '[data-cajon]', '.aviso-red', '.aviso-amigos', '.idiomas', '.bocina', '.pista-texto'].forEach((sel) => { var c = this.caja(this.busca(sel)); if (c && c.w) zonas.push(c); });
     for (var i = 0; i < this.copos.length; i++) {
       var f = this.copos[i];
             f.y += f.v * dt * corre / H;
@@ -1324,7 +1347,9 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
         if (d < 90 && d > 0) f.dx += mx / d * (90 - d) * .09;
       }
       f.dx *= 1 - .025 * corre;
-      m.globalAlpha = tope(f.alfa * fuerza);
+      var tapa = 1;
+      for (var zi = 0; zi < zonas.length; zi++) { var zc = zonas[zi]; if (x > zc.x - 6 && x < zc.x + zc.w + 6 && y > zc.y - 6 && y < zc.y + zc.h + 6) { tapa = .1; break; } }
+      m.globalAlpha = tope(f.alfa * fuerza * tapa);
       m.drawImage(this.copo, x - tam * .4435, y - tam / 2, tam * .887, tam);
     }
     m.globalAlpha = 1;
@@ -1908,7 +1933,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
       enPortada: s.fase === 'portada', conMarca: s.santa, sinAbrir: s.fase === 'portada' && !s.santa,
       conBocina: s.santa || s.fase !== 'portada',
       abre: () => this.abre(),
-      marca: 'width:' + (s.forma ? Math.min(tam, Math.max(200, Math.round(s.alto * .26) * 2)) : tam) + 'px',
+      marca: 'width:' + (s.forma ? (s.alto < 740 ? Math.min(tam, Math.max(130, Math.round(s.alto * .23))) : Math.min(tam, Math.max(200, Math.round(s.alto * .26) * 2))) : tam) + 'px',
       letras: (s.idioma === 'en' ? LETRAS.slice(0, 6) : LETRAS).map(function (d) {
         var corre = s.idioma === 'en' ? 147 : 0;
         return {
@@ -1922,7 +1947,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
       t: {
         marca: this.di('Santa Secreto', 'Secret Santa'),
         pasosNav: this.di('Pasos', 'Steps'),
-        abrir: this.di('Abrir', 'Open'),
+        abrir: this.di('Abrir', 'Open'), tocar: this.di('Toca para empezar', 'Tap to start'),
         hola: this.yo ? this.di('Hola, ', 'Hi, ') + this.primerNombre() : this.di('Hola, Nombre', 'Hi, Name'),
         cerrar: this.di('Cerrar', 'Close'),
         nombreObsequio: this.di('Qué te gustaría recibir', "What you'd like to receive"),
@@ -1970,14 +1995,14 @@ linkAyuda: this.di('Son referencias para orientar, no una indicación de qué co
       idioma: s.idioma, esEs: s.idioma === 'es' ? 'true' : 'false', esEn: s.idioma === 'en' ? 'true' : 'false',
       ponEs: () => this.cambiaIdioma('es'), ponEn: () => this.cambiaIdioma('en'),
       sinRed: s.sinRed, conRed: !s.sinRed, textoReintentar: s.fuera && this.devMode ? this.di('Cambiar de usuario', 'Switch user') : s.verificando ? this.di('Verificando tu conexión…', 'Checking your connection…') : this.di('Reintentar', 'Try again'),
-      verificando: s.verificando, textoEntrar: s.verificando ? this.di('Entrando…', 'Signing in…') : this.di('Participar', 'Join in'),
+      verificando: s.verificando, textoEntrar: s.verificando ? (s.lento ? this.di('Un momento…', 'One moment…') : this.di('Entrando…', 'Signing in…')) : this.di('Participar', 'Join in'),
       conFechaEvento: !!this.fechaEvento,
       sinForma: !s.forma, conForma: !!s.forma, esNuevo: s.accModo === 'nuevo' ? 'true' : 'false', esPin: s.accModo === 'pin' ? 'true' : 'false',
       accNombre: s.accNombre, accPin: s.accPin, accPin2: s.accPin2,
       accMalNombre: s.accError === 'nombre', accMalPin: s.accError === 'pin', accMalPin2: s.accError === 'pin2',
       claseNota: s.accError ? 'nota-acceso' : 'nota-acceso guia',
       accNota: s.accError === 'servidor' ? s.accMensaje : s.accError === 'nombre' ? this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') : s.accError === 'pin' ? this.di('El PIN son 4 números.', 'The PIN is 4 digits.') : s.accError === 'pin2' ? this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') : s.accModo === 'nuevo' ? this.di('Elige 4 números que recuerdes. Si lo olvidas, pídele a quien organiza que lo reinicie.', 'Pick 4 digits you will remember. If you forget it, ask the organizer to reset it.') : '',
-      textoEnviar: s.verificando ? this.di('Entrando…', 'Signing in…') : s.accModo === 'nuevo' ? this.di('Crear mi acceso', 'Create my access') : this.di('Entrar', 'Sign in'),
+      textoEnviar: s.verificando ? (s.lento ? this.di('Un momento, guardando…', 'One moment, saving…') : this.di('Entrando…', 'Signing in…')) : s.accModo === 'nuevo' ? this.di('Crear mi acceso', 'Create my access') : this.di('Entrar', 'Sign in'),
       ponNuevo: () => this.setState({ accModo: 'nuevo', accError: '' }), ponPin: () => this.setState({ accModo: 'pin', accError: '' }),
       setAccNombre: (ev) => this.setState({ accNombre: ev.target.value, accError: '' }),
       setAccPin: (ev) => this.setState({ accPin: ev.target.value.replace(/\D/g, '').slice(0, 4), accError: '' }),
@@ -2061,7 +2086,7 @@ avisoTexto: this.di('No pudimos conectarnos. Revisa tu internet e inténtalo de 
       listo: () => this.listo(), faltaListo: listos < 2 || !s.vision ? 'true' : 'false',
       claseListo: 'principal descubrir' + (!s.vision || this.revelado ? '' : listos >= 3 ? ' pleno' : listos === 2 ? ' listo' : ''),
       textoListo: this.revelado && listos >= 2 && s.vision ? this.di('Ver a quién le regalo', "See who I'm gifting") : !s.vision ? this.di('Cuéntanos qué quieres aprender para continuar', 'Tell us what you want to learn to continue') : listos === 0 ? this.di('Agrega al menos dos regalos', 'Add at least two gifts') : listos === 1 ? this.di('Agrega uno más para continuar', 'Add one more to continue') : this.di('Descubrir a quién le regalo', "Reveal who I'm gifting"),
-      guia: (this.bloqueado ? this.di('El sorteo ya se hizo: tu registro quedó así.', 'The draw is done: your entry is final.') : this.cerrado ? this.di('El registro cerró: tu registro quedó así.', 'Registration closed: your entry is final.') : !s.vision ? this.di('Empieza contando qué quieres aprender el próximo año; luego agrega de dos a tres ideas de regalo.', 'Start by telling us what you want to learn next year, then add two or three gift ideas.') : listos === 0 ? this.di('Agrega de dos a tres ideas de regalo para aprenderlo: un libro, un cuaderno, material o un curso.', 'Add two or three gift ideas to help you learn it: a book, a notebook, supplies or a course.') : listos === 1 ? this.di('Vas muy bien. Falta uno más.', 'Looking good. One more to go.') : listos === 2 ? this.di('Una opción más le da más para elegir a tu santa.', 'A third option gives your Santa more to choose from.') : this.di('Tu árbol está completo.', 'Your tree is complete.')) + this.recuerdaCierre(),
+      guia: (this.bloqueado ? this.di('El sorteo ya se hizo: tu registro quedó así.', 'The draw is done: your entry is final.') : this.cerrado ? this.di('El registro cerró: tu registro quedó así.', 'Registration closed: your entry is final.') : !s.vision ? this.di('Empieza contando qué quieres aprender el próximo año; luego agrega de dos a tres ideas de regalo.', 'Start by telling us what you want to learn next year, then add two or three gift ideas.') : listos === 0 ? this.di('Agrega de dos a tres ideas de regalo para aprenderlo: un libro, un cuaderno, material o un curso.', 'Add two or three gift ideas to help you learn it: a book, a notebook, supplies or a course.') : listos === 1 ? this.di('Vas muy bien. Falta uno más.', 'Looking good. One more to go.') : listos === 2 ? this.di('Una opción más le da más para elegir a tu Santa.', 'A third option gives your Santa more to choose from.') : this.di('Tu árbol está completo.', 'Your tree is complete.')) + this.recuerdaCierre(),
       conCajon: !!s.cajon, claseCajon: s.cajon === 'cerrando' ? 'cajon cierra' : 'cajon',
       cerrarCajon: () => this.cierraCajon(), conAviso: !!s.avisoCajon, avisoCajon: s.avisoCajon && this.di(s.avisoCajon[0], s.avisoCajon[1]),
       pregunta: s.modo === 'vision' ? this.di('Qué quiero aprender', 'What I want to learn') : this.di('Regalo ', 'Gift ') + (s.i + 1) + this.di(' de 3', ' of 3') + (s.i === 2 ? this.di(' (opcional)', ' (optional)') : ''),
