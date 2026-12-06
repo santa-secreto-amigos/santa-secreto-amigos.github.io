@@ -65,7 +65,7 @@
 
     /* { nuevo, nombre, pin } -> { estado: 'ok', ... } | { estado: 'error', mensaje } */
     acceso: function (datos) {
-      return pide({ a: 'acceso', nuevo: !!datos.nuevo, nombre: datos.nombre, pin: datos.pin }).then(function (d) {
+      return pide({ a: 'acceso', nuevo: !!datos.nuevo, nombre: datos.nombre, apellido: datos.apellido, pin: datos.pin }).then(function (d) {
         ponToken(d.token);
         return aSesion(d);
       }, function (e) { return { estado: 'error', mensaje: (e && e.mensaje) || 'No pudimos entrar. Inténtalo de nuevo.' }; });

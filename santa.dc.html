@@ -130,6 +130,9 @@ a.mece:hover{color:#001E60}
 @media (max-height:800px){.etiqueta{gap:5px;padding:42px 14px 14px}.e-titulo{min-height:44px;font-size:19px;line-height:22px}.e-precio{font-size:30px;line-height:34px}.e-ver{margin-top:4px;min-height:32px}}
 .acceso{box-sizing:border-box;width:100%;max-width:380px;padding:20px 22px 22px;display:flex;flex-direction:column;gap:6px;text-align:left;border-radius:24px;background:linear-gradient(160deg,rgba(60,120,230,.34),rgba(0,22,90,.66));border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .acceso label{font-size:14px;font-weight:700;margin-top:6px}
+.fila-nombre{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fila-nombre>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fila-nombre .campo{padding:0 12px;min-width:0}
 .acceso .campo{padding:0 16px;min-height:48px}
 .acceso .pin{letter-spacing:.5em;font-weight:700;text-align:center;padding-left:.5em}
 .pestanas{display:flex;gap:4px;padding:3px;border-radius:1000px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);margin-bottom:6px}
@@ -217,8 +220,12 @@ a.mece:hover{color:#001E60}
           <button type="button" onClick="{{ ponNuevo }}" aria-pressed="{{ esNuevo }}">{{ t.primeraVez }}</button>
           <button type="button" onClick="{{ ponPin }}" aria-pressed="{{ esPin }}">{{ t.yaTengo }}</button>
         </div>
-        <label for="acc-nombre">{{ t.nombreCompleto }}</label>
-        <input id="acc-nombre" class="campo" type="text" autocomplete="name" autocapitalize="words" value="{{ accNombre }}" onChange="{{ setAccNombre }}" aria-invalid="{{ accMalNombre }}" aria-describedby="acc-nota">
+        <div class="fila-nombre">
+          <div><label for="acc-nombre">{{ t.nombre }}</label>
+          <input id="acc-nombre" class="campo" type="text" autocomplete="given-name" autocapitalize="words" value="{{ accNombre }}" onChange="{{ setAccNombre }}" aria-invalid="{{ accMalNombre }}" aria-describedby="acc-nota"></div>
+          <div><label for="acc-apellido">{{ t.apellido }}</label>
+          <input id="acc-apellido" class="campo" type="text" autocomplete="family-name" autocapitalize="words" value="{{ accApellido }}" onChange="{{ setAccApellido }}" aria-invalid="{{ accMalNombre }}" aria-describedby="acc-nota"></div>
+        </div>
         <label for="acc-pin">{{ t.pinEtiqueta }}</label>
         <input id="acc-pin" class="campo pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" value="{{ accPin }}" onChange="{{ setAccPin }}" aria-invalid="{{ accMalPin }}" aria-describedby="acc-nota">
         <sc-if value="{{ esNuevo }}" hint-placeholder-val="{{ true }}">
@@ -455,7 +462,7 @@ class Component extends DCLogic {
     var vacio = function () { return { link: '', link2: '', titulo: '', razon: '', precio: null }; };
     this.state = {
       fase: desde === 'login' ? 'portada' : desde, santa: desde !== 'portada', mostrado: desde === 'final', ancho: 1440, alto: 900,
-      verificando: false, forma: false, accModo: 'nuevo', accNombre: '', accPin: '', accPin2: '', accError: '', accTocado: false, mudo: false, audible: false,
+      verificando: false, forma: false, accModo: 'nuevo', accNombre: '', accApellido: '', accPin: '', accPin2: '', accError: '', accTocado: false, mudo: false, audible: false,
       libros: solo ? muestra().map(function (l) { return l || vacio(); }) : [0, 1, 2].map(vacio),
       sinRed: sinRed, i: 0, idioma: props && props.idioma === 'en' ? 'en' : 'es', intento: false, anima: '', guardando: false, latido: false,
       guardados: solo ? muestra() : [null, null, null], cajon: false, recien: -1, avisoCajon: '',
@@ -933,8 +940,8 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
   }
   enfocaAcceso() { this.espera(() => { var e = this.busca('#acc-nombre'); if (e && e.focus) e.focus(); }, 80); }
   validaAcceso() {
-    var s = this.state, nombre = s.accNombre.replace(/\s+/g, ' ').trim();
-    if (nombre.split(' ').filter(Boolean).length < 2 || nombre.length < 5) return { campo: 'nombre', texto: this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') };
+    var s = this.state, nombre = s.accNombre.replace(/\s+/g, ' ').trim(), apellido = s.accApellido.replace(/\s+/g, ' ').trim();
+    if (nombre.length < 2 || apellido.length < 2) return { campo: 'nombre', texto: this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') };
     if (!/^\d{4}$/.test(s.accPin)) return { campo: 'pin', texto: this.di('El PIN son 4 números.', 'The PIN is 4 digits.') };
     if (s.accModo === 'nuevo' && s.accPin !== s.accPin2) return { campo: 'pin2', texto: this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') };
     return null;
@@ -948,7 +955,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     this.setState({ verificando: true, lento: false, accError: '', accTocado: false, aviso: this.di('Entrando.', 'Signing in.') });
     this.marcaLento();
     var minimo = new Promise((ok) => this.espera(ok, this.quieto ? 0 : 500));
-    var pide = this.api ? this.api.acceso({ nuevo: s.accModo === 'nuevo', nombre: s.accNombre.replace(/\s+/g, ' ').trim(), pin: s.accPin }) : Promise.resolve({ estado: 'ok' });
+    var pide = this.api ? this.api.acceso({ nuevo: s.accModo === 'nuevo', nombre: s.accNombre.replace(/\s+/g, ' ').trim(), apellido: s.accApellido.replace(/\s+/g, ' ').trim(), pin: s.accPin }) : Promise.resolve({ estado: 'ok' });
     Promise.all([pide, minimo]).then((r) => {
       r = r[0];
       if (r.estado === 'ok') { if (r.yo) this.cargaYo(r); this.volar(); this.setState({ sinRed: false, forma: false }); return; }
@@ -1975,7 +1982,7 @@ lugar: [this.lugarEvento, this.di(this.momentoEs, this.momentoEn || this.momento
         idiomaGrupo: this.di('Idioma', 'Language'),
         accesoTitulo: this.di('Entrar al intercambio', 'Join the exchange'),
         primeraVez: this.di('Primera vez', 'First time'), yaTengo: this.di('Ya tengo PIN', 'I have a PIN'),
-        nombreCompleto: this.di('Nombre y apellido', 'First and last name'),
+        nombreCompleto: this.di('Nombre y apellido', 'First and last name'), nombre: this.di('Nombre', 'First name'), apellido: this.di('Apellido', 'Last name'),
         pinEtiqueta: this.di('PIN de 4 números', '4-digit PIN'), pinRepite: this.di('Repite tu PIN', 'Repeat your PIN'),
         avisoAmigos: this.di('Esto es un intercambio entre amigos, no una app corporativa. No subas información confidencial de tu empresa.', 'This is an exchange between friends, not a corporate app. Please do not share any confidential company information.'),
 visionDe: this.di('Lo que quiere aprender', 'What they want to learn'),
@@ -1998,13 +2005,14 @@ linkAyuda: this.di('Son referencias para orientar, no una indicación de qué co
       verificando: s.verificando, textoEntrar: s.verificando ? (s.lento ? this.di('Un momento…', 'One moment…') : this.di('Entrando…', 'Signing in…')) : this.di('Participar', 'Join in'),
       conFechaEvento: !!this.fechaEvento,
       sinForma: !s.forma, conForma: !!s.forma, esNuevo: s.accModo === 'nuevo' ? 'true' : 'false', esPin: s.accModo === 'pin' ? 'true' : 'false',
-      accNombre: s.accNombre, accPin: s.accPin, accPin2: s.accPin2,
+      accNombre: s.accNombre, accApellido: s.accApellido, accPin: s.accPin, accPin2: s.accPin2,
       accMalNombre: s.accError === 'nombre', accMalPin: s.accError === 'pin', accMalPin2: s.accError === 'pin2',
       claseNota: s.accError ? 'nota-acceso' : 'nota-acceso guia',
       accNota: s.accError === 'servidor' ? s.accMensaje : s.accError === 'nombre' ? this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') : s.accError === 'pin' ? this.di('El PIN son 4 números.', 'The PIN is 4 digits.') : s.accError === 'pin2' ? this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') : s.accModo === 'nuevo' ? this.di('Elige 4 números que recuerdes. Si lo olvidas, pídele a quien organiza que lo reinicie.', 'Pick 4 digits you will remember. If you forget it, ask the organizer to reset it.') : '',
       textoEnviar: s.verificando ? (s.lento ? this.di('Un momento, guardando…', 'One moment, saving…') : this.di('Entrando…', 'Signing in…')) : s.accModo === 'nuevo' ? this.di('Crear mi acceso', 'Create my access') : this.di('Entrar', 'Sign in'),
       ponNuevo: () => this.setState({ accModo: 'nuevo', accError: '' }), ponPin: () => this.setState({ accModo: 'pin', accError: '' }),
       setAccNombre: (ev) => this.setState({ accNombre: ev.target.value, accError: '' }),
+      setAccApellido: (ev) => this.setState({ accApellido: ev.target.value, accError: '' }),
       setAccPin: (ev) => this.setState({ accPin: ev.target.value.replace(/\D/g, '').slice(0, 4), accError: '' }),
       setAccPin2: (ev) => this.setState({ accPin2: ev.target.value.replace(/\D/g, '').slice(0, 4), accError: '' }),
       enviaAcceso: (ev) => { ev.preventDefault(); this.enviaAcceso(); },
