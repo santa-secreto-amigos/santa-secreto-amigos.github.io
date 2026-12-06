@@ -6,6 +6,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#001E60">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="app/icono-192.png">
 <title>Santa Secreto · Organización</title>
 <style>
 @font-face{font-family:'Nunito Web';src:url('fuentes/nunito-400.woff2') format('woff2');font-weight:400;font-display:swap}
@@ -40,6 +42,13 @@ button:disabled{opacity:.5;cursor:default}
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
 dt{color:#A9DDF7}dd{margin:0}
 .oculto{display:none}
+.etq.nuevo{background:#A9DDF7;color:#001E60}
+.cuando{font-size:13px;color:#A9DDF7;margin-top:2px}
+.barra{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}
+.barra button{min-height:38px;padding:0 14px;font-size:13.5px}
+.estado-vivo{font-size:13px;color:#A9DDF7}
+.check{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;margin:12px 0 0;cursor:pointer}
+.check input{width:20px;min-height:20px;height:20px;accent-color:#FFC220}
 </style>
 </head>
 <body>
@@ -50,12 +59,23 @@ dt{color:#A9DDF7}dd{margin:0}
   <form id="entrada" class="tarjeta">
     <label for="pin">PIN de organización</label>
     <input id="pin" type="password" autocomplete="off" inputmode="numeric">
+    <label class="check"><input id="recordar" type="checkbox"> Recordarme en esta computadora</label>
     <div style="margin-top:12px"><button type="submit">Entrar</button></div>
     <div id="error-entrada" class="error" role="alert"></div>
   </form>
 
   <section id="panel" class="oculto">
     <div id="aviso" class="error" role="status"></div>
+    <div class="tarjeta">
+      <div class="estado-vivo" id="vivo">Actualizando…</div>
+      <div class="barra">
+        <button id="b-actualizar" type="button" class="sec">Actualizar</button>
+        <button id="b-avisos" type="button" class="sec">Activar avisos</button>
+        <button id="b-instalar" type="button" class="sec oculto">Instalar en mi escritorio</button>
+        <button id="b-respaldo" type="button" class="sec">Descargar respaldo (Excel)</button>
+      </div>
+      <p id="ayuda-instalar" style="margin:10px 0 0;font-size:13px">Para tenerlo como app: en Chrome, menú ⋮ → <b>Transmitir, guardar y compartir</b> → <b>Instalar página como app</b>. Con la app abierta, te avisa en cuanto alguien se inscribe.</p>
+    </div>
     <div class="cifras">
       <div class="cifra"><b id="c-total">0</b>registradas</div>
       <div class="cifra"><b id="c-listas">0</b>completas</div>
@@ -82,7 +102,7 @@ dt{color:#A9DDF7}dd{margin:0}
       </div>
       <p style="margin:12px 0 0;font-size:13.5px">Si no haces nada, el sorteo se hace solo la primera vez que alguien abra la app después de que cierre el registro.</p>
     </div>
-    <div style="margin-top:22px"><button id="salir" type="button" class="sec">Salir</button></div>
+    <div style="margin-top:22px"><button id="salir" type="button" class="sec">Salir (y olvidar el PIN en esta computadora)</button></div>
   </section>
 </main>
 <script src="config.js"></script>
@@ -105,10 +125,38 @@ dt{color:#A9DDF7}dd{margin:0}
     var p = String(txt || '').split('-'); if (p.length !== 3) return txt || '—';
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
   }
+  function cuando(ms) {
+    var d = new Date(ms); return d.toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' });
+  }
   function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  var nuevos = {}, primera = true, reloj = null;
+  function leeVistos() { try { return JSON.parse(localStorage.getItem('santa.admin.vistos') || 'null'); } catch (e) { return null; } }
+  function guardaVistos(ids) { try { localStorage.setItem('santa.admin.vistos', JSON.stringify(ids)); } catch (e) {} }
+  function avisa(titulo, cuerpo) {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    var op = { body: cuerpo, icon: 'app/icono-192.png', badge: 'app/icono-192.png', tag: 'santa-' + Date.now() };
+    if (navigator.serviceWorker && navigator.serviceWorker.ready) navigator.serviceWorker.ready.then(function (r) { r.showNotification(titulo, op); }, function () { new Notification(titulo, op); });
+    else new Notification(titulo, op);
+  }
+  function revisaNuevos(ps) {
+    var vistos = leeVistos(), ids = ps.map(function (p) { return p.id; });
+    if (vistos === null) { guardaVistos(ids); return; }
+    var llegan = ps.filter(function (p) { return vistos.indexOf(p.id) < 0; });
+    llegan.forEach(function (p) { nuevos[p.id] = true; });
+    if (llegan.length) {
+      avisa(llegan.length === 1 ? 'Nueva inscripción' : llegan.length + ' nuevas inscripciones',
+        llegan.map(function (p) { return p.nombre; }).join(', ') + ' · Van ' + ps.length + ' en total.');
+      guardaVistos(ids);
+    }
+    var n = Object.keys(nuevos).length;
+    try { if (navigator.setAppBadge) { if (n) navigator.setAppBadge(n); else navigator.clearAppBadge(); } } catch (e) {}
+  }
   function pinta(d) {
     $('entrada').classList.add('oculto'); $('panel').classList.remove('oculto');
     var ps = d.personas;
+    revisaNuevos(ps); primera = false;
+    $('vivo').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) + ' · se revisa solo cada minuto mientras el panel esté abierto.';
+    if (!reloj) reloj = setInterval(function () { if (pin) pide({ op: 'estado' }).then(pinta, function () {}); }, 60000);
     $('c-total').textContent = ps.length;
     $('c-listas').textContent = ps.filter(function (p) { return p.listo; }).length;
     $('c-pin').textContent = ps.filter(function (p) { return !p.conPin; }).length;
@@ -116,12 +164,13 @@ dt{color:#A9DDF7}dd{margin:0}
     $('f-sorteo').textContent = d.fases.sorteoHecho ? 'Hecho' : 'Pendiente · se hace solo desde ' + d.fases.sorteoDesde;
     $('f-revela').textContent = (d.fases.revela ? 'Ya abierta' : 'Cerrada') + ' · ' + fechaLarga(d.config.revelaDia);
     $('lista').innerHTML = ps.length ? '' : '<p style="margin:0">Todavía no hay nadie registrado.</p>';
-    ps.sort(function (a, b) { return a.nombre.localeCompare(b.nombre, 'es'); }).forEach(function (p) {
+    ps.sort(function (a, b) { return (b.creado || 0) - (a.creado || 0) || a.nombre.localeCompare(b.nombre, 'es'); }).forEach(function (p) {
       var fila = document.createElement('div'); fila.className = 'fila';
       var faltan = [];
-      if (!p.conVision) faltan.push('falta "algo de mí"');
+      if (!p.conVision) faltan.push('falta qué quiere aprender');
       if (p.ideas < 2) faltan.push(p.ideas + ' de 2 ideas mínimas');
-      fila.innerHTML = '<div><div class="nombre">' + esc(p.nombre) + '</div><div>' +
+      fila.innerHTML = '<div><div class="nombre">' + esc(p.nombre) + (nuevos[p.id] ? ' <span class="etq nuevo">Nuevo</span>' : '') + '</div>' +
+        (p.creado ? '<div class="cuando">Se inscribió ' + cuando(p.creado) + '</div>' : '') + '<div>' +
         (p.listo ? '<span class="etq ok">Completa</span>' : '<span class="etq falta">' + esc(faltan.join(' · ')) + '</span>') +
         (p.conPin ? '' : '<span class="etq">PIN reiniciado</span>') + '</div></div>' +
         '<div class="acciones"><button class="sec" data-op="reiniciarPin">Reiniciar PIN</button>' + (d.fases.sorteoHecho ? '' : '<button class="peligro" data-op="borrar">Quitar</button>') + '</div>';
@@ -144,13 +193,45 @@ dt{color:#A9DDF7}dd{margin:0}
   }
   $('entrada').onsubmit = function (ev) {
     ev.preventDefault(); pin = $('pin').value; $('error-entrada').textContent = '';
-    pide({ op: 'estado' }).then(function (d) { try { sessionStorage.setItem('santa.admin', pin); } catch (e) {} pinta(d); },
+    pide({ op: 'estado' }).then(function (d) { try { sessionStorage.setItem('santa.admin', pin); if ($('recordar').checked) localStorage.setItem('santa.admin.pin', pin); } catch (e) {} pinta(d); },
       function (e) { $('error-entrada').textContent = e.message || 'No pudimos conectarnos.'; });
   };
+  function csv(v) { v = v === undefined || v === null ? '' : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  $('b-respaldo').onclick = function () {
+    var b = this; b.disabled = true; b.textContent = 'Preparando…';
+    pide({ op: 'respaldo' }).then(function (d) {
+      var cab = ['Nombre', 'Qué quiere aprender', 'Se inscribió', 'Última edición', 'PIN activo'];
+      for (var k = 1; k <= 3; k++) cab.push('Idea ' + k, 'Precio ' + k, 'Por qué ' + k, 'Link ' + k, 'Otro link ' + k);
+      var filas = [cab].concat(d.personas.map(function (p) {
+        var f = [p.nombre, p.aprender, p.creado ? cuando(p.creado) : '', p.actualizado ? cuando(p.actualizado) : '', p.conPin ? 'sí' : 'no'];
+        for (var k = 0; k < 3; k++) { var i = p.ideas[k] || {}; f.push(i.titulo || '', i.precio || '', i.razon || '', i.link || '', i.link2 || ''); }
+        return f;
+      }));
+      var txt = '\ufeff' + filas.map(function (f) { return f.map(csv).join(','); }).join('\r\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/csv;charset=utf-8' }));
+      a.download = 'santa-secreto-respaldo-' + d.generado.replace(/[: ]/g, '-') + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+      $('aviso').textContent = '';
+    }, function (e) { $('aviso').textContent = e.message; }).then(function () { b.disabled = false; b.textContent = 'Descargar respaldo (Excel)'; });
+  };
+  $('b-actualizar').onclick = function () { $('vivo').textContent = 'Actualizando…'; nuevos = {}; ejecuta({ op: 'estado' }); };
+  function pintaAvisos() {
+    var b = $('b-avisos');
+    if (!('Notification' in window)) { b.classList.add('oculto'); return; }
+    b.textContent = Notification.permission === 'granted' ? 'Avisos activados ✓' : Notification.permission === 'denied' ? 'Avisos bloqueados en el navegador' : 'Activar avisos';
+    b.disabled = Notification.permission !== 'default';
+  }
+  $('b-avisos').onclick = function () { Notification.requestPermission().then(function () { pintaAvisos(); avisa('Avisos activados', 'Te avisaré aquí cuando alguien se inscriba.'); }); };
+  pintaAvisos();
+  var instalar = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); instalar = e; $('b-instalar').classList.remove('oculto'); });
+  $('b-instalar').onclick = function () { if (instalar) { instalar.prompt(); instalar = null; $('b-instalar').classList.add('oculto'); } };
+  if (window.matchMedia && matchMedia('(display-mode: standalone)').matches) $('ayuda-instalar').textContent = 'Estás usando el panel como app. Déjalo abierto (aunque sea minimizado) para recibir avisos.';
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('admin-sw.js', { scope: './admin.html' }).catch(function () {});
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && pin) pide({ op: 'estado' }).then(pinta, function () {}); });
   $('b-sorteo').onclick = function () { if (confirm('¿Hacer el sorteo ahora con las personas registradas?')) ejecuta({ op: 'sorteo' }); };
   $('b-rehacer').onclick = function () { if (confirm('Esto borra el sorteo anterior y hace uno nuevo. ¿Seguro?')) ejecuta({ op: 'sorteo', rehacer: true }); };
-  $('salir').onclick = function () { try { sessionStorage.removeItem('santa.admin'); } catch (e) {} pin = ''; location.reload(); };
-  try { var g = sessionStorage.getItem('santa.admin'); if (g) { pin = g; pide({ op: 'estado' }).then(pinta, function () { pin = ''; }); } } catch (e) {}
+  $('salir').onclick = function () { try { sessionStorage.removeItem('santa.admin'); localStorage.removeItem('santa.admin.pin'); } catch (e) {} pin = ''; location.reload(); };
+  try { var g = sessionStorage.getItem('santa.admin') || localStorage.getItem('santa.admin.pin'); if (g) { pin = g; pide({ op: 'estado' }).then(pinta, function () { pin = ''; }); } } catch (e) {}
 })();
 </script>
 </body>

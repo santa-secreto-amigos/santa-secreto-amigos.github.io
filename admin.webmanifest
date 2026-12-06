@@ -1,0 +1,25 @@
+{
+ "name": "Santa Secreto · Organización",
+ "short_name": "Santa Org",
+ "description": "Panel de organización del Santa Secreto",
+ "start_url": "./admin.html",
+ "scope": "./admin.html",
+ "display": "standalone",
+ "background_color": "#000B28",
+ "theme_color": "#001E60",
+ "lang": "es-MX",
+ "icons": [
+  {
+   "src": "app/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any maskable"
+  },
+  {
+   "src": "app/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
