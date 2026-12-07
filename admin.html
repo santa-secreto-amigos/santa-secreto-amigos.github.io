@@ -157,12 +157,13 @@ dt{color:#A9DDF7}dd{margin:0}
     revisaNuevos(ps); primera = false;
     $('vivo').textContent = 'Actualizado ' + new Date().toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit' }) + ' · se revisa solo cada minuto mientras el panel esté abierto.';
     if (!reloj) reloj = setInterval(function () { if (pin) pide({ op: 'estado' }).then(pinta, function () {}); }, 60000);
+    function horaTxt(h) { var m = /^(\d{1,2}):(\d{2})$/.exec(h || ''); if (!m) return ''; var n = +m[1]; return (n % 12 || 12) + ':' + m[2] + (n >= 12 ? ' pm' : ' am'); }
     $('c-total').textContent = ps.length;
     $('c-listas').textContent = ps.filter(function (p) { return p.listo; }).length;
     $('c-pin').textContent = ps.filter(function (p) { return !p.conPin; }).length;
-    $('f-registro').textContent = (d.fases.cerrado ? 'Cerrado' : 'Abierto') + ' · hasta el ' + fechaLarga(d.config.registroCierra) + ', 11:59 pm';
+    $('f-registro').textContent = (d.fases.cerrado ? 'Cerrado' : 'Abierto') + ' · hasta el ' + fechaLarga(d.config.registroCierra) + ', ' + horaTxt(d.config.registroCierraHora);
     $('f-sorteo').textContent = d.fases.sorteoHecho ? 'Hecho' : 'Pendiente · se hace solo desde ' + d.fases.sorteoDesde;
-    $('f-revela').textContent = (d.fases.revela ? 'Ya abierta' : 'Cerrada') + ' · ' + fechaLarga(d.config.revelaDia);
+    $('f-revela').textContent = (d.fases.revela ? 'Ya abierta' : 'Cerrada') + ' · ' + fechaLarga(d.config.revelaDia) + ', ' + horaTxt(d.config.revelaHora);
     $('lista').innerHTML = ps.length ? '' : '<p style="margin:0">Todavía no hay nadie registrado.</p>';
     ps.sort(function (a, b) { return (b.creado || 0) - (a.creado || 0) || a.nombre.localeCompare(b.nombre, 'es'); }).forEach(function (p) {
       var fila = document.createElement('div'); fila.className = 'fila';

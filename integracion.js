@@ -46,7 +46,7 @@
     return {
       estado: 'ok', devMode: false, esAdmin: false, identidad: d.yo.nombre,
       reglas: { min: reglas.min, max: reglas.max, casillas: 3, minimo: 2 },
-      fechaLimite: g.fechaLimite || null, cerrado: !!g.cerrado, sorteoHecho: !!g.sorteoHecho, fechaRevela: g.fechaRevela || null,
+      fechaLimite: g.fechaLimite || null, horaLimite: g.horaLimite || '', horaRevela: g.horaRevela || '', cerrado: !!g.cerrado, sorteoHecho: !!g.sorteoHecho, fechaRevela: g.fechaRevela || null,
       fechaEvento: g.fechaEvento || null, lugarEvento: g.lugarEvento || '', momentoEs: '', momentoEn: '',
       yo: { nombre: d.yo.nombre, guardados: d.yo.ideas, vision: d.yo.vision || '', bloqueado: !!g.sorteoHecho }
     };

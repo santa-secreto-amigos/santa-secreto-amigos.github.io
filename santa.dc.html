@@ -450,7 +450,7 @@ class Component extends DCLogic {
     // [integración] Con props.api los datos son reales (SSO, obsequios, sorteo); sin ella es el demo.
     this.api = (props && props.api) || null;
     this.yo = null; this.asignado = null; this.bloqueado = false; this.devMode = false;
-    this.fechaLimite = null; this.cerrado = false; // [integración] último día para registrar obsequios ('AAAA-MM-DD') y si ya pasó
+    this.fechaLimite = null; this.horaLimite = ''; this.horaRevela = ''; this.cerrado = false; // [integración] último día para registrar obsequios ('AAAA-MM-DD') y si ya pasó
     this.fechaEvento = null; this.lugarEvento = ''; this.momentoEs = ''; this.momentoEn = ''; // [integración] el intercambio: de rules.yaml, no escrito a mano
     this.precioMin = 300; this.precioMax = 400;
     var pedido = (props && props.desde) || 'portada';
@@ -596,7 +596,14 @@ class Component extends DCLogic {
     };
   }
   // Recordatorio mientras todavía se puede registrar; tras el sorteo o el cierre ya no aplica
-  recuerdaCierre() { var d = this.diaCierre(); return d && !this.bloqueado && !this.cerrado ? this.di(' Cierra el ' + d + ' a las 11:59 pm.', ' Closes ' + d + ' at 11:59 PM.') : ''; }
+  // 'HH:MM' (24 h) -> "8:00 pm" / "8:00 PM"
+  horaTxt(h) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(h || ''); if (!m) return '';
+    var hh = +m[1], suf = hh >= 12 ? 'pm' : 'am', h12 = hh % 12 || 12;
+    var t = h12 + ':' + m[2] + ' ';
+    return this.state.idioma === 'en' ? t + suf.toUpperCase() : t + suf;
+  }
+  recuerdaCierre() { var d = this.diaCierre(), h = this.horaTxt(this.horaLimite); return d && !this.bloqueado && !this.cerrado ? this.di(' Cierra el ' + d + (h ? ' a las ' + h : '') + '.', ' Closes ' + d + (h ? ' at ' + h : '') + '.') : ''; }
   // Lo que escribe la persona (y las ideas de ejemplo) se respeta tal cual
   regalo(titulo) { return titulo; }
   cambiaIdioma(idioma) {
@@ -970,7 +977,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     return en ? texto : texto.replace(',', '');
   }
   textoEspera() {
-    var d = this.diaRevela();
+    var d = this.diaRevela(), hr = this.horaTxt(this.horaRevela); if (d && hr) d = this.di(d + ' a las ' + hr, d + ' at ' + hr);
     if (!d) return this.di('Tu registro ya quedó guardado. Regresa cuando se haga el sorteo para descubrir a quién le regalas.', "Your entry is saved. Come back after the draw to find out who you're gifting.");
     return this.sorteoHecho ? this.di('Ya se hizo el sorteo. Regresa el ' + d + ' para descubrir a quién le regalas.', 'The draw is done. Come back on ' + d + ' to find out who you\'re gifting.') : this.di('Tu registro ya quedó guardado. Regresa el ' + d + ' para descubrir a quién le regalas.', 'Your entry is saved. Come back on ' + d + ' to find out who you\'re gifting.');
   }
@@ -978,7 +985,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
   cargaYo(r) {
     this.fechaRevela = r.fechaRevela || null; this.sorteoHecho = !!r.sorteoHecho;
     this.yo = r.yo; this.bloqueado = r.yo.bloqueado; this.devMode = r.devMode;
-    this.fechaLimite = r.fechaLimite || null; this.cerrado = !!r.cerrado;
+    this.fechaLimite = r.fechaLimite || null; this.cerrado = !!r.cerrado; this.horaLimite = r.horaLimite || ''; this.horaRevela = r.horaRevela || '';
     this.fechaEvento = r.fechaEvento || null; this.lugarEvento = r.lugarEvento || ''; this.momentoEs = r.momentoEs || ''; this.momentoEn = r.momentoEn || '';
     if (r.reglas.min != null) this.precioMin = r.reglas.min;
     if (r.reglas.max != null) this.precioMax = r.reglas.max;
