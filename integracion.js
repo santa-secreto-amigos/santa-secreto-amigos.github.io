@@ -79,7 +79,7 @@
           return g ? { titulo: g.titulo, link: g.link || '', link2: g.link2 || '', razon: g.razon || '', precio: g.precio } : null;
         })
       };
-      if (vision !== undefined) cuerpo.vision = vision;
+      if (vision !== undefined && String(vision).trim()) cuerpo.vision = vision;
       return pide(cuerpo).then(function () { return {}; }, function (e) { throw { mensaje: (e && e.mensaje) || 'No pudimos guardar.' }; });
     },
 
