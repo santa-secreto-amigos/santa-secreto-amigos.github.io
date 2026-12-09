@@ -117,9 +117,14 @@ dt{color:#A9DDF7}dd{margin:0}
   }
   function pide(cuerpo) {
     cuerpo.a = 'admin'; cuerpo.pin = pin;
+    if (navigator.onLine === false) return Promise.reject(new Error('Esta computadora no tiene internet. Conéctala y pulsa "Actualizar".'));
     return fetch(direccion(), { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo) })
-      .then(function (r) { return r.text(); })
-      .then(function (t) { var d = JSON.parse(t); if (!d.ok) throw new Error(d.mensaje || 'No se pudo completar.'); return d; });
+      .then(function (r) { return r.text(); }, function () { throw new Error('No pudimos conectarnos con el servidor. Revisa tu internet y pulsa "Actualizar".'); })
+      .then(function (t) {
+        var d; try { d = JSON.parse(t); } catch (e) { throw new Error('El servidor contestó algo que no entendimos (suele pasar si Google está saturado). Espera un minuto y pulsa "Actualizar".'); }
+        if (!d.ok) throw new Error(d.mensaje || 'El servidor rechazó la operación sin dar motivo. Pulsa "Actualizar" e inténtalo de nuevo.');
+        return d;
+      });
   }
   function fechaLarga(txt) {
     var p = String(txt || '').split('-'); if (p.length !== 3) return txt || '—';
@@ -195,7 +200,7 @@ dt{color:#A9DDF7}dd{margin:0}
   $('entrada').onsubmit = function (ev) {
     ev.preventDefault(); pin = $('pin').value; $('error-entrada').textContent = '';
     pide({ op: 'estado' }).then(function (d) { try { sessionStorage.setItem('santa.admin', pin); if ($('recordar').checked) localStorage.setItem('santa.admin.pin', pin); } catch (e) {} pinta(d); },
-      function (e) { $('error-entrada').textContent = e.message || 'No pudimos conectarnos.'; });
+      function (e) { $('error-entrada').textContent = e.message; });
   };
   function csv(v) { v = v === undefined || v === null ? '' : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
   $('b-respaldo').onclick = function () {

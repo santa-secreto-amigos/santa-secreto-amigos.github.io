@@ -936,21 +936,22 @@ class Component extends DCLogic {
     Promise.all([sesion, minimo]).then((r) => {
       r = r[0];
       if (r.estado === 'ok') { if (r.yo) this.cargaYo(r); this.volar(); this.setState({ sinRed: false, fuera: false }); return; }
-      if (r.estado === 'sin-identidad') { this.setState({ verificando: false, forma: true, aviso: this.di('Escribe tu nombre y tu PIN para entrar.', 'Enter your name and PIN to sign in.') }); this.enfocaAcceso(); return; }
+      if (r.estado === 'sin-identidad') { this.setState({ verificando: false, forma: true, aviso: r.vencida ? this.di('Tu sesión venció. Entra de nuevo con tu nombre, apellido y PIN; tus ideas siguen guardadas.', 'Your session expired. Sign in again with your name, last name and PIN; your ideas are still saved.') : this.di('Escribe tu nombre, apellido y PIN para entrar.', 'Enter your name, last name and PIN to sign in.') }); this.enfocaAcceso(); return; }
       var fuera = r.estado === 'sin-lista';
+      this.msgRed = r.mensaje ? [r.mensaje, r.mensajeEn || r.mensaje] : null;
       this.devMode = !!r.devMode; this.identidad = r.identidad || ''; this.esAdmin = !!r.esAdmin;
       this.setState({
         verificando: false, sinRed: true, fuera: fuera,
-aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try again.')
+aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu conexión y toca para reintentar.', r.mensajeEn || "We couldn't reach the server. Check your connection and tap to retry.")
       });
     });
   }
   enfocaAcceso() { this.espera(() => { var e = this.busca('#acc-nombre'); if (e && e.focus) e.focus(); }, 80); }
   validaAcceso() {
     var s = this.state, nombre = s.accNombre.replace(/\s+/g, ' ').trim(), apellido = s.accApellido.replace(/\s+/g, ' ').trim();
-    if (nombre.length < 2 || apellido.length < 2) return { campo: 'nombre', texto: this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') };
-    if (!/^\d{4}$/.test(s.accPin)) return { campo: 'pin', texto: this.di('El PIN son 4 números.', 'The PIN is 4 digits.') };
-    if (s.accModo === 'nuevo' && s.accPin !== s.accPin2) return { campo: 'pin2', texto: this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') };
+    if (nombre.length < 2 || apellido.length < 2) return { campo: 'nombre', texto: this.di('Escribe tu nombre en un cuadro y tu apellido en el otro (mínimo 2 letras cada uno).', 'Enter your first name in one box and your last name in the other (at least 2 letters each).') };
+    if (!/^\d{4}$/.test(s.accPin)) return { campo: 'pin', texto: this.di('El PIN son 4 números (por ejemplo 4821), sin letras ni espacios.', 'The PIN is 4 digits (for example 4821), no letters or spaces.') };
+    if (s.accModo === 'nuevo' && s.accPin !== s.accPin2) return { campo: 'pin2', texto: this.di('Los dos PIN no coinciden: escribe exactamente los mismos 4 números en los dos cuadros.', 'The two PINs do not match: type exactly the same 4 digits in both boxes.') };
     return null;
   }
   enviaAcceso() {
@@ -966,7 +967,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     Promise.all([pide, minimo]).then((r) => {
       r = r[0];
       if (r.estado === 'ok') { if (r.yo) this.cargaYo(r); this.volar(); this.setState({ sinRed: false, forma: false }); return; }
-      this.setState({ verificando: false, accError: 'servidor', accMensaje: r.mensaje || this.di('No pudimos entrar. Inténtalo de nuevo.', "We couldn't sign you in. Try again.") });
+      this.setState({ verificando: false, accError: 'servidor', accMensaje: this.di(r.mensaje || 'No pudimos entrar: el servidor no contestó. Revisa tu conexión y vuelve a intentarlo.', r.mensajeEn || r.mensaje || "We couldn't sign you in: the server didn't answer. Check your connection and try again.") });
     });
   }
   diaRevela() {
@@ -1701,7 +1702,16 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
   reclama(j) {
     var e = this.errores(this.state.libros[j]);
     var primero = ['titulo', 'razon', 'link', 'link2', 'precio'].find(function (c) { return e[c]; });
-    this.setState({ i: j, intento: true, anima: 'sacude', aviso: this.di('Falta completar el regalo ' + (j + 1) + '.', 'Gift ' + (j + 1) + ' is incomplete.') });
+    var l = this.state.libros[j], n = j + 1, nr = (l.razon || '').trim().length;
+    var igual = !!(l.link2 || '').trim() && (l.link2 || '').trim().replace(/^https?:\/\//i, '').toLowerCase() === (l.link || '').trim().replace(/^https?:\/\//i, '').toLowerCase();
+    var msg = {
+      titulo: ['Regalo ' + n + ': escribe qué te gustaría recibir en el primer cuadro.', 'Gift ' + n + ': write what you would like to receive in the first box.'],
+      razon: ['Regalo ' + n + ': cuéntale a tu Santa por qué te gustaría. Llevas ' + nr + ' caracteres y se necesitan al menos 10.', 'Gift ' + n + ': tell your Santa why you would like it. You have ' + nr + ' characters and at least 10 are needed.'],
+      link: ['Regalo ' + n + ': revisa el link. Cópialo completo desde tu navegador (empieza con https://) o déjalo vacío.', 'Gift ' + n + ': check the link. Copy it in full from your browser (it starts with https://) or leave it empty.'],
+      link2: igual ? ['Regalo ' + n + ': el segundo link es igual al primero. Pon uno distinto o déjalo vacío.', 'Gift ' + n + ': the second link is the same as the first. Use a different one or leave it empty.'] : ['Regalo ' + n + ': revisa el segundo link. Cópialo completo (empieza con https://) o déjalo vacío.', 'Gift ' + n + ': check the second link. Copy it in full (it starts with https://) or leave it empty.'],
+      precio: ['Regalo ' + n + ': elige un precio moviendo la barra.', 'Gift ' + n + ': choose a price by moving the slider.']
+    }[primero] || ['Regalo ' + n + ': revisa los campos marcados.', 'Gift ' + n + ': check the highlighted fields.'];
+    this.setState({ i: j, intento: true, anima: 'sacude', aviso: this.di(msg[0], msg[1]) });
     this.espera(() => {
       this.setState({ anima: '' });
       var el = this.busca('#' + primero); if (el) el.focus({ preventScroll: true });
@@ -1725,7 +1735,7 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     var s = this.state, texto = s.visionBorrador.trim();
     if (s.cajon !== 'abierto' || s.guardando) return;
     if (texto.length < 20 || texto.length > 400) {
-      this.setState({ intento: true, anima: 'sacude', aviso: this.di('Cuéntanos un poco más de lo que quieres aprender.', 'Tell us a bit more about what you want to learn.') });
+      this.setState({ intento: true, anima: 'sacude', aviso: this.di('Cuéntanos un poco más de lo que quieres aprender: llevas ' + texto.length + ' caracteres' + (texto.length > 400 ? ' y el máximo son 400.' : ' y se necesitan al menos 20.'), 'Tell us a bit more about what you want to learn: you have ' + texto.length + ' characters' + (texto.length > 400 ? ' and the maximum is 400.' : ' and at least 20 are needed.')) });
       this.espera(() => { this.setState({ anima: '' }); var el = this.busca('#vision'); if (el) el.focus({ preventScroll: true }); }, 380);
       return;
     }
@@ -1771,8 +1781,9 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
     if (!this.api) { hecho(); return; }
     this.setState({ guardando: true });
     this.api.guardar(guardados, vision === undefined ? this.state.vision : vision).then(() => { this.setState({ guardando: false }); hecho(); }, (e) => {
-      var en = "We couldn't save it. Check the fields and try again.";
-      this.setState({ guardando: false, avisoCajon: [e.mensaje, en], aviso: this.di(e.mensaje, en) });
+      var es = (e && e.mensaje) || 'No se pudo guardar y no sabemos por qué. Lo que escribiste sigue en tu pantalla: espera unos segundos e inténtalo otra vez.';
+      var en = (e && e.mensajeEn) || "It couldn't be saved and we don't know why. What you typed is still on your screen: wait a few seconds and try again.";
+      this.setState({ guardando: false, avisoCajon: [es, en], aviso: this.di(es, en) });
     });
   }
   celebraGuardado(k, guardados) {
@@ -1812,8 +1823,10 @@ aviso: this.di('No hay conexión. Inténtalo de nuevo.', 'No connection. Try aga
       this.asignado = r.sorteo ? r.persona : null;
       this.setState({ guardando: false });
       this.revelaAsignado();
-    }, () => {
-      this.setState({ guardando: false, aviso: this.di('No pudimos consultar el sorteo. Inténtalo de nuevo.', "We couldn't check the draw. Try again.") });
+    }, (e) => {
+      var es = (e && e.mensaje) || 'No pudimos consultar a quién le tocas. Revisa tu conexión y vuelve a tocar.';
+      var en = (e && e.mensajeEn) || "We couldn't check who you're gifting. Check your connection and tap again.";
+      this.setState({ guardando: false, aviso: this.di(es, en) });
     });
   }
   revelaAsignado() {
@@ -2015,7 +2028,7 @@ linkAyuda: this.di('Son referencias para orientar, no una indicación de qué co
       accNombre: s.accNombre, accApellido: s.accApellido, accPin: s.accPin, accPin2: s.accPin2,
       accMalNombre: s.accError === 'nombre', accMalPin: s.accError === 'pin', accMalPin2: s.accError === 'pin2',
       claseNota: s.accError ? 'nota-acceso' : 'nota-acceso guia',
-      accNota: s.accError === 'servidor' ? s.accMensaje : s.accError === 'nombre' ? this.di('Escribe tu nombre y apellido.', 'Enter your first and last name.') : s.accError === 'pin' ? this.di('El PIN son 4 números.', 'The PIN is 4 digits.') : s.accError === 'pin2' ? this.di('Los dos PIN no coinciden.', 'The two PINs do not match.') : s.accModo === 'nuevo' ? this.di('Elige 4 números que recuerdes. Si lo olvidas, pídele a quien organiza que lo reinicie.', 'Pick 4 digits you will remember. If you forget it, ask the organizer to reset it.') : '',
+      accNota: s.accError === 'servidor' ? s.accMensaje : s.accError === 'nombre' ? this.di('Escribe tu nombre en un cuadro y tu apellido en el otro (mínimo 2 letras cada uno).', 'Enter your first name in one box and your last name in the other (at least 2 letters each).') : s.accError === 'pin' ? this.di('El PIN son 4 números (por ejemplo 4821), sin letras ni espacios.', 'The PIN is 4 digits (for example 4821), no letters or spaces.') : s.accError === 'pin2' ? this.di('Los dos PIN no coinciden: escribe exactamente los mismos 4 números en los dos cuadros.', 'The two PINs do not match: type exactly the same 4 digits in both boxes.') : s.accModo === 'nuevo' ? this.di('Elige 4 números que recuerdes. Si lo olvidas, pídele a quien organiza que lo reinicie.', 'Pick 4 digits you will remember. If you forget it, ask the organizer to reset it.') : '',
       textoEnviar: s.verificando ? (s.lento ? this.di('Un momento, guardando…', 'One moment, saving…') : this.di('Entrando…', 'Signing in…')) : s.accModo === 'nuevo' ? this.di('Crear mi acceso', 'Create my access') : this.di('Entrar', 'Sign in'),
       ponNuevo: () => this.setState({ accModo: 'nuevo', accError: '' }), ponPin: () => this.setState({ accModo: 'pin', accError: '' }),
       setAccNombre: (ev) => this.setState({ accNombre: ev.target.value, accError: '' }),
@@ -2028,7 +2041,7 @@ linkAyuda: this.di('Son referencias para orientar, no una indicación de qué co
 verPanel: false, textoPanel: '',
       // [integración] El mismo aviso sirve para "sin VPN" y para "no estás en la lista"
 avisoTitulo: this.di('No hay conexión', 'No connection'),
-avisoTexto: this.di('No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.', "We couldn't connect. Check your internet and try again."),
+avisoTexto: this.di(this.msgRed ? this.msgRed[0] : 'No pudimos conectarnos con el servidor. Revisa tu conexión (Wi-Fi o datos) y toca para reintentar.', this.msgRed ? this.msgRed[1] : "We couldn't reach the server. Check your connection (Wi-Fi or mobile data) and tap to retry."),
       precioMin: this.precioMin, precioMax: this.precioMax, textoMin: '$' + this.precioMin, textoMax: '$' + this.precioMax,
       conDepartamento: !!this.asignado && !!this.asignado.departamento && !s.oculto, departamento: this.asignado ? this.asignado.departamento : '',
       sinObsequios: !!this.asignado && !this.asignado.listo,

@@ -20,23 +20,46 @@
   function leeToken() { try { return localStorage.getItem(LLAVE) || memoria; } catch (e) { return memoria; } }
   function ponToken(t) { memoria = t || ''; try { if (t) localStorage.setItem(LLAVE, t); else localStorage.removeItem(LLAVE); } catch (e) {} }
 
+  /* Errores de la conexión: siempre dicen qué pasó, que lo escrito sigue ahí y qué hacer (español e inglés). */
+  var E = {
+    sinInternet: { codigo: 'sin-internet', red: true,
+      mensaje: 'Tu teléfono no tiene internet en este momento. Conéctate a Wi-Fi o a tus datos y vuelve a intentarlo; lo que escribiste sigue en tu pantalla.',
+      mensajeEn: 'Your phone has no internet right now. Connect to Wi-Fi or mobile data and try again; what you typed is still on your screen.' },
+    lento: { codigo: 'lento', red: true,
+      mensaje: 'El servidor tardó demasiado en responder (pasa cuando hay muchas personas al mismo tiempo). Espera unos segundos y vuelve a intentarlo; lo que escribiste sigue en tu pantalla.',
+      mensajeEn: 'The server took too long to answer (it happens when many people are on at once). Wait a few seconds and try again; what you typed is still on your screen.' },
+    conexion: { codigo: 'conexion', red: true,
+      mensaje: 'No pudimos conectarnos con el servidor. Revisa tu conexión (Wi-Fi o datos) y vuelve a intentarlo; lo que escribiste sigue en tu pantalla.',
+      mensajeEn: "We couldn't reach the server. Check your connection (Wi-Fi or mobile data) and try again; what you typed is still on your screen." },
+    inesperada: { codigo: 'inesperada', red: true,
+      mensaje: 'El servidor contestó algo que no entendimos (suele pasar si Google está saturado). Espera un minuto y vuelve a intentarlo. Si sigue igual, avisa al organizador.',
+      mensajeEn: "The server answered with something we didn't understand (it usually happens when Google is busy). Wait a minute and try again. If it keeps happening, tell the organizer." },
+    sinDireccion: { codigo: 'config', red: true,
+      mensaje: 'La página no tiene configurada la dirección del servidor. Avisa al organizador.',
+      mensajeEn: 'The page has no server address configured. Tell the organizer.' }
+  };
+  function deServidor(d) { return { codigo: d.codigo || 'datos', mensaje: d.mensaje || E.inesperada.mensaje, mensajeEn: d.mensajeEn || d.mensaje || E.inesperada.mensajeEn }; }
+  function ES(e) { return e && e.mensaje ? e : E.conexion; }
+
   /* POST con cuerpo text/plain: es una "solicitud simple" y no dispara preflight de CORS (Apps Script no lo contesta). */
   function pide(cuerpo) {
     var url = direccion();
-    if (!url || /PEGA-AQUI/.test(url)) return Promise.reject({ red: true, mensaje: 'Falta configurar la dirección del servidor.' });
+    if (!url || /PEGA-AQUI/.test(url)) return Promise.reject(E.sinDireccion);
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.reject(E.sinInternet);
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var plazo = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+    var vencio = false;
+    var plazo = setTimeout(function () { vencio = true; if (ctl) ctl.abort(); }, 30000);
     return fetch(url, {
       method: 'POST', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
       headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(cuerpo)
     }).then(function (r) {
       return r.text().then(function (txt) {
         var datos;
-        try { datos = JSON.parse(txt); } catch (e) { throw { red: true, mensaje: 'Respuesta inesperada del servidor.' }; }
-        if (!datos.ok) throw { mensaje: datos.mensaje || 'No pudimos completar la acción.' };
+        try { datos = JSON.parse(txt); } catch (e) { throw E.inesperada; }
+        if (!datos.ok) throw deServidor(datos);
         return datos;
       });
-    }, function () { throw { red: true, mensaje: 'No pudimos conectarnos. Revisa tu internet e inténtalo de nuevo.' }; })
+    }, function () { throw vencio ? E.lento : (typeof navigator !== 'undefined' && navigator.onLine === false ? E.sinInternet : E.conexion); })
       .then(function (d) { clearTimeout(plazo); return d; }, function (e) { clearTimeout(plazo); throw e; });
   }
 
@@ -58,9 +81,9 @@
       var token = leeToken();
       if (!token) return Promise.resolve({ estado: 'sin-identidad' });
       return pide({ a: 'sesion', token: token }).then(function (d) {
-        if (d.estado !== 'ok') { ponToken(''); return { estado: 'sin-identidad' }; }
+        if (d.estado !== 'ok') { ponToken(''); return { estado: 'sin-identidad', vencida: true }; }
         return aSesion(d);
-      }, function (e) { return e && e.red ? { estado: 'sin-red' } : { estado: 'sin-identidad' }; });
+      }, function (e) { return e && e.red ? { estado: 'sin-red', mensaje: e.mensaje, mensajeEn: e.mensajeEn } : { estado: 'sin-identidad', vencida: !!(e && e.codigo === 'sesion') }; });
     },
 
     /* { nuevo, nombre, pin } -> { estado: 'ok', ... } | { estado: 'error', mensaje } */
@@ -68,7 +91,7 @@
       return pide({ a: 'acceso', nuevo: !!datos.nuevo, nombre: datos.nombre, apellido: datos.apellido, pin: datos.pin }).then(function (d) {
         ponToken(d.token);
         return aSesion(d);
-      }, function (e) { return { estado: 'error', mensaje: (e && e.mensaje) || 'No pudimos entrar. Inténtalo de nuevo.' }; });
+      }, function (e) { e = ES(e); return { estado: 'error', codigo: e.codigo, mensaje: e.mensaje, mensajeEn: e.mensajeEn }; });
     },
 
     /* Guarda las casillas (null = vacía) y, si se pasa, el texto "algo de mí". Rechaza con { mensaje }. */
@@ -80,7 +103,7 @@
         })
       };
       if (vision !== undefined && String(vision).trim()) cuerpo.vision = vision;
-      return pide(cuerpo).then(function () { return {}; }, function (e) { throw { mensaje: (e && e.mensaje) || 'No pudimos guardar.' }; });
+      return pide(cuerpo).then(function () { return {}; }, function (e) { throw ES(e); });
     },
 
     /* { sorteo: false, sorteoHecho } o { sorteo: true, persona: { nombre, departamento, listo, vision, obsequios } } */
