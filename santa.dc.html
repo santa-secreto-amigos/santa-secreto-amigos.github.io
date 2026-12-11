@@ -1830,7 +1830,7 @@ aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu c
     });
   }
   revelaAsignado() {
-    if (this.sinMatch) { this.ir('espera', { aviso: this.di('Todavía no eres el santa secreto de nadie. Regresa cuando se haga el sorteo.', "You're not anyone's Secret Santa yet. Come back after the draw.") }); return; }
+    if (this.sinMatch) { this.ir('espera', { aviso: this.sorteoHecho ? this.textoEspera() : this.di('Todavía no eres el santa secreto de nadie. Regresa cuando se haga el sorteo.', "You're not anyone's Secret Santa yet. Come back after the draw.") }); return; }
     if (this.quieto) { this.ir('nombre', { oculto: false, aviso: this.di('Te tocó regalarle a ', "You're gifting ") + this.quien() + '.' }); return; }
     this.ir('nombre', { oculto: false });
     this.empiezaEstrella();
@@ -1990,7 +1990,7 @@ aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu c
         porque: this.di('Por qué', 'Why'),
         continuar: this.di('Continuar', 'Continue'),
 ejemplo: this.di('Datos de ejemplo', 'Sample data'),
-esperaTitulo: this.di('Todavía no eres el santa secreto de nadie', 'You\'re not anyone\'s Secret Santa yet'),
+esperaTitulo: this.sorteoHecho ? this.di('El sorteo ya se hizo', 'The draw is done') : this.di('Todavía no eres el santa secreto de nadie', 'You\'re not anyone\'s Secret Santa yet'),
         esperaTexto: this.textoEspera(),
         // [integración] "Regresa mañana" asumía un sorteo diario; la fecha del sorteo sigue pendiente
 sinObsequios: this.di('Todavía no termina su registro. Vuelve más tarde para ver sus ideas de regalo.', 'They haven\'t finished yet. Come back later to see their gift ideas.'),

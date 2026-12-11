@@ -49,12 +49,13 @@ dt{color:#A9DDF7}dd{margin:0}
 .estado-vivo{font-size:13px;color:#A9DDF7}
 .check{display:flex;align-items:center;gap:8px;font-weight:400;font-size:14px;margin:12px 0 0;cursor:pointer}
 .check input{width:20px;min-height:20px;height:20px;accent-color:#FFC220}
+  .par { margin-top: 6px; font-size: 14px; line-height: 20px; }
 </style>
 </head>
 <body>
 <main>
   <h1>Santa Secreto · Organización</h1>
-  <p>Aquí ves quién ya se registró y puedes reiniciar PIN o hacer el sorteo. Este panel no muestra a quién le toca a quién.</p>
+  <p>Aquí ves quién ya se registró y puedes reiniciar PIN o hacer el sorteo. Después del sorteo muestra quién le regala a quién: es solo para ti, no lo compartas en pantalla.</p>
 
   <form id="entrada" class="tarjeta">
     <label for="pin">PIN de organización</label>
@@ -178,7 +179,8 @@ dt{color:#A9DDF7}dd{margin:0}
       fila.innerHTML = '<div><div class="nombre">' + esc(p.nombre) + (nuevos[p.id] ? ' <span class="etq nuevo">Nuevo</span>' : '') + '</div>' +
         (p.creado ? '<div class="cuando">Se inscribió ' + cuando(p.creado) + '</div>' : '') + '<div>' +
         (p.listo ? '<span class="etq ok">Completa</span>' : '<span class="etq falta">' + esc(faltan.join(' · ')) + '</span>') +
-        (p.conPin ? '' : '<span class="etq">PIN reiniciado</span>') + '</div></div>' +
+        (p.conPin ? '' : '<span class="etq">PIN reiniciado</span>') + '</div>' +
+        (d.fases.sorteoHecho ? '<div class="par">' + (p.regalaA ? 'Le regala a <b>' + esc(p.regalaA) + '</b><br>Recibe de <b>' + esc(p.recibeDe) + '</b>' : 'Quedó fuera del sorteo') + '</div>' : '') + '</div>' +
         '<div class="acciones"><button class="sec" data-op="reiniciarPin">Reiniciar PIN</button>' + (d.fases.sorteoHecho ? '' : '<button class="peligro" data-op="borrar">Quitar</button>') + '</div>';
       fila.querySelectorAll('button').forEach(function (b) {
         b.onclick = function () {
@@ -189,7 +191,8 @@ dt{color:#A9DDF7}dd{margin:0}
       });
       $('lista').appendChild(fila);
     });
-    $('sorteo-texto').textContent = d.fases.sorteoHecho ? 'El sorteo ya se hizo.' : 'El sorteo todavía no se hace. Se necesitan al menos 3 personas.';
+    var asignadas = ps.filter(function (p) { return p.regalaA && p.recibeDe; }).length;
+    $('sorteo-texto').textContent = d.fases.sorteoHecho ? 'El sorteo ya se hizo: ' + asignadas + ' de ' + ps.length + ' personas tienen a quién regalar y quién les regale.' : 'El sorteo todavía no se hace. Se necesitan al menos 3 personas.';
     $('b-sorteo').classList.toggle('oculto', d.fases.sorteoHecho);
     $('b-rehacer').classList.toggle('oculto', !d.fases.sorteoHecho);
   }
