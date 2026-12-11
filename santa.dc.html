@@ -124,6 +124,7 @@ a.mece:hover{color:#001E60}
 .e-enlaces{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:4px}
 .e-ver{min-height:32px;padding:0 14px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border-radius:1000px;border:1.5px solid #001E60;color:#001E60;text-decoration:none;font-size:13px;font-weight:700;transition:background-color .25s,color .25s}
 .e-ver:hover,.e-ver:focus-visible{background:#001E60;color:#FFFFFF}
+.desliza{display:none;margin:0;text-align:center;font-size:13px;font-weight:700;color:#FFC220;text-shadow:0 2px 18px rgba(0,8,40,.9)}
 .vision-santa{margin:12px auto 0;max-width:640px;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)}
 .vision-santa figcaption{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#A9DDF7}
 .vision-santa blockquote{margin:4px 0 0;font-size:18px;line-height:26px;font-style:italic}
@@ -141,10 +142,29 @@ a.mece:hover{color:#001E60}
 .nota-acceso{min-height:20px;margin:2px 0 6px;font-size:13px;line-height:18px;color:#FFB3BF}
 .nota-acceso.guia{color:#A9DDF7}
 .aviso-amigos{position:relative;z-index:7;margin:0;max-width:380px;padding:6px 12px;border-radius:12px;background:rgba(0,22,90,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:12.5px;line-height:18px;color:#E3ECFB;text-shadow:0 1px 8px rgba(0,8,40,.9)}
+/* Tarjetas compactas: en celular y en pantallas bajas, para que quepan y se puedan recorrer las tres ideas */
+@media (max-width:600px),(max-height:860px){
+.tags .mece{padding-top:0}
+.tags .mece:hover,.tags .mece:focus-within{animation:none}
+.tags .hilo,.tags .argolla,.tags .e-filo{display:none}
+.tags .etiqueta{-webkit-mask-image:none;mask-image:none;background:linear-gradient(165deg,#FFFFFF 0%,#EFF5FF 55%,#D3E3FF 100%);display:grid;grid-template-columns:1fr auto;column-gap:12px;row-gap:6px;align-items:center;padding:12px 14px;text-align:left;clip-path:none;border-radius:16px}
+.tags .e-titulo{grid-column:1;grid-row:1;justify-content:flex-start;min-height:0;font-size:17px;line-height:22px;text-align:left}
+.tags .e-precio{grid-column:2;grid-row:1;font-size:22px;line-height:26px}
+.tags .e-razon{grid-column:1/-1;grid-row:2}
+.tags .e-razon b{display:none}
+.tags .e-enlaces{grid-column:1/-1;grid-row:3;flex-direction:row;flex-wrap:wrap;margin-top:0}
+.tags .e-ver{flex:1;min-height:40px;margin-top:0}
+}
+@media (min-width:601px) and (max-height:860px){.tags{align-items:flex-start}.tags .colgada{width:300px}}
 @media (max-width:600px){
-.tags{flex-shrink:0;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:18px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -24px;padding:6px 24px 14px;-webkit-overflow-scrolling:touch}
-.tags .colgada{flex:0 0 252px;scroll-snap-align:center}
-.tags::-webkit-scrollbar{display:none}
+.zona-santa{bottom:84px!important;left:16px!important;right:16px!important;justify-content:flex-start!important;gap:10px!important;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;-webkit-mask-image:linear-gradient(#000 calc(100% - 34px),transparent);mask-image:linear-gradient(#000 calc(100% - 34px),transparent)}
+.zona-santa>*{flex-shrink:0}
+.zona-santa .vision-santa{margin-top:0}
+.zona-santa .vision-santa blockquote{font-size:15px;line-height:21px}
+.desliza{display:block!important}
+.tags{flex-shrink:0;flex-direction:column;flex-wrap:nowrap!important;align-items:center;gap:10px!important;padding:2px 0 40px}
+.tags .colgada{width:100%;max-width:380px}
+.pie-santa{flex-direction:row!important;justify-content:center;gap:18px!important}
 @media (max-height:720px){.nota-libros{display:none}}
 .zona-espera{top:62%!important}
 .zona-espera h1{font-size:26px!important;line-height:32px!important}
@@ -326,7 +346,7 @@ a.mece:hover{color:#001E60}
   <h1 data-foco="1" tabindex="-1" class="solo-lectores">{{ nombreAccesible }}</h1>
   <sc-if value="{{ mostrado }}" hint-placeholder-val="{{ false }}">
     <div class="entra" style="{{ rotuloNombre }}">{{ t.teToco }}</div>
-    <div style="{{ zonaLibros }}">
+    <div class="zona-santa" style="{{ zonaLibros }}">
       <sc-if value="{{ conDepartamento }}" hint-placeholder-val="{{ false }}">
         <!-- [integración] compacto (margen negativo) para que a 1280×720 todo quepa sin scroll -->
         <div class="entra" style="margin-bottom:-8px;text-align:center;font-size:16px;line-height:20px;color:#A9DDF7;text-shadow:0 2px 18px rgba(0,8,40,.9)">{{ departamento }}</div>
@@ -340,6 +360,7 @@ a.mece:hover{color:#001E60}
       <sc-if value="{{ conLibros }}" hint-placeholder-val="{{ true }}">
         <p class="entra d2 nota-libros" style="margin:0 auto;max-width:560px;text-align:center;font-size:14px;line-height:20px;color:#A9DDF7;text-shadow:0 2px 18px rgba(0,8,40,.9)">{{ t.librosNota }}</p>
       </sc-if>
+      <sc-if value="{{ conVarias }}" hint-placeholder-val="{{ true }}"><p class="desliza">{{ t.desliza }}</p></sc-if>
       <div class="tags" style="display:flex;flex-wrap:wrap;justify-content:center;gap:36px">
         <sc-for list="{{ opciones }}" as="o" hint-placeholder-count="3">
           <div class="colgada" style="{{ o.espera }}">
@@ -360,7 +381,7 @@ a.mece:hover{color:#001E60}
         </sc-for>
       </div>
       </div>
-      <div class="entra d5" style="{{ pieRevelacion }}">
+      <div class="entra d5 pie-santa" style="{{ pieRevelacion }}">
         <button type="button" class="principal" data-iman="1" onClick="{{ aFinal }}" style="min-height:56px;padding:0 40px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer">{{ t.continuar }}</button>
         <div style="display:flex;align-items:center;gap:16px">
           <button type="button" onClick="{{ ocultar }}" aria-pressed="{{ oculto }}" style="min-height:44px;border:0;background:transparent;color:#FFFFFF;font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer">{{ textoOcultar }}</button>
@@ -380,10 +401,13 @@ a.mece:hover{color:#001E60}
 </sc-if>
 
 <sc-if value="{{ enFinal }}" hint-placeholder-val="{{ false }}">
-  <div style="position:absolute;left:24px;right:24px;bottom:84px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)">
+  <div style="position:absolute;left:24px;right:24px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;text-shadow:0 2px 18px rgba(0,8,40,.9)">
     <h1 data-foco="1" tabindex="-1" class="solo-lectores">{{ t.finalTitulo }}</h1>
     <div class="entra tarde" style="font-size:28px;line-height:36px;font-weight:700;letter-spacing:-0.01em">{{ t.lugar }}</div>
     <div class="entra tarde2" style="font-size:19px;color:#A9DDF7">{{ t.trae }}</div>
+    <sc-if value="{{ conPersona }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="principal entra tarde2 volver-persona" onClick="{{ aPersona }}" style="margin-top:10px;min-height:52px;padding:0 28px;border:0;border-radius:1000px;background:#FFFFFF;color:#001E60;font-size:16px;font-weight:700;cursor:pointer;text-shadow:none">{{ t.verPersona }}</button>
+    </sc-if>
   </div>
 </sc-if>
 
@@ -1332,7 +1356,7 @@ aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu c
     var escala = portada ? 1 : .7;
     // Sobre una tarjeta o formulario abierto los sparks casi desaparecen: no tapan lo que se lee o escribe
     var zonas = [];
-    ['.acceso', '[data-cajon]', '.aviso-red', '.aviso-amigos', '.idiomas', '.bocina', '.pista-texto'].forEach((sel) => { var c = this.caja(this.busca(sel)); if (c && c.w) zonas.push(c); });
+    ['.acceso', '[data-cajon]', '.aviso-red', '.aviso-amigos', '.idiomas', '.bocina', '.pista-texto', '.zona-santa', '.pie-santa', '.volver-persona'].forEach((sel) => { var c = this.caja(this.busca(sel)); if (c && c.w) zonas.push(c); });
     for (var i = 0; i < this.copos.length; i++) {
       var f = this.copos[i];
             f.y += f.v * dt * corre / H;
@@ -1443,6 +1467,8 @@ aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu c
     var esc = Math.min(W * (dos ? .58 : .5) / max, H * (dos ? .095 : .12) / 205);
     var cy = H * .22, paso = 272 * esc, piezas = [];
     var primera = cy + 93 * esc - (lineas.length - 1) / 2 * paso;
+    // En celular el rótulo "Te tocó regalarle a" no debe quedar bajo los botones de idioma y sonido
+    if (W < 600) { var baja = Math.max(0, 116 - (primera - 236 * esc)); cy += baja; primera += baja; }
     lineas.forEach(function (l, n) {
       var x0 = (W - l.ancho * esc) / 2;
       l.piezas.forEach(function (p) { piezas.push({ d: p.d, px: x0 + p.x * esc, base: primera + n * paso }); });
@@ -1987,6 +2013,8 @@ aviso: this.di(r.mensaje || 'No pudimos conectarnos con el servidor. Revisa tu c
         eligePrecio: this.di('Elige el precio en la barra.', 'Choose the price with the slider.'),
         quitar: this.di('Quitar regalo', 'Remove gift'),
         teToco: this.di('Te tocó regalarle a', 'You\'re the Secret Santa for'),
+        verPersona: this.di('Ver a quién le regalo', 'See who I\'m gifting'),
+        desliza: this.di('Desliza hacia arriba para ver sus ' + (this.asignado ? this.asignado.obsequios.length : 3) + ' ideas ↓', 'Swipe up to see all ' + (this.asignado ? this.asignado.obsequios.length : 3) + ' ideas ↓'),
         porque: this.di('Por qué', 'Why'),
         continuar: this.di('Continuar', 'Continue'),
 ejemplo: this.di('Datos de ejemplo', 'Sample data'),
@@ -2108,6 +2136,9 @@ avisoTexto: this.di(this.msgRed ? this.msgRed[0] : 'No pudimos conectarnos con e
       aObsequios: () => this.ir('libros', { intento: false }), aFecha: () => this.ir('final'),
       mostrado: s.mostrado,
       aFinal: () => this.ir('final'),
+      aPersona: () => this.ir('nombre', { oculto: false }),
+      conPersona: !this.sinMatch && (!this.api || !!this.asignado),
+      conVarias: !!this.asignado && this.asignado.obsequios.length > 1,
       casillas: casillas, cabeza: cabeza, pie: pie, zonaArbol: zonaArbol,
       textoArbol: siguiente < 0 ? this.di('Editar regalos', 'Edit gifts') : this.di('Agregar regalo', 'Add gift'),
       abrirSiguiente: () => (s.vision ? this.abreCajon(siguiente < 0 ? 0 : siguiente) : this.abreVision()),
